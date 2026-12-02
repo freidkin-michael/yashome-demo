@@ -84,18 +84,37 @@ services:
     networks:
       demo-int: {ipv4_address: "${DEMO_EDGE_IP}"}
       demo-pub: {}
+      demo-tun: {ipv4_address: "${DEMO_TUN_EDGE_IP:-172.31.251.3}"}   # fixed: a dynamic one could take the tunnel's
     ports:
       - "${DEMO_BIND:?set DEMO_BIND in .env}:${DEMO_PORT:-8780}:8080"
     environment:
       DEMO_PROXY_IP: ${DEMO_PROXY_IP:?set DEMO_PROXY_IP in .env}
+      DEMO_REAL_IP_HEADER: ${DEMO_REAL_IP_HEADER:-X-Real-IP}
       NGINX_ENVSUBST_OUTPUT_DIR: /etc/nginx/conf.d
     volumes:
       - ./edge.conf.template:/etc/nginx/templates/default.conf.template:ro
     tmpfs: ["/tmp:uid=101,gid=101", "/etc/nginx/conf.d:uid=101,gid=101"]
     depends_on: [home]
 
+  # the front proxy as a Cloudflare tunnel (profile "tunnel"): an outbound link only, no port of the host; it reaches the
+  # edge on demo-tun at a fixed address, which is then DEMO_PROXY_IP (DEMO_REAL_IP_HEADER=CF-Connecting-IP)
+  tunnel:
+    <<: *hard
+    image: cloudflare/cloudflared:2026.11.0
+    profiles: [tunnel]
+    mem_limit: 96m
+    pids_limit: 64
+    command: ["tunnel", "--no-autoupdate", "--metrics", "127.0.0.1:20241", "run"]
+    environment:
+      TUNNEL_TOKEN: ${DEMO_TUNNEL_TOKEN:-}
+    networks:
+      demo-tun: {ipv4_address: "${DEMO_TUN_PROXY_IP:-172.31.251.2}"}
+    depends_on: [edge]
+
 networks:
   demo-int:
     internal: true
     ipam: {config: [{subnet: "${DEMO_INT_SUBNET:?set DEMO_INT_SUBNET in .env}"}]}
   demo-pub: {}
+  demo-tun:                              # the tunnel's way to the edge (profile "tunnel"); unused without it
+    ipam: {config: [{subnet: "${DEMO_TUN_SUBNET:-172.31.251.0/29}"}]}

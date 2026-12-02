@@ -1,6 +1,8 @@
 """house_words.py <house dir> <.env>... : what of a REAL house must never be in the demo, one item per line on
 stdout as "name<TAB>..." or "secret<TAB>...", for leak_scan.py to read from a pipe (nothing is written to disk):
-device and room names, the Zigbee friendly names; secrets: the coordinates and the values of its keys. Read only."""
+device and room names, the Zigbee friendly names, the family's phones and members, the Thread labels and network
+name, the nodes' pairing accounts; secrets: the coordinates, the values of its keys, the beacon UUID, the Thread node
+addresses. Read only."""
 import json
 import re
 import sys
@@ -35,6 +37,34 @@ except (OSError, ValueError):
 for y in list(house.parent.glob("*/zigbee2mqtt*/configuration.yaml")) + list(house.rglob("configuration.yaml")):
     for m in re.finditer(r"friendly_name:\s*['\"]?([^'\"\n]+)", y.read_text(encoding="utf-8", errors="replace")):
         name(m.group(1))
+
+
+def _json(rel):
+    try:
+        return json.loads((house / rel).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+# the family's phones: each member's name; the beacon UUID; the Thread network: router labels, node
+# addresses, the network name; the pairing accounts of the nodes
+for m in (_json("plugin-state/family/family_devices.json") or {}).values():   # names; the ids are slugs of them
+    if isinstance(m, dict):
+        name(m.get("name"))
+u = (_json("plugin-state/family/beacon.json") or {}).get("uuid")
+if isinstance(u, str) and len(u) >= 6:
+    out.add(("secret", u))
+t = (_json("plugin-data/thread/settings.json") or {}).get("thread") or {}
+for ext, label in (t.get("labels") or {}).items():
+    out.add(("secret", ext))
+    name(label)
+for ext, label in (t.get("names") or {}).items():
+    out.add(("secret", ext))
+    name(label)
+name((t.get("network") or {}).get("name"))
+for node, acc in (_json("plugin-state/pair/pairings.json") or {}).items():
+    if isinstance(acc, dict):
+        name(acc.get("user"))
 for env in sys.argv[2:]:
     try:
         lines = Path(env).read_text(encoding="utf-8", errors="replace").splitlines()

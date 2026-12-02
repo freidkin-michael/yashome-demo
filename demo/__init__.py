@@ -51,6 +51,7 @@ LIMITS = limits.Limiter()
 _reset_done = threading.Event()
 
 core.RESTRICTED_ALLOW.update(routes.ALLOW)
+core.RESTRICTED_LANGS.extend(["ru", "he"])           # the guest's screen; the house and its names stay English (i18n.json, README)
 core.RESTRICTED_ROLE.append(lambda tok, method, path: LEASE.role(tok, method, path) if core.RESTRICTED else None)
 def _scopes() -> set:
     """What an order or a tile size may name: the dashboard's tabs (device categories, favourites) and its rooms."""

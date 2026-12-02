@@ -32,6 +32,15 @@ for p in "$new"/plugins/*/*/; do
     rel=${p#"$new/plugins/"}; rel=${rel%/}
     case " $keep " in *" $rel "*) ;; *) rm -rf "$p" ;; esac
 done
+# nothing of the real house goes out: a home address, a MAC, the old name always; the house's own words with DEMO_WORDS=1
+# and house_words.py piped in (asked for by name: an open stdin, as over ssh, would wait for ever). Before the swap: a hit
+# leaves the running code as it is. The product's own words are in leak_scan.py (GENERIC_WORDS); DEMO_GENERIC=a,b adds
+# more, after a look at a hit
+words=/dev/null
+[ "${DEMO_WORDS:-}" != 1 ] || words=/dev/stdin
+python3 "$new/plugins-extra/demo/setup/leak_scan.py" --names-not-in=i18n.js,i18n.json \
+    --generic="${DEMO_GENERIC:-}" "$new" < "$words" \
+    || { echo "the leak scan found something: not exported, $new left to look at"; exit 6; }
 rm -rf "$run/app.old" && { [ ! -d "$run/app" ] || mv "$run/app" "$run/app.old"; } && mv "$new" "$run/app"
 echo "exported $(cat "$run/app/COMMIT") to $run/app"
 # the broker's password file, from demo.env (MQTT_USER, MQTT_PASSWORD)

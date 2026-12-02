@@ -15,7 +15,7 @@ Paths below are inside `demo/` unless they start with `tests/` (the repository's
   and 403 "Not yet: wait for your turn" to a `CONTROL` route from a session that is not in control.
   `tests/test_demo.py` fails on a route in none of the lists and sends every refused one with the controller's token.
 - **Bounded input.** The engine refuses a body over 64 KB before it is read (413). `limits.check` bounds what a
-  guest stores: a control is `{code, value}`; a favourite's name is up to 24 letters, digits and spaces; a rule
+  guest stores: a control is `{code, value}`; a favourite's name is up to 48 letters, digits, spaces, `-` and `·`, in any language; a rule
   starts at a sensor or a button, uses the core's own actions only (on, off, toggle, brighter, darker, press) and
   has at most 5 conditions; a schedule has at most 8 times a day; orders and tile sizes name known devices, tabs
   and rooms only; other bodies are at most 2 KB, except whole documents (the map, its rooms and zones, wiring).
@@ -24,7 +24,7 @@ Paths below are inside `demo/` unless they start with `tests/` (the repository's
 - **One guest at a time.** The shared demo password (`DEMO_PASSWORD`, no name: one field) signs a browser in and
   takes the flat: control at once when it is free, else a place in line with a worst-case wait (the page enters by
   itself when the turn comes). A sign-in that can have neither is refused and makes no session.
-  A turn lasts at most 15 min and ends after 3 min without an action ("Still there?" in the last minute).
+  A turn lasts at most 15 min and ends after 10 min without an action ("Still there?" in the last minute).
   A tab beats every 9 s in control and every 3 s in line. A closing page sends a goodbye; unless it beats again
   within 30 s (a reload), its turn or place ends. A hidden tab keeps its turn until the idle limit.
   A place in line whose tab was not heard for 3 min is skipped; a session out of turn not seen for 10 min is
@@ -52,8 +52,11 @@ Paths below are inside `demo/` unless they start with `tests/` (the repository's
   only on `VIEW` routes; the history and the health page are the guest in control's. A session holds at most 3
   WebSockets. A rule that repeats is one line of the feed. Nobody holds the house token: `entry.py` sets a random
   one at each start.
-- **English only**: in restricted mode the engine offers only `en`, drops every other dictionary and hides the
-  language button.
+- **English and Russian on the guest's screen**: the plug-in opens `ru` (`core.RESTRICTED_LANGS`), so the engine keeps
+  that dictionary and offers it in Settings, Language. The language is per browser. The house stays one, in English: the seed,
+  the server's names and its feed do not change (`PUT /api/house` is refused). Names of the flat are translated where
+  they are drawn, by an exact lookup in `i18n.json`, so a name a guest typed stays as typed. The feed's English lines are
+  said again in `ui.js` (`feedLine`). `tests/test_demo_ru.py` fails on a name or a string with no Russian.
 - **Nothing refused is offered.** `static/greyed.json` lists the page's controls whose route is `REFUSED` (a test
   checks each): greyed with "Not available in demo" (Add device; in Settings the Forgotten tab, Zigbee pairing,
   panel pairing, starter firmware, building the launcher, deleting panels) or hidden (the Zigbee rename, IR
@@ -61,8 +64,9 @@ Paths below are inside `demo/` unless they start with `tests/` (the repository's
   in control the map is the owner's (drag, the long-press menu, a thing's sheet, walls and openings); in restricted
   mode the engine draws the map's labels at phone size and hides the underlay picture.
 - **The playground panel.** The panel builder offers one panel, `playground`: an Android tablet without status
-  bar buttons, at most 40 widgets and 32 KB, bound only to the flat's devices and topics. It cannot be renamed,
-  deleted or built, and goes back at the reset.
+  bar buttons, up to 3 pages (the engine's limit; page names checked like every name), at most 40 widgets over all of
+  them and 32 KB, bound only to the flat's devices and topics. A remote widget takes the keys of the flat's TV or IR
+  fan, + Clock adds a page with a clock and the date. It cannot be renamed, deleted or built, and goes back at the reset.
 - **Weather and a camera from the simulator.** The weather and cameras plug-ins are off in the demo; the plug-in
   answers `/api/weather` (an Open-Meteo-shaped forecast from the simulator's day) and `/api/cameras` with one
   drawn balcony camera whose sky follows the simulator's clock and weather.
@@ -91,8 +95,10 @@ Paths below are inside `demo/` unless they start with `tests/` (the repository's
   turn and go back at the reset.
 - **Ask**: example questions, answered from the flat as it is now; the language model is not connected.
 - **The showcase** (`/showcase`, no sign-in): an animated slide show, English and Russian, of setting up a home step by
-  step (plan, devices, map, remotes, panels, rules, family, guests), with "Skip to the demo" (and Esc) to `/try`. A browser's first visit to `/try` goes to the slides first; Skip and "Try
-  the demo" come back with `?seen`, which the browser keeps, so later visits sign in at once. It is
+  step (plan, devices, map, remotes, panels, rules, family, guests), with an English/Russian choice and "Skip to the demo" (and Esc). Every visit to `/try` without
+  `?from=showcase` goes to the slides first, so each entry to the demo plays them before the password page. Skip,
+  "Try the demo", Esc and the end of the last slide come back to `/try?from=showcase&lang=<en|ru>`: the password page
+  speaks that language and passes it on (`lang` in the browser, `/?lang=`), and the demo screen speaks it too. It is
   `static/showcase/index.html` with its pictures in `static/showcase/img/`, served as `/showcase/img/<file>` from that
   list only (the served page links them absolutely: the CSP forbids `<base>`); the page also opens straight from the folder.
 
@@ -119,15 +125,16 @@ On the demo host (Docker), from a checkout of this repository, with an engine ch
     sudo demo/setup/firewall.sh <run dir>/demo.env  # the port answers the front proxy only
     python3 demo/setup/live_check.py <run dir>      # a real turn and reset, refusals through the edge, isolation
     <venv>/python demo/setup/ui_check.py <run dir>  # the map at 390 and 1280 px: room names clear of icons and walls
-    <on the real house host> python3 house_words.py <house dir> <.env> \
-      | python3 demo/setup/leak_scan.py --names-not-in=i18n.js,i18n.json --generic=bedroom <run dir>/app <DEMO_STATE_HOST> image:yashome-demo-home:local
+    <on the real house host> python3 house_words.py <house dir> <.env> \   # export.sh runs this scan itself before the swap; with DEMO_WORDS=1 it takes the words
+      | python3 demo/setup/leak_scan.py --names-not-in=i18n.js,i18n.json <run dir>/app <DEMO_STATE_HOST> image:yashome-demo-home:local
 
 `demo.env` must exist before the export: `export.sh` writes `<run dir>/mosquitto.passwd` from its `MQTT_USER` /
 `MQTT_PASSWORD` (16 characters or more). `export.sh` stops with exit 3 when that code is live already
 (`DEMO_DIRTY=1` exports anyway). `ui_check.py` needs a Python with `websockets` and Chromium. `house_words.py`
 lists the real house's names and secret values to a pipe (nothing on disk); `leak_scan.py` prints where a word,
-a home LAN address or a real MAC address was found, never what. ("bedroom" is a room of the real house and of the
-demo flat alike: a generic word, not a leak.)
+a home LAN address or a real MAC address was found, never what. (Words of the product the real house
+uses too are not a leak: `GENERIC_WORDS` in `leak_scan.py`, room kinds and their Russian slide names, the product's name,
+device kinds, the demo's own UI and device words; `--generic=a,b`, or `DEMO_GENERIC=a,b` for `export.sh`, adds more.)
 
 The backend, the broker (one account, `MQTT_USER` / `MQTT_PASSWORD`, nothing kept on disk) and the simulator sit
 on an internal network (no LAN, no internet, no host port); the edge (unprivileged nginx) has the only published
@@ -175,4 +182,5 @@ checks that the edge answers. It skips a run while an export holds the run dir's
 | `TZ` | the containers' time zone (UTC by default) |
 | `DEMO_RUN` | the run dir, for the watchdog's systemd unit (`/etc/yashome-demo.conf`) |
 | `DEMO_DIRTY` | `setup/export.sh` takes the checkout's tracked changes too (a try before the commit) |
+| `DEMO_WORDS` | `1`: `setup/export.sh` reads the real house's words on stdin for its leak scan (house_words.py piped in); without it the scan looks for addresses, MACs and the old name |
 | `DEMO_LOCK_WAIT` | how long `setup/export.sh` waits for the run dir's lock (600 s by default) |

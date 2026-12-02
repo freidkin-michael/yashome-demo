@@ -1,6 +1,6 @@
 """The demo plug-in: every route of every shipped plug-in is allowed or refused on purpose (a new one fails
 here), each refused one answers 403 in demo mode even to the guest in control, a guest in line only reads, the
-lease (a sign-in takes the flat or a place in line), the sign-in and its limits, the reset of the house byte for byte, English only."""
+lease (a sign-in takes the flat or a place in line), the sign-in and its limits, the reset of the house byte for byte, one English house."""
 import filecmp
 import importlib
 import json
@@ -130,10 +130,31 @@ def test_a_guest_in_line_reads_the_house_and_its_map(demo_on):
     assert demo_on.get("/api/devices").status_code == 401
 
 
-def test_english_only(demo_on):
-    assert core.house_langs() == ["en"]
+@pytest.mark.parametrize("alias", ["Living room ceiling \u00b7 Power", "Under-cabinet lights \u00b7 State", "Люстра в гостиной \u00b7 Питание",
+                                   "Свет на кухне", "x" * 40])
+def test_a_favourite_from_the_picker_is_taken_in_both_languages(alias):
+    body = json.dumps({"alias": alias}, ensure_ascii=False).encode()
+    assert limits.check("PUT", "/api/favorites/{device}/{code}", {"device": "lamp", "code": "state"}, body, {"lamp": {}}) is None
+
+
+@pytest.mark.parametrize("alias", ["<b>hi</b>", "Свет <script>", "lamp\n", "lamp\u0007x", "\t", "a_b", "x" * 41, "", "555\u00b7123\u00b74567"])
+def test_a_favourite_with_markup_a_control_character_or_a_phone_number_is_refused(alias):
+    body = json.dumps({"alias": alias}).encode()
+    assert limits.check("PUT", "/api/favorites/{device}/{code}", {"device": "lamp", "code": "state"}, body, {"lamp": {}})
+
+
+def test_every_switch_of_the_flat_fits_a_favourite_the_picker_offers_only_those():
+    catalog = importlib.import_module("yashome_plugins.demo.sim.catalog")
+    seed = json.load(open(os.path.join(os.path.dirname(routes.__file__), "house", "mqtt_devices.json"), encoding="utf-8"))
+    names = [f"{d['name']} \u00b7 {c['label']}" for d in seed for c in d["controls"] if c["kind"] == "switch"] + [f"{catalog.name_of(d)} \u00b7 State" for d in catalog.DEVICES]
+    assert not [n for n in names if not limits.ALIAS.fullmatch(n)]
+
+
+def test_the_house_stays_english_and_the_demo_opens_russian_and_hebrew(demo_on):
+    assert core.house_langs() == ["en"]                                # the house's language, names and seed: one, English
+    assert core.RESTRICTED_LANGS == ["ru", "he"]                       # the guest's screen, per browser
     js = open(os.path.join(os.path.dirname(core.__file__), "i18n.js"), encoding="utf-8").read()
-    assert "if (window.RESTRICTED) { Object.keys(I18N).forEach(k => delete I18N[k]); return 'en'; }" in js
+    assert "const open = window.RESTRICTED_LANGS || [];" in js          # the engine keeps what the plug-in opened
 
 
 # ---- the lease ----
@@ -231,6 +252,20 @@ def test_the_first_s_idle_turn_ends_and_the_next_in_line_gets_the_flat():
     assert lz.role(b) == "control" and lz.view(a)["summary"]["why"] == "idle" and lz.view(a)["position"] == 0
 
 
+def test_a_silent_place_in_line_is_passed_over_though_a_turn_may_idle_longer():
+    lz, c = _lease()
+    a, b, d = lz.login("198.51.100.1"), lz.login("198.51.100.2"), lz.login("198.51.100.3")
+    assert leaselib.LINE_SILENT_S < leaselib.IDLE_S
+    c.t += leaselib.LINE_SILENT_S + 5                                    # b is not heard again, well inside a turn's idle time
+    lz.heartbeat(a)
+    lz.heartbeat(d)
+    assert lz.release(a)
+    lz.tick()
+    _reset(lz)
+    lz.tick()
+    assert lz.role(d) == "control" and lz.role(b) != "control"
+
+
 def test_getting_in_line_again_once_in_two_minutes_per_session():
     lz, c = _lease()
     a, b = lz.login("198.51.100.1"), lz.login("198.51.100.2")
@@ -284,11 +319,11 @@ def test_a_turn_ends_idle_capped_or_with_a_closed_tab():
     lz, c = _lease()
     a = lz.login("198.51.100.1")
     lz.take(a)
-    c.t += leaselib.IDLE_S - 1
+    c.t += 60
     lz.heartbeat(a)
     assert lz.tick() is None
     _act(lz, a)
-    c.t += leaselib.IDLE_S - 1
+    c.t += leaselib.IDLE_S - 1                         # an action counts from itself, inside the longest turn
     lz.heartbeat(a)
     assert lz.tick() is None
     c.t += 2
@@ -340,11 +375,22 @@ def test_a_hidden_tab_keeps_control_until_the_idle_limit():
     lz.take(a)
     _act(lz, a)
     lz.take(b)
-    c.t += leaselib.IDLE_S - 5                         # a phone in a pocket: no heartbeat, no press
+    c.t += leaselib.IDLE_S - 65                        # a phone in a pocket: no heartbeat, no press
     assert lz.tick() is None and lz.role(a) == "control"
+    c.t += 60
+    assert lz.tick() is None and lz.role(a) == "control"
+    c.t += 5
+    assert lz.tick() == "idle"
+
+
+def test_still_there_gives_a_new_idle_time():
+    lz, c = _lease()
+    a = lz.login("198.51.100.1")
+    lz.take(a)
+    c.t += 60
     lz.still(a)                                        # "Still there? Yes"
     c.t += leaselib.IDLE_S - 5
-    assert lz.role(a) == "control"
+    assert lz.tick() is None and lz.role(a) == "control"
     c.t += 5
     assert lz.tick() == "idle"
 
@@ -467,7 +513,7 @@ def test_what_a_guest_stores_is_bounded():
     devs = {"lamp": {"controls": [{"code": "state", "kind": "switch"}]},
             "btn": {"controls": [{"code": "action", "kind": "trigger_text", "ro": True, "values": ["single", "double"]}]}}
     ck = limits.check
-    assert ck("PUT", "/api/favorites/{device}/{code}", {"device": "lamp", "code": "state"}, b'{"alias": "' + b"x" * 25 + b'"}', devs)
+    assert ck("PUT", "/api/favorites/{device}/{code}", {"device": "lamp", "code": "state"}, b'{"alias": "' + b"x" * 49 + b'"}', devs)
     assert ck("PUT", "/api/favorites/{device}/{code}", {"device": "lamp", "code": "state"}, b'{"alias": "Lamp"}', devs) is None
     rule = {"target": "lamp", "code": "state", "action": "toggle"}
     p, pp = "/api/bindings/{src}/{src_code}/{gesture}", {"src": "btn", "src_code": "action", "gesture": "single"}
@@ -553,9 +599,9 @@ def test_sign_in_and_its_refusals_over_http(signin):
     assert signin.post("/api/demo/reset", headers=b).status_code == 403    # the gate: b waits in line
 
 
-def test_the_sign_in_page_is_open_and_english(signin):
-    r = signin.get("/try")
-    assert r.status_code == 200 and "Enter the demo" in r.text and not re.search(CYRILLIC, r.text)
+def test_the_sign_in_page_is_open_and_speaks_the_show_s_language(signin):
+    r = signin.get("/try")                                            # English by default, Russian when the show picked it
+    assert r.status_code == 200 and 'data-en="Enter the demo" data-ru="' in r.text and re.search(CYRILLIC, r.text)
 
 
 # ---- the reset ----
@@ -708,10 +754,10 @@ def test_the_simulator_takes_only_known_values(signin):
 
 def test_the_showcase_is_open_without_sign_in(demo_on):
     page = demo_on.get("/showcase")
-    assert page.status_code == 200 and page.text.count('href="/try?seen"') == 2
+    assert page.status_code == 200 and page.text.count('href="/try?from=showcase"') == 2 and page.text.count(" data-go") == 2
     assert "<base" not in page.text and not re.search(r"""["']img/""", page.text)    # the CSP forbids <base>: links are absolute
-    try_page = demo_on.get("/try").text                              # a first visit goes to the slides, ?seen comes back
-    assert "location.replace('/showcase')" in try_page and "demo_intro_seen" in try_page
+    try_page = demo_on.get("/try").text                              # every entry goes to the slides; they come back
+    assert "if (Q.get('from') !== 'showcase') location.replace('/showcase'" in try_page and "demo_intro_seen" not in try_page
     for name in re.findall(r'(?:src|href)="/showcase/img/([^"]+)"', page.text) + ["en/map.png", "ru/mobile.png"]:
         r = demo_on.get("/showcase/img/" + name)
         assert r.status_code == 200 and r.headers["content-type"].startswith("image/"), name
@@ -780,6 +826,25 @@ def test_the_forecast_s_first_hour_is_now_and_rain_shows_on_the_balcony(monkeypa
     monkeypatch.setattr(demo, "_sim_state", {"t": int(t0), "time": "14:20", "weather": "clear", "outdoor": 22.0, "held_until": None})
     assert demo._forecast()["current"]["weather_code"] == 1 and "#d6e6ff" not in demo._still().decode()
 
+
+
+def test_the_show_s_language_carries_to_the_sign_in_and_the_demo():
+    import pathlib
+    static = pathlib.Path(demo.__file__).parent / "static"
+    show = (static / "showcase" / "index.html").read_text(encoding="utf-8")
+    page = (static / "try.html").read_text(encoding="utf-8")
+    # Skip, Try the demo, Esc and the last slide's end: the sign-in page with the language picked in the show
+    assert "const TRY = () => '/try?from=showcase&lang=' + lang;" in show
+    assert "document.querySelectorAll('[data-go]').forEach(a => { a.href = TRY(); });" in show
+    assert "location.href = TRY();" in show and "cur === slides.length - 1 ? location.replace(TRY())" in show
+    assert "new URLSearchParams(location.search).get('lang')" in show
+    # the sign-in page speaks it, and hands it to the demo screen instead of dropping it
+    assert "const l = Q.get('lang') || localStorage.getItem('deck.lang'); LANG = ['ru', 'he'].includes(l) ? l : 'en';" in page
+    assert "localStorage.setItem('lang', LANG);" in page and "location.replace('/?lang=' + LANG);" in page
+    assert "removeItem('lang')" not in page
+    import re
+    for tag in re.findall(r"<[^>]*data-en=[^>]*>", page):
+        assert "data-ru=" in tag, tag
 
 
 def test_the_sign_in_is_the_password_alone_and_an_old_page_s_name_is_ignored(monkeypatch):
@@ -946,3 +1011,84 @@ def test_settings_show_pages_only_for_plug_ins_the_demo_keeps_off():
     assert shown and not set(shown) & set(runs)
     every = re.search(r"const SHOW_AT = \{([^}]+)\}", ui).group(1)
     assert set(shown) == set(re.findall(r"([a-z]+):", every))
+
+
+def _export(tmp_path, planted, words=None, env=None):
+    """export.sh on two throwaway repos: an engine with a tag, a demo with the real scan; no demo.env, so no docker."""
+    import pathlib
+    import shutil
+    import subprocess
+    eng, src, run = tmp_path / "eng", tmp_path / "src", tmp_path / "run"
+    git = ["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid"]
+    for d in (eng, src, run):
+        d.mkdir(parents=True)
+    (eng / "core.py").write_text(planted)
+    here = pathlib.Path(demo.__file__).parent / "setup"
+    (src / "demo" / "setup").mkdir(parents=True)
+    for f in ("leak_scan.py", "export.sh"):
+        shutil.copy(here / f, src / "demo" / "setup" / f)
+    (src / "ENGINE").write_text("t1\n")
+    for d in (eng, src):
+        subprocess.run(["git", "init", "-q"], cwd=d, check=True)
+        subprocess.run(["git", "add", "."], cwd=d, check=True)
+        subprocess.run([*git, "commit", "-qm", "x"], cwd=d, check=True)
+    subprocess.run(["git", "tag", "t1"], cwd=eng, check=True)
+    import os
+    kw = {"input": words, "env": {**os.environ, "DEMO_WORDS": "1", **(env or {})}} if words is not None else {"stdin": subprocess.DEVNULL}
+    r = subprocess.run(["sh", str(here / "export.sh"), str(eng), str(src), str(run)], capture_output=True, text=True, timeout=60, **kw)
+    return r, run
+
+
+def test_an_export_with_a_home_address_in_it_stops_before_the_swap(tmp_path):
+    r, run = _export(tmp_path, "HOST = '192.168.50.7'\n")
+    assert r.returncode == 6 and not (run / "app").exists() and "leak scan" in r.stdout
+
+
+def test_a_clean_export_goes_through_the_scan(tmp_path):
+    r, run = _export(tmp_path, "HOST = 'example'\n")
+    assert r.returncode == 0 and (run / "app" / "core.py").exists(), r.stdout + r.stderr
+
+
+def test_the_product_s_own_words_pass_the_export_s_scan_a_house_word_does_not(tmp_path):
+    words = "name\tСвет на кухне\nname\tКто дома\n"
+    r, run = _export(tmp_path / "a", "T = ['Свет на кухне', 'Кто дома']\n", words)
+    assert r.returncode == 0 and (run / "app" / "core.py").exists(), r.stdout + r.stderr
+    r, run = _export(tmp_path / "b", "T = 'Zorbaroom'\n", "name\tZorbaroom\n")
+    assert r.returncode == 6 and not (run / "app").exists() and "leak scan" in r.stdout
+
+
+def test_demo_generic_clears_a_word_after_a_look(tmp_path):
+    r, run = _export(tmp_path, "T = 'Zorbaroom'\n", "name\tZorbaroom\n", {"DEMO_GENERIC": "other word,zorbaroom"})
+    assert r.returncode == 0 and (run / "app" / "core.py").exists(), r.stdout + r.stderr
+
+
+def test_a_real_name_in_the_demo_s_own_dictionary_is_a_leak_the_engine_s_is_not(tmp_path):
+    import pathlib
+    import subprocess
+    scan = pathlib.Path(demo.__file__).parent / "setup" / "leak_scan.py"
+    for rel in ("plugins-extra/demo/i18n.json", "plugins/x/i18n.json"):
+        (tmp_path / rel).parent.mkdir(parents=True)
+        (tmp_path / rel).write_text('{"Someroom": "x"}')
+    r = subprocess.run(["python3", str(scan), "--names-not-in=i18n.js,i18n.json", str(tmp_path)], input="name\tSomeroom\n",
+                       capture_output=True, text=True, timeout=30)
+    assert r.returncode == 1 and "plugins-extra/demo/i18n.json" in r.stdout and "plugins/x/" not in r.stdout
+
+
+def test_a_cloudflare_tunnel_is_a_front_proxy_of_its_own_and_only_it_goes_out():
+    setup = os.path.join(os.path.dirname(demo.__file__), "setup")
+    edge = open(os.path.join(setup, "edge.conf.template"), encoding="utf-8").read()
+    comp = open(os.path.join(setup, "compose.demo.yml"), encoding="utf-8").read()
+    fw = open(os.path.join(setup, "firewall.sh"), encoding="utf-8").read()
+    assert "real_ip_header ${DEMO_REAL_IP_HEADER};" in edge and "set_real_ip_from ${DEMO_PROXY_IP};" in edge
+    assert "DEMO_REAL_IP_HEADER: ${DEMO_REAL_IP_HEADER:-X-Real-IP}" in comp            # a front proxy as before by default
+    tun = comp.split("\n  tunnel:\n", 1)[1].split("\n\n", 1)[0]
+    assert "profiles: [tunnel]" in tun and "cloudflare/cloudflared:2026.11.0" in tun     # only with the profile, a pinned image
+    assert "ports:" not in tun and "<<: *hard" in tun                                   # no port of the host, the same hardening
+    assert 'demo-tun: {ipv4_address: "${DEMO_TUN_EDGE_IP:-172.31.251.3}"}' in comp         # the edge's own fixed address there
+    assert "! -s ${DEMO_TUN_PROXY_IP:-172.31.251.2} -m conntrack --ctstate NEW -j DROP" in fw   # only the tunnel starts connections out
+    import ipaddress
+    env = dict(ln.split("=", 1) for ln in open(os.path.join(setup, "demo.env.example"), encoding="utf-8").read().splitlines()
+               if "=" in ln and not ln.startswith("#"))
+    tun = ipaddress.ip_network(re.search(r"DEMO_TUN_SUBNET:-([\d./]+)", comp).group(1))
+    for net in (env["DEMO_INT_SUBNET"], "172.31.250.0/24"):                              # the example's and the demo host's
+        assert not tun.overlaps(ipaddress.ip_network(net)), net

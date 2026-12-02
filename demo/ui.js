@@ -6,15 +6,20 @@
 (function () {
   if (!window.RESTRICTED) return;
   const E = s => Home.escapeHtml(String(s == null ? '' : s));
-  const NA = 'Not available in demo';
-  const ROOMS = {living: 'Living room', kitchen: 'Kitchen', bedroom: 'Bedroom', kids: 'Kids room', hall: 'Hallway', bath: 'Bathroom'};
+  const name = window.showName || (s => s);        // a name of the flat in this screen's language (exact: a name a guest typed stays as typed)
+  const alt = (key, en) => { const t = i18n(key); return t === key ? en : t; };   // a word the core has in another sense: a key of its own, English as it was
+  // a short sentence with a name: its key holds no {0}, or the engine's i18nTemplate would take a server message ending the same way for it
+  const fill = (key, en, ...a) => alt(key, en).replace(/\{(\d)\}/g, (_, i) => a[i]);
+  const NA = i18n('Not available in demo');
+  const ROOMS = {living: name('Living room'), kitchen: name('Kitchen'), bedroom: name('Bedroom'), kids: name('Kids room'), hall: name('Hallway'), bath: name('Bathroom')};
   let pill = null, st = null, note = '', noteUntil = 0, sim = {}, feed = [], after = 0, mapIdx = null, simBox = null, lastRole = '';
   let fails = 0, ready = false, looked = false;
   const done = new Set(JSON.parse(sessionStorage.getItem('demo-done') || '[]'));
   const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
   const control = () => st && st.role === 'control';
   window.RESTRICTED_EDIT = control;                 // the map: the guest in control edits it like the owner
-  const plural = (n, w) => `${n || 0} ${w}${n === 1 ? '' : 's'}`;
+  I18N_PLURALS[LANG].action = i18n('action|actions').split('|');   // the engine's table has "rule"; this word is the demo's, its forms in the dictionary
+  const plural = (n, w) => `${n || 0} ${i18nPlural(w, n)}`;
 
   const css = document.createElement('style');
   css.textContent = `
@@ -74,6 +79,18 @@
     .demo-menu { position: fixed; right: 8px; top: 64px; background: #1a2129; border: 1px solid #2a333d; border-radius: 10px; z-index: var(--z-pop, 8500);
       display: flex; flex-direction: column; min-width: 180px; }
     .demo-menu button { background: none; border: 0; color: inherit; font: inherit; text-align: left; padding: 10px 14px; cursor: pointer; }
+    .demo-menu button.on { color: #3d8bfd; font-weight: 600; }
+    .demo-pill .demo-lang { min-width: 34px; font-weight: 600; letter-spacing: .5px; }
+    /* a right-to-left screen (Hebrew): the sides of the demo's own layout mirrored (the engine mirrors its own in app.css) */
+    [dir=rtl] .demo-pill { margin-right: 0; margin-left: 8px; }
+    [dir=rtl] .demo-menu { right: auto; left: 8px; }
+    [dir=rtl] .demo-menu button { text-align: right; }
+    [dir=rtl] .demo-side { left: auto; right: 0; }
+    [dir=rtl] body:not(.demo-wide) .demo-side { left: 0; }
+    [dir=rtl] body.demo-wide .demo-side { border-right: 0; border-left: 1px solid #2a333d; }
+    [dir=rtl] body.demo-wide.demo-map #app { margin-left: 0; margin-right: 320px; }
+    [dir=rtl] body.demo-wide.demo-fold.demo-map #app { margin-left: 0; margin-right: 44px; }
+    [dir=rtl] body.demo-map.demo-wide .demo-toasts { right: auto; left: 16px; }
     .demo-menu button:hover { background: #222b35; }
     @media (max-width: 1500px) { header .btn-text { display: none; } }   /* icons only: the header never wraps when the owner's buttons come with control */
     [data-m=underlay], body:not(.demo-ctl) [data-m=left], body:not(.demo-ctl) [data-m=walltool], body:not(.demo-ctl) [data-m=optool] { display: none !important; }   /* the owner's map tools: the guest in control only */
@@ -126,7 +143,7 @@
     @media (min-width: 641px) { .demo-pill .narrow { display: none; } }`;
   document.head.appendChild(css);
   document.body.classList.add('demo-on');
-  const veil = Object.assign(document.createElement('div'), {className: 'demo-veil', textContent: 'Resetting the demo flat...'});
+  const veil = Object.assign(document.createElement('div'), {className: 'demo-veil', textContent: i18n('Resetting the demo flat...')});
   const veilOn = text => { veil.textContent = text; veil.classList.add('on'); };
   const toasts = Object.assign(document.createElement('div'), {className: 'demo-toasts'});
   const cover = Object.assign(document.createElement('div'), {className: 'demo-wait'});    // out of turn: never the house
@@ -139,7 +156,7 @@
   function applyGrey(root) {
     for (const g of GREY) {
       (root || document).querySelectorAll(g.sel).forEach(el => {
-        if (g.text && el.textContent.trim() !== g.text) return;
+        if (g.text && el.textContent.trim() !== i18n(g.text)) return;   // the button as this screen words it
         if (el.dataset.demoOff) return;
         el.dataset.demoOff = '1';
         if (g.do === 'hide') { el.style.setProperty('display', 'none', 'important'); return; }
@@ -147,7 +164,7 @@
         el.onclick = null;                         // an inline handler of the page (the gear's) runs no more
         el.title = NA;
         el.setAttribute('aria-disabled', 'true');
-        el.addEventListener('click', ev => { ev.preventDefault(); ev.stopImmediatePropagation(); toast(NA); }, true);
+        el.addEventListener('click', ev => { ev.preventDefault(); ev.stopImmediatePropagation(); toast(E(NA)); }, true);
       });
     }
   }
@@ -156,47 +173,49 @@
   // ---- Settings in the demo: every page with what it does and why a house needs it ----
   // The engine itself greys a page whose routes the demo refuses ("Not available here"); this box says what the page
   // is for in a real house, so a guest learns the whole system even where the demo cannot run it.
-  const TRY = 'Try it: changes here are real for this turn and go back at the reset.';
-  const LOOK = 'In the demo: shown to read; it needs the real house (its network, servers or hardware).';
+  const TRY = i18n('Try it: changes here are real for this turn and go back at the reset.');
+  const LOOK = i18n('In the demo: shown to read; it needs the real house (its network, servers or hardware).');
   const WHY = {
-    overview: ['The house checks itself every few minutes: devices that stopped answering, low batteries, a full disk, a failed backup, certificates and services.',
-      'You open one page and see whether anything needs you, instead of finding out when a light does not switch.', LOOK],
-    rooms: ['The plan of the flat: rooms, their names and which thermometer speaks for each room.',
-      'Rules, voice and the map all speak in rooms ("turn off the bedroom"), so the house has to know where everything is.', TRY],
-    family: ['The people of the house, their phones and what each may do; the phone app pairs here.',
-      'Presence (who is home), notifications and rights (a child cannot open the gate) all hang on it.', LOOK],
-    weather: ['Where the forecast and the current weather come from: an online source or the house\'s own station.',
-      'Heating, blinds and watering rules use it, and the panels show it.', LOOK],
-    devices: ['Every device of the house in one list: what it is, how it is connected, which room it is in and whether it answers.',
-      'The one place to find a device, move it to another room or see why it is silent.', TRY],
-    zigbee: ['The Zigbee radio network: the gateway, every Zigbee device, its link quality, battery and pairing of new ones.',
-      'Most sensors and switches are Zigbee: cheap, battery-powered and local, no cloud. This is where they join the house.',
-      'In the demo: the devices are listed; pairing and the gateway need the real radio.'],
-    ir: ['Infrared blasters and the remotes they learned: air conditioners, TVs, fans without a network.',
-      'Old appliances join the house: a rule or a voice command presses their remote for you.', TRY],
-    tv: ['Every TV: its address, pairing, inputs and apps.', 'The house turns a TV on, switches its input and starts a film or an app.', TRY],
-    panels: ['Wall panels and tablets: their screens are laid out here (the builder), bound to rooms and given firmware.',
-      'A panel by the door or in the kitchen is the house\'s remote for everyone, no phone needed.',
-      'In the demo: layouts can be looked at and changed; pairing and firmware need a real panel.'],
-    nfc: ['NFC tags and cards: what each one starts when a phone or a reader touches it.', 'A tag by the bed says "good night"; a card at the door opens it.', LOOK],
-    computers: ['The computers of the house and the servers on them: firmware and app builds, speech, the big language model, the touchpad receivers. One broadcast finds which runs where.',
-      'Heavy work goes to the strongest computer; the house itself stays small and quiet.', LOOK],
-    rules: ['What happens when: a button, a sensor, a time or the sun starts actions on devices.',
-      'This is the "smart" in a smart home: lights that follow you, heating that knows you are out, an alarm on a leak.', TRY],
-    history: ['Everything that happened in the house and who did it: a person, a rule, a schedule, a voice command.',
-      'When something switched by itself, history tells you why.', TRY],
-    watchdog: ['The house\'s self-repair: what it restarts by itself, and when it forgets a device that is gone for good.',
-      'Small faults heal at night without you; you only hear about what it could not fix.', LOOK],
-    voice: ['The wake word, the answers and the satellites (microphones in the rooms).', 'Hands-free control, all on the house\'s own servers: no cloud listens.', LOOK],
-    lang: ['The language of the house (names, voice, panels) and of this screen.', 'Every family member may read the house in their own language.',
-      'In the demo: the demo speaks English only.'],
-    device: ['How this screen is signed in, and the app shortcut for its home screen.', 'Each screen has its own key; one lost tablet is cut off alone.', LOOK],
-    signin: ['Let another phone, tablet or computer of the home network in, with a short code.', 'No passwords to type on a wall panel or a TV.', LOOK],
-    backups: ['Nightly archives of all the house\'s settings and data, and downloads of them.', 'A dead disk or a wrong change costs a minute, not a weekend.', LOOK],
-    plugins: ['What is switched on (every part of the house is a plug-in) and new versions of the house.', 'The house grows by switching parts on, and updates itself safely.', LOOK],
-    restart: ['Starts every service of the house anew.', 'The last resort when something stays stuck; the house comes back by itself in a minute.', LOOK],
-    fwgen: ['yashGen: builds the firmware for the house\'s own ESP sensors and switches from a few clicks.', 'Home-made devices without writing code.', LOOK],
+    overview: [i18n('The house checks itself every few minutes: devices that stopped answering, low batteries, a full disk, a failed backup, certificates and services.'),
+      i18n('You open one page and see whether anything needs you, instead of finding out when a light does not switch.'), LOOK],
+    rooms: [i18n('The plan of the flat: rooms, their names and which thermometer speaks for each room.'),
+      i18n('Rules, voice and the map all speak in rooms ("turn off the bedroom"), so the house has to know where everything is.'), TRY],
+    family: [i18n('The people of the house, their phones and what each may do; the phone app pairs here.'),
+      i18n('Presence (who is home), notifications and rights (a child cannot open the gate) all hang on it.'), LOOK],
+    weather: [i18n('Where the forecast and the current weather come from: an online source or the house\'s own station.'),
+      i18n('Heating, blinds and watering rules use it, and the panels show it.'), LOOK],
+    devices: [i18n('Every device of the house in one list: what it is, how it is connected, which room it is in and whether it answers.'),
+      i18n('The one place to find a device, move it to another room or see why it is silent.'), TRY],
+    zigbee: [i18n('The Zigbee radio network: the gateway, every Zigbee device, its link quality, battery and pairing of new ones.'),
+      i18n('Most sensors and switches are Zigbee: cheap, battery-powered and local, no cloud. This is where they join the house.'),
+      i18n('In the demo: the devices are listed; pairing and the gateway need the real radio.')],
+    ir: [i18n('Infrared blasters and the remotes they learned: air conditioners, TVs, fans without a network.'),
+      i18n('Old appliances join the house: a rule or a voice command presses their remote for you.'), TRY],
+    tv: [i18n('Every TV: its address, pairing, inputs and apps.'), i18n('The house turns a TV on, switches its input and starts a film or an app.'), TRY],
+    panels: [i18n('Wall panels and tablets: their screens are laid out here (the builder), bound to rooms and given firmware.'),
+      i18n('A panel by the door or in the kitchen is the house\'s remote for everyone, no phone needed.'),
+      i18n('In the demo: layouts can be looked at and changed; pairing and firmware need a real panel.')],
+    nfc: [i18n('NFC tags and cards: what each one starts when a phone or a reader touches it.'), i18n('A tag by the bed says "good night"; a card at the door opens it.'), LOOK],
+    computers: [i18n('The computers of the house and the servers on them: firmware and app builds, speech, the big language model, the touchpad receivers. One broadcast finds which runs where.'),
+      i18n('Heavy work goes to the strongest computer; the house itself stays small and quiet.'), LOOK],
+    rules: [i18n('What happens when: a button, a sensor, a time or the sun starts actions on devices.'),
+      i18n('This is the "smart" in a smart home: lights that follow you, heating that knows you are out, an alarm on a leak.'), TRY],
+    history: [i18n('Everything that happened in the house and who did it: a person, a rule, a schedule, a voice command.'),
+      i18n('When something switched by itself, history tells you why.'), TRY],
+    watchdog: [i18n('The house\'s self-repair: what it restarts by itself, and when it forgets a device that is gone for good.'),
+      i18n('Small faults heal at night without you; you only hear about what it could not fix.'), LOOK],
+    voice: [i18n('The wake word, the answers and the satellites (microphones in the rooms).'), i18n('Hands-free control, all on the house\'s own servers: no cloud listens.'), LOOK],
+    lang: [i18n('The language of the house (names, voice, panels) and of this screen.'), i18n('Every family member may read the house in their own language.'),
+      i18n('In the demo: this screen speaks English, Russian or Hebrew, each browser its own, and the names of the flat follow it; a name you typed stays as typed. The house\'s language stays.')],
+    device: [i18n('How this screen is signed in, and the app shortcut for its home screen.'), i18n('Each screen has its own key; one lost tablet is cut off alone.'), LOOK],
+    signin: [i18n('Let another phone, tablet or computer of the home network in, with a short code.'), i18n('No passwords to type on a wall panel or a TV.'), LOOK],
+    backups: [i18n('Nightly archives of all the house\'s settings and data, and downloads of them.'), i18n('A dead disk or a wrong change costs a minute, not a weekend.'), LOOK],
+    plugins: [i18n('What is switched on (every part of the house is a plug-in) and new versions of the house.'), i18n('The house grows by switching parts on, and updates itself safely.'), LOOK],
+    restart: [i18n('Starts every service of the house anew.'), i18n('The last resort when something stays stuck; the house comes back by itself in a minute.'), LOOK],
+    fwgen: [i18n('yashGen: builds the firmware for the house\'s own ESP sensors and switches from a few clicks.'), i18n('Home-made devices without writing code.'), LOOK],
   };
+  // a hint of the house's help that is not true here, said as it is in the demo (the engine's own caption and "?" keep their words)
+  const HINT = {'settings.lang.lang': i18n('The names of the flat change with this screen\'s language; a name you typed stays as typed.')};
   // every control of a Settings page that has a hint in the house's help (the "?" of the header) shows it under itself
   let hintQueued = false;
   function drawHints() {
@@ -211,7 +230,7 @@
       if (!el || el.closest('svg, .demo-why, .demo-items')) continue;
       if (el.closest('.stx-tabs')) continue;                     // the page's tabs: the box above says what they are
       if (body.querySelector(`.demo-hint[data-h="${CSS.escape(e.id)}"]`)) continue;
-      const text = `<b>${E(i18n(e.title || ''))}:</b> ${E(i18n(e.text))}`;
+      const text = `<b>${E(i18n(e.title || ''))}:</b> ${E(HINT[e.id] || i18n(e.text))}`;
       // a row of a settings list: the hint under that row; anything else (a toolbar, a group of buttons, the map's bar):
       // a line of "On this page" in the box above, so the page's own layout never moves
       const row = el.closest('.row');
@@ -230,7 +249,7 @@
       let list = why.querySelector('.demo-onpage');
       if (!list) {
         list = Object.assign(document.createElement('div'), {className: 'demo-onpage'});
-        list.innerHTML = '<p><b>On this page:</b></p>';
+        list.innerHTML = `<p><b>${E(i18n('On this page:'))}</b></p>`;
         why.append(list);
       }
       list.append(h);
@@ -239,51 +258,51 @@
   const queueHints = () => { if (!hintQueued) { hintQueued = true; requestAnimationFrame(drawHints); } };
 
   // the plug-ins this demo keeps off still get their Settings page: each of its items, what it is and why
-  const OFF = 'Not in this demo: it needs the real house. Here is what the page holds there.';
+  const OFF = i18n('Not in this demo: it needs the real house. Here is what the page holds there.');
   const SHOW = {
-    computers: [['Computers', [
-      ['The card of a computer', 'Whether the house reaches it (its key logs in, sudo asks no password), its name, and which TV and input its screen is: read from the screen\'s EDID, so "the PC on the LG, HDMI 3" is known by itself.'],
-      ['Search the network / Add by address', 'Finds the house\'s other computers, or takes one by hand. The house logs in with its own key only.'],
-      ['One broadcast: who runs what', 'Every computer answers a single question of the house with the servers it runs, so a new receiver or player appears without typing an address.'],
-    ]], ['Servers', [
-      ['Build server', 'Compiles the firmware of the house\'s own ESP sensors, switches and wall panels. Heavy work, so it runs on the strongest computer, not on the house.'],
-      ['Android app builder', 'Builds the house\'s phone app and the wall-panel launcher with the house\'s own address and keys inside: no app store.'],
-      ['Speech (TTS)', 'Turns the house\'s answers into a voice for the satellites and panels, on a computer of the house: nothing goes to the cloud.'],
-      ['Big model (LLM)', 'A local language model answers free questions ("is the washing done?") and turns sentences into commands. It wants a GPU, so it lives on the gaming PC.'],
-      ['yashGen firmware builder', 'Makes the firmware of a new home-made device from a few clicks: pick the board and the parts, get a working device.'],
-      ['Player', 'mpv on the computer at a TV: the house turns the TV on, picks the input and plays a film, with Continue and the next episode.'],
-      ['Touchmouse receiver', 'Lets a phone or a wall panel be the touchpad and keyboard of that computer: pointer, clicks, scrolling, media keys and typed text.'],
+    computers: [[i18n('Computers'), [
+      [i18n('The card of a computer'), i18n('Whether the house reaches it (its key logs in, sudo asks no password), its name, and which TV and input its screen is: read from the screen\'s EDID, so "the PC on the LG, HDMI 3" is known by itself.')],
+      [i18n('Search the network / Add by address'), i18n('Finds the house\'s other computers, or takes one by hand. The house logs in with its own key only.')],
+      [i18n('One broadcast: who runs what'), i18n('Every computer answers a single question of the house with the servers it runs, so a new receiver or player appears without typing an address.')],
+    ]], [i18n('Servers'), [
+      [i18n('Build server'), i18n('Compiles the firmware of the house\'s own ESP sensors, switches and wall panels. Heavy work, so it runs on the strongest computer, not on the house.')],
+      [i18n('Android app builder'), i18n('Builds the house\'s phone app and the wall-panel launcher with the house\'s own address and keys inside: no app store.')],
+      [i18n('Speech (TTS)'), i18n('Turns the house\'s answers into a voice for the satellites and panels, on a computer of the house: nothing goes to the cloud.')],
+      [i18n('Big model (LLM)'), i18n('A local language model answers free questions ("is the washing done?") and turns sentences into commands. It wants a GPU, so it lives on the gaming PC.')],
+      [i18n('yashGen firmware builder'), i18n('Makes the firmware of a new home-made device from a few clicks: pick the board and the parts, get a working device.')],
+      [i18n('Player'), i18n('mpv on the computer at a TV: the house turns the TV on, picks the input and plays a film, with Continue and the next episode.')],
+      [i18n('Touchmouse receiver'), i18n('Lets a phone or a wall panel be the touchpad and keyboard of that computer: pointer, clicks, scrolling, media keys and typed text.')],
     ]]],
-    touchmouse: [['Touchmouse', [
-      ['What it is', 'A phone (the Yash! app) or a wall panel becomes a touchpad for a TV box or a computer at a TV: no wireless mouse on the sofa.'],
-      ['Receivers', 'Each computer or TV box that takes it runs a small receiver. Computers of the house get it from their card, and the house finds them by itself; a TV box can be added by address.'],
-      ['Pad and buttons', 'Move, tap to click, two fingers to scroll; a row of back, play/pause, forward and volume, plus arrows and Enter for TV menus.'],
-      ['Typing', 'Text typed on the phone appears on the computer, any language: search a film without a keyboard.'],
-      ['Safety', 'It works only inside the home network and the house\'s VPN; nothing of it reaches the internet.'],
+    touchmouse: [[i18n('Touchmouse'), [
+      [i18n('What it is'), i18n('A phone (the Yash! app) or a wall panel becomes a touchpad for a TV box or a computer at a TV: no wireless mouse on the sofa.')],
+      [i18n('Receivers'), i18n('Each computer or TV box that takes it runs a small receiver. Computers of the house get it from their card, and the house finds them by itself; a TV box can be added by address.')],
+      [i18n('Pad and buttons'), i18n('Move, tap to click, two fingers to scroll; a row of back, play/pause, forward and volume, plus arrows and Enter for TV menus.')],
+      [i18n('Typing'), i18n('Text typed on the phone appears on the computer, any language: search a film without a keyboard.')],
+      [i18n('Safety'), i18n('It works only inside the home network and the house\'s VPN; nothing of it reaches the internet.')],
     ]]],
-    family: [['Family', [
-      ['Members', 'Each person of the house with a name, a photo and a phone.'],
-      ['The phone app', 'Pairs a phone with the house: controls, notifications, the touchpad, films; it updates itself from the house.'],
-      ['Rights', 'What each one may do: a child switches the lights but not the gate.'],
-      ['Presence', 'Who is home, from the phones: rules can heat up before you arrive and switch everything off when the last one leaves.'],
+    family: [[i18n('Family'), [
+      [i18n('Members'), i18n('Each person of the house with a name, a photo and a phone.')],
+      [i18n('The phone app'), i18n('Pairs a phone with the house: controls, notifications, the touchpad, films; it updates itself from the house.')],
+      [i18n('Rights'), i18n('What each one may do: a child switches the lights but not the gate.')],
+      [i18n('Presence'), i18n('Who is home, from the phones: rules can heat up before you arrive and switch everything off when the last one leaves.')],
     ]]],
-    weather: [['Weather', [
-      ['Source', 'Where the forecast comes from: an online service, or the house\'s own weather station.'],
-      ['Uses', 'Panels and clocks show it; rules close the blinds in a heatwave, skip watering when rain comes.'],
+    weather: [[i18n('Weather'), [
+      [i18n('Source'), i18n('Where the forecast comes from: an online service, or the house\'s own weather station.')],
+      [i18n('Uses'), i18n('Panels and clocks show it; rules close the blinds in a heatwave, skip watering when rain comes.')],
     ]]],
-    nfc: [['NFC tags', [
-      ['Tags', 'Stickers and cards: touch one with a phone and the house does something.'],
-      ['Add by tapping', 'Press Add, touch the new tag with any family phone: it is in the house, ready for a rule.'],
-      ['Rules', '"A tag was tapped" starts any rule: a tag at the bed says good night, a card at the door opens it.'],
+    nfc: [[i18n('NFC tags'), [
+      [i18n('Tags'), i18n('Stickers and cards: touch one with a phone and the house does something.')],
+      [i18n('Add by tapping'), i18n('Press Add, touch the new tag with any family phone: it is in the house, ready for a rule.')],
+      [i18n('Rules'), i18n('"A tag was tapped" starts any rule: a tag at the bed says good night, a card at the door opens it.')],
     ]]],
-    voice: [['Voice', [
-      ['Wake word', 'The word that wakes the house; everything before it stays on the satellite.'],
-      ['Satellites', 'Small microphones and speakers in the rooms; they know their room, so "turn off the light" means this room.'],
-      ['Answers', 'Spoken by the house\'s own speech server; free questions go to the local big model.'],
+    voice: [[i18n('Voice'), [
+      [i18n('Wake word'), i18n('The word that wakes the house; everything before it stays on the satellite.')],
+      [i18n('Satellites'), i18n('Small microphones and speakers in the rooms; they know their room, so "turn off the light" means this room.')],
+      [i18n('Answers'), i18n('Spoken by the house\'s own speech server; free questions go to the local big model.')],
     ]]],
-    fwgen: [['yashGen', [
-      ['The builder', 'Pick a board and parts (sensors, relays, a screen) and get firmware for a home-made device, flashed over the network.'],
-      ['Why', 'Cheap ESP boards become exactly the device the house needs, with no code written by hand.'],
+    fwgen: [[i18n('yashGen'), [
+      [i18n('The builder'), i18n('Pick a board and parts (sensors, relays, a screen) and get firmware for a home-made device, flashed over the network.')],
+      [i18n('Why'), i18n('Cheap ESP boards become exactly the device the house needs, with no code written by hand.')],
     ]]],
   };
   function showcase(subject) {
@@ -294,7 +313,7 @@
   }
   const SHOW_AT = {computers: 'computers', touchmouse: 'computers', family: 'family', weather: 'weather', nfc: 'nfc', voice: 'voice', fwgen: 'fwgen'};
   const showSettings = Object.keys(SHOW)          // all of them are off here (compose.demo.yml PLUGINS; a test checks)
-    .map(k => ({subject: SHOW_AT[k], title: SHOW[k][0][0] === 'Computers' ? 'Computers and servers' : SHOW[k][0][0], render: showcase(k)}));
+    .map(k => ({subject: SHOW_AT[k], title: k === 'computers' ? i18n('Computers and servers') : SHOW[k][0][0], render: showcase(k)}));
 
   function stPageId() {             // the page drawn (a link to a page that is not here opens another one)
     if (typeof ST !== 'undefined' && ST.page) return ST.page;
@@ -311,7 +330,7 @@
     if (!w) return;
     const box = Object.assign(document.createElement('div'), {className: 'demo-why'});
     box.dataset.page = id;
-    box.innerHTML = `<p><b>What it does.</b> ${E(w[0])}</p><p><b>Why a house needs it.</b> ${E(w[1])}</p><p class="dm">${E(w[2])}</p>`;
+    box.innerHTML = `<p><b>${E(i18n('What it does.'))}</b> ${E(w[0])}</p><p><b>${E(i18n('Why a house needs it.'))}</b> ${E(w[1])}</p><p class="dm">${E(w[2])}</p>`;
     body.prepend(box);
   }
   new MutationObserver(() => { drawWhy(); queueHints(); }).observe(document.body, {childList: true, subtree: true});
@@ -331,16 +350,21 @@
     if (!pill || !st) return;
     const msg = Date.now() < noteUntil ? ` <span class="tag">${E(note)}</span>` : '';
     let h;
-    if (!control()) { pill.innerHTML = ''; return; }        // out of turn the cover shows the wait
-    if (st.idle_s < 60 && st.idle_s < st.left_s) {         // nothing pressed for a while: the turn ends at 0
-      h = `<span class="tag" style="background:#6b4a10">Still there? <b>${E(mmss(st.idle_s))}</b></span>
-           <button data-a="stay" class="main">Yes</button><button data-a="release">Release</button>`;
-    } else {
-      h = `<span class="tag ctl">You are in control <b>${E(mmss(Math.min(st.left_s, st.idle_s)))}</b></span>
-           ${st.can_reset ? '<button data-a="reset" class="wide">Reset</button>' : ''}<button data-a="release">Release</button>`;
+    const lang = `<button data-a="lang" class="demo-lang" title="${E(i18n('Language'))}" aria-label="${E(i18n('Language'))}">${E(String(window.I18N_LANG || 'en').toUpperCase())}</button>`;
+    if (!control()) {                                       // out of turn the cover shows the wait; the language still changes
+      pill.innerHTML = `<span class="demo-pill">${lang}</span>`;
+      pill.querySelectorAll('button').forEach(b => { b.onclick = ev => { ev.stopPropagation(); act(b.dataset.a); }; });
+      return;
     }
-    const replay = `<button data-a="intro" class="replay" title="Replay the intro" aria-label="Replay the intro"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 9v6l5-3z" fill="currentColor"/></svg>&#8203;<span class="wide">Intro</span></button>`;           // the zero-width space: a text line, so the height of the pill's other buttons
-    pill.innerHTML = `<span class="demo-pill">${replay}${h}${msg}<button data-a="menu" class="narrow" aria-label="Menu">${Home.icon('more', 16)}</button></span>`;
+    if (st.idle_s < 60 && st.idle_s < st.left_s) {         // nothing pressed for a while: the turn ends at 0
+      h = `<span class="tag" style="background:#6b4a10">${E(i18n('Still there?'))} <b>${E(mmss(st.idle_s))}</b></span>
+           <button data-a="stay" class="main">${E(i18n('Yes'))}</button><button data-a="release">${E(i18n('Release'))}</button>`;
+    } else {
+      h = `<span class="tag ctl">${E(i18n('You are in control'))} <b>${E(mmss(Math.min(st.left_s, st.idle_s)))}</b></span>
+           ${st.can_reset ? `<button data-a="reset" class="wide">${E(i18n('Reset'))}</button>` : ''}<button data-a="release">${E(i18n('Release'))}</button>`;
+    }
+    const replay = `<button data-a="intro" class="replay" title="${E(i18n('Replay the intro'))}" aria-label="${E(i18n('Replay the intro'))}"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 9v6l5-3z" fill="currentColor"/></svg>&#8203;<span class="wide">${E(i18n('Intro'))}</span></button>`;           // the zero-width space: a text line, so the height of the pill's other buttons
+    pill.innerHTML = `<span class="demo-pill">${lang}${replay}${h}${msg}<button data-a="menu" class="narrow" aria-label="${E(i18n('Menu'))}">${Home.icon('more', 16)}</button></span>`;
     pill.querySelectorAll('button').forEach(b => { b.onclick = ev => { ev.stopPropagation(); act(b.dataset.a); }; });
   }
 
@@ -350,8 +374,8 @@
     const items = [];
     const hidden = [...document.querySelectorAll('.demo-hide-narrow button, .demo-hide-narrow')].filter(b => b.tagName === 'BUTTON');
     hidden.forEach(b => items.push([b.textContent.trim(), () => b.click()]));
-    if (control() && st.can_reset) items.push(['Reset the flat', () => act('reset')]);
-    items.push(['Settings', () => openSettings()]);
+    if (control() && st.can_reset) items.push([i18n('Reset the flat'), () => act('reset')]);
+    items.push([i18n('Settings'), () => openSettings()]);
     m.innerHTML = items.map((it, i) => `<button data-i="${i}">${E(it[0])}</button>`).join('');
     m.querySelectorAll('button').forEach(b => { b.onclick = () => { m.remove(); items[+b.dataset.i][1](); }; });
     document.body.appendChild(m);
@@ -360,15 +384,28 @@
 
   function markHeader() {             // History and Health go into the menu on a narrow screen
     document.querySelectorAll('header button, header .plugslot > *').forEach(b => {
-      if (/^(History|Health)/.test((b.textContent || '').trim()) && !b.closest('.demo-pill')) b.classList.add('demo-hide-narrow');
+      const t = (b.textContent || '').trim();
+      if ([i18n('History'), i18n('Health')].some(w => t.startsWith(w)) && !b.closest('.demo-pill')) b.classList.add('demo-hide-narrow');
     });
+  }
+
+  // the screen's language: English, Russian, Hebrew (what the demo opened, each written in itself); the page reloads in it
+  function langMenu() {
+    document.querySelector('.demo-menu')?.remove();
+    const m = Object.assign(document.createElement('div'), {className: 'demo-menu'});
+    const langs = (window.i18nLangs ? window.i18nLangs() : ['en']).filter(l => (window.I18N_NAMES || {})[l]);
+    m.innerHTML = langs.map(l => `<button data-l="${E(l)}" lang="${E(l)}"${l === window.I18N_LANG ? ' class="on"' : ''}>${E(window.I18N_NAMES[l])}</button>`).join('');
+    m.querySelectorAll('button').forEach(b => { b.onclick = () => { m.remove(); if (b.dataset.l !== window.I18N_LANG) window.setLang(b.dataset.l); }; });
+    document.body.appendChild(m);
+    setTimeout(() => document.addEventListener('click', () => m.remove(), {once: true}), 0);
   }
 
   async function act(a) {
     if (a === 'menu') return menu();
+    if (a === 'lang') return langMenu();
     if (a === 'intro') return intro();
     if (a === 'stay') a = 'still';
-    if (a === 'reset' && !confirm('Reset the flat to its start? Everything changed in this turn goes back.')) return;
+    if (a === 'reset' && !confirm(i18n('Reset the flat to its start? Everything changed in this turn goes back.'))) return;
     try {
       if (a === 'logout') {
         await Home.api('/api/demo/logout', {method: 'POST'}).catch(() => {});
@@ -376,7 +413,7 @@
         return location.replace('/try');
       }
       st = await Home.api(`/api/demo/${a}`, {method: 'POST'});
-      if (a === 'reset') veilOn('Resetting the demo flat...');
+      if (a === 'reset') veilOn(i18n('Resetting the demo flat...'));
       roleSeen();
     } catch (e) {
       note = why(e); noteUntil = Date.now() + 6000;
@@ -387,13 +424,14 @@
 
   // a refused press always says why
   function why(e) {
-    if (e && e.status === 429 && !e.detail) return 'Too many presses at once: wait a second and try again';
-    return (e && (e.detail || e.message)) || String(e);
+    if (e && e.status === 429 && !e.detail) return i18n('Too many presses at once: wait a second and try again');
+    const said = (e && (e.detail || e.message)) || String(e), t = i18n(said);
+    return t !== said ? t : (e && e.message) || said;     // the lease's and the limits' refusals are in the dictionary; e.message: the engine's own translation
   }
 
-  const notYours = () => toast('Your turn is over: the flat is not yours now.');
-  const ENDED = {'tab closed': 'the page was in the background for over 30 s', idle: 'nothing was pressed for 3 minutes',
-                 'time is up': 'the 15 minutes were up', released: 'you released it', 'signed out': 'you signed out'};
+  const notYours = () => toast(E(i18n('Your turn is over: the flat is not yours now.')));
+  const ENDED = {'tab closed': i18n('the page was in the background for over 30 s'), idle: i18n('nothing was pressed for 10 minutes'),
+                 'time is up': i18n('the 15 minutes were up'), released: i18n('you released it'), 'signed out': i18n('you signed out')};
 
   function roleSeen() {                              // after every answer that carries the role
     drawCover();
@@ -404,7 +442,7 @@
     document.body.classList.toggle('demo-ctl', st.role === 'control');
     window.dispatchEvent(new Event('restricted-role'));        // the map: edit or not, from the first answer on
     if (control()) {
-      if (was) { toast('<b>Your turn.</b> The flat is yours for up to 15 min.', 7000); Home.openTab('p:map'); markBar(); }
+      if (was) { toast(`<b>${E(i18n('Your turn.'))}</b> ${E(i18n('The flat is yours for up to 15 min.'))}`, 7000); Home.openTab('p:map'); markBar(); }
       if (ready) firstLook();
     }
   }
@@ -421,21 +459,21 @@
     const err = Date.now() < noteUntil ? `<p class="err">${E(note)}</p>` : '';
     const btn = (a, label, main) => `<button class="demo-btn${main ? ' main' : ''}" data-a="${a}">${E(label)}</button>`;
     let h;
-    if (!st) h = '<h1>Yashome demo</h1><p class="demo-dim">Connecting...</p>';
+    if (!st) h = `<h1>${E(i18n('Yashome demo'))}</h1><p class="demo-dim">${E(i18n('Connecting...'))}</p>`;
     else if (st.position) {
-      const wait = st.eta_s < 60 ? 'Free in under a minute' : `Free in about ${Math.ceil(st.eta_s / 60)} min`;
-      h = `<h1>${st.busy ? 'Demo is busy' : 'The flat is being reset'}</h1><p class="big">${E(wait)}</p>
-        <p>You are #${st.position} in line. Keep this page open: the demo opens by itself when your turn comes.</p>
-        <p class="demo-dim">One guest at a time, up to 15 min each.</p>${err}<div class="demo-row">${btn('leave', 'Leave the line')}</div>`;
+      const wait = st.eta_s < 60 ? i18n('Free in under a minute') : i18n('Free in about {0} min', Math.ceil(st.eta_s / 60));
+      h = `<h1>${E(st.busy ? i18n('Demo is busy') : i18n('The flat is being reset'))}</h1><p class="big">${E(wait)}</p>
+        <p>${E(i18n('You are #{0} in line. Keep this page open: the demo opens by itself when your turn comes.', st.position))}</p>
+        <p class="demo-dim">${E(i18n('One guest at a time, up to 15 min each.'))}</p>${err}<div class="demo-row">${btn('leave', i18n('Leave the line'))}</div>`;
     } else if (st.summary) {
-      const s = st.summary, fb = window.__demoFeedback ? `<p><a href="${E(window.__demoFeedback)}" target="_blank" rel="noopener">Tell us what you think</a></p>` : '';
-      h = `<h1>Thanks for trying Yashome</h1><p class="demo-dim">Your turn ended: ${E(ENDED[s.why] || s.why || 'it is over')}.</p>
-        <p>${E(s.minutes)} min in control, ${E(plural(s.actions, 'action'))}, ${E(plural(s.rules, 'rule'))} fired, ${done.size} of ${TASKS.length} things tried.</p>
-        <p class="demo-dim">The flat goes back to its start for the next guest.</p>${fb}${err}
-        <div class="demo-row">${btn('take', 'Get in line again', true)}${btn('logout', 'Sign out')}</div>`;
+      const s = st.summary, fb = window.__demoFeedback ? `<p><a href="${E(window.__demoFeedback)}" target="_blank" rel="noopener">${E(i18n('Tell us what you think'))}</a></p>` : '';
+      h = `<h1>${E(i18n('Thanks for trying Yashome'))}</h1><p class="demo-dim">${E(i18n('Your turn ended: {0}.', ENDED[s.why] || s.why || i18n('it is over')))}</p>
+        <p>${E(i18n('{0} min in control, {1}, {2} fired, {3} of {4} things tried.', s.minutes, plural(s.actions, 'action'), plural(s.rules, 'rule'), done.size, TASKS.length))}</p>
+        <p class="demo-dim">${E(i18n('The flat goes back to its start for the next guest.'))}</p>${fb}${err}
+        <div class="demo-row">${btn('take', i18n('Get in line again'), true)}${btn('logout', i18n('Sign out'))}</div>`;
     } else {
-      h = `<h1>You are not in line</h1><p class="demo-dim">Your place was given up: the page was closed or left the line.</p>${err}
-        <div class="demo-row">${btn('take', 'Get in line', true)}${btn('logout', 'Sign out')}</div>`;
+      h = `<h1>${E(i18n('You are not in line'))}</h1><p class="demo-dim">${E(i18n('Your place was given up: the page was closed or left the line.'))}</p>${err}
+        <div class="demo-row">${btn('take', i18n('Get in line'), true)}${btn('logout', i18n('Sign out'))}</div>`;
     }
     if (h === coverHtml) return;
     coverHtml = h;
@@ -450,7 +488,7 @@
       veil.classList.remove('on');
       roleSeen();
     } catch (e) {
-      if (++fails >= 2) veilOn('Reconnecting to the demo...');      // a reset restarts the backend; a banner, never a block
+      if (++fails >= 2) veilOn(i18n('Reconnecting to the demo...'));      // a reset restarts the backend; a banner, never a block
     }
     markHeader(); drawPill(); drawSim();
   }
@@ -460,24 +498,24 @@
   const isOn = v => v === true || v === 'ON' || v === 'on';
   const alexIn = () => (sim.residents || {}).Alex === 'bath';
   const simPost = (a, body) => Home.api(`/api/demo/sim/${a}`, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
-  const send = async (dev, code, value) => { if (!await Home.sendControl(dev, code, value)) throw new Error('The house refused it'); };
+  const send = async (dev, code, value) => { if (!await Home.sendControl(dev, code, value)) throw new Error(i18n('The house refused it')); };
   const TASKS = [
-    {id: 'light', kind: 'switch', text: 'Living room ceiling light', see: 'The lamp lights up on the plan.', hl: ['Living room ceiling'],
-     get: () => isOn(val('Living room ceiling', 'state')), set: v => send('Living room ceiling', 'state', v), did: v => `Living room ceiling ${v ? 'on' : 'off'}`},
-    {id: 'ac', kind: 'ac', text: 'Bedroom AC', see: 'Cool or heat to the degrees set; the room follows over the next minutes.', hl: ['bedroom_ac']},
-    {id: 'lock', kind: 'lock', text: 'Front door', see: 'The lock on the plan shows it; a rule tells the hallway.', hl: ['front_lock'],
+    {id: 'light', kind: 'switch', text: i18n('Living room ceiling light'), see: i18n('The lamp lights up on the plan.'), hl: ['Living room ceiling'],
+     get: () => isOn(val('Living room ceiling', 'state')), set: v => send('Living room ceiling', 'state', v), did: v => v ? fill('task on', '{0} on', name('Living room ceiling')) : fill('task off', '{0} off', name('Living room ceiling'))},
+    {id: 'ac', kind: 'ac', text: name('Bedroom AC'), see: i18n('Cool or heat to the degrees set; the room follows over the next minutes.'), hl: ['bedroom_ac']},
+    {id: 'lock', kind: 'lock', text: name('Front door'), see: i18n('The lock on the plan shows it; a rule tells the hallway.'), hl: ['front_lock'],
      get: () => ![false, 'UNLOCKED', 'unlocked'].includes(val('front_lock', 'locked')), set: v => send('front_lock', 'locked', v),
-     did: v => `Front door ${v ? 'locked' : 'unlocked'}`},
-    {id: 'window', kind: 'window', text: 'Living room window', see: 'Opened with the AC on, a rule switches the AC off.', hl: ['Living room window', 'living_ac'],
+     did: v => v ? fill('task locked', '{0} locked', name('Front door')) : fill('task unlocked', '{0} unlocked', name('Front door'))},
+    {id: 'window', kind: 'window', text: name('Living room window'), see: i18n('Opened with the AC on, a rule switches the AC off.'), hl: ['Living room window', 'living_ac'],
      get: () => val('Living room window', 'contact') === false, set: v => simPost('event', {name: v ? 'window_open' : 'window_close'}),
-     did: v => `Living room window ${v ? 'open' : 'closed'}`},
-    {id: 'bell', kind: 'press', text: 'Doorbell', see: 'A rule switches the hallway light on.', hl: ['Doorbell'],
-     label: () => 'Ring', set: () => simPost('event', {name: 'doorbell'}), did: () => 'Doorbell rang'},
-    {id: 'move', kind: 'press', text: 'Alex: the bathroom and back', see: 'The radar sees Alex; a rule switches the light on, then off.', hl: ['bathroom_radar'],
-     label: () => alexIn() ? 'Back' : 'Send', set: () => simPost('move', {who: 'Alex', room: alexIn() ? 'living' : 'bath'}),
-     did: () => alexIn() ? 'Alex went back to the living room' : 'Alex went to the bathroom'},
-    {id: 'drag', kind: 'note', text: 'Drag a device to a new place', hl: [],
-     see: 'On the plan, as the owner does: rename it, add a room, wire it. All of it goes back at the reset.'},
+     did: v => v ? fill('task open', '{0} open', name('Living room window')) : fill('task closed', '{0} closed', name('Living room window'))},
+    {id: 'bell', kind: 'press', text: name('Doorbell'), see: i18n('A rule switches the hallway light on.'), hl: ['Doorbell'],
+     label: () => alt('Ring (doorbell)', 'Ring'), set: () => simPost('event', {name: 'doorbell'}), did: () => fill('task rang', '{0} rang', name('Doorbell'))},
+    {id: 'move', kind: 'press', text: i18n('{0}: the bathroom and back', name('Alex')), see: i18n('The radar sees Alex; a rule switches the light on, then off.'), hl: ['bathroom_radar'],
+     label: () => alexIn() ? i18n('Back') : i18n('Send'), set: () => simPost('move', {who: 'Alex', room: alexIn() ? 'living' : 'bath'}),
+     did: () => alexIn() ? i18n('{0} went back to the living room', name('Alex')) : i18n('{0} went to the bathroom', name('Alex'))},
+    {id: 'drag', kind: 'note', text: i18n('Drag a device to a new place'), hl: [],
+     see: i18n('On the plan, as the owner does: rename it, add a room, wire it. All of it goes back at the reset.')},
   ];
   const AC = 'bedroom_ac', AC_MODES = {                     // the AC's two modes as icons: a snowflake, a sun
     cool: '<path d="M12 2v20M4 6l16 12M20 6 4 18M9 3l3 3 3-3M9 21l3-3 3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
@@ -503,8 +541,8 @@
     if (t.kind === 'lock' || t.kind === 'window') return `<button class="demo-btn tstate" data-a="flip"></button>`;
     if (t.kind === 'press') return `<button class="demo-btn main" data-a="press"></button>`;
     if (t.kind === 'note') return '';                    // a thing to try on the plan itself
-    return `<span class="tac">${sw('acpow', 'Bedroom AC power')}${Object.entries(AC_MODES).map(([m, p]) => `<button class="demo-btn tmode" data-a="m-${m}" aria-label="${m === 'cool' ? 'Cool' : 'Heat'}" title="${m === 'cool' ? 'Cool' : 'Heat'}" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">${p}</svg></button>`).join('')}
-      <button class="demo-btn" data-a="tdown" aria-label="Cooler">-</button><b data-a="temp"></b><button class="demo-btn" data-a="tup" aria-label="Warmer">+</button></span>`;
+    return `<span class="tac">${sw('acpow', fill('task power', '{0} power', name('Bedroom AC')))}${Object.entries(AC_MODES).map(([m, p]) => `<button class="demo-btn tmode" data-a="m-${m}" aria-label="${E(m === 'cool' ? i18n('Cool') : i18n('Heat'))}" title="${E(m === 'cool' ? i18n('Cool') : i18n('Heat'))}" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">${p}</svg></button>`).join('')}
+      <button class="demo-btn" data-a="tdown" aria-label="${E(i18n('Cooler'))}">-</button><b data-a="temp"></b><button class="demo-btn" data-a="tup" aria-label="${E(i18n('Warmer'))}">+</button></span>`;
   }
   function bindTask(row, t) {
     const q = a => row.querySelector(`[data-a="${a}"]`), key = (el, f) => { el.onclick = f; el.onkeydown = ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); f(); } }; };
@@ -512,9 +550,9 @@
     if (t.kind === 'lock' || t.kind === 'window') q('flip').onclick = () => { const v = !t.get(); actTask(t, () => t.set(v), t.did(v)); };
     if (t.kind === 'press') q('press').onclick = () => { const d = t.did(); actTask(t, t.set, d); };
     if (t.kind !== 'ac') return;
-    key(q('acpow'), () => { const v = !isOn(val(AC, 'power')); actTask(t, () => send(AC, 'power', v), `Bedroom AC ${v ? 'on' : 'off'}`); });
-    for (const m of Object.keys(AC_MODES)) q('m-' + m).onclick = () => actTask(t, () => send(AC, 'mode', m), `Bedroom AC: ${m}`);
-    const deg = d => { const v = Math.max(16, Math.min(30, (+val(AC, 'temp') || 23) + d)); actTask(t, () => send(AC, 'temp', String(v)), `Bedroom AC set to ${v} degrees`); };
+    key(q('acpow'), () => { const v = !isOn(val(AC, 'power')); actTask(t, () => send(AC, 'power', v), v ? fill('task on', '{0} on', name('Bedroom AC')) : fill('task off', '{0} off', name('Bedroom AC'))); });
+    for (const m of Object.keys(AC_MODES)) q('m-' + m).onclick = () => actTask(t, () => send(AC, 'mode', m), m === 'cool' ? fill('task cool', '{0}: cool', name('Bedroom AC')) : fill('task heat', '{0}: heat', name('Bedroom AC')));
+    const deg = d => { const v = Math.max(16, Math.min(30, (+val(AC, 'temp') || 23) + d)); actTask(t, () => send(AC, 'temp', String(v)), i18n('{0} set to {1} degrees', name('Bedroom AC'), v)); };
     q('tdown').onclick = () => deg(-1); q('tup').onclick = () => deg(1);
   }
   function drawTasks() {                          // after every state frame: each control shows the flat as it is now
@@ -528,8 +566,8 @@
       const tog = (el, on) => { el.classList.toggle('on', on); el.setAttribute('aria-checked', String(on)); el.setAttribute('aria-disabled', String(!can)); el.classList.toggle('off', !can); };
       const txt = (el, h) => { if (el && el.innerHTML !== h) el.innerHTML = h; };
       if (t.kind === 'switch') tog(q('sw'), t.get());
-      if (t.kind === 'lock') { const v = t.get(); txt(q('flip'), `${Home.icon(v ? 'lock' : 'unlock', 14)} ${v ? 'Locked' : 'Unlocked'}`); q('flip').setAttribute('aria-pressed', String(v)); }
-      if (t.kind === 'window') { const v = t.get(); txt(q('flip'), v ? 'Open' : 'Closed'); q('flip').setAttribute('aria-pressed', String(v)); }
+      if (t.kind === 'lock') { const v = t.get(); txt(q('flip'), `${Home.icon(v ? 'lock' : 'unlock', 14)} ${E(v ? alt('Locked (door)', 'Locked') : alt('Unlocked (door)', 'Unlocked'))}`); q('flip').setAttribute('aria-pressed', String(v)); }
+      if (t.kind === 'window') { const v = t.get(); txt(q('flip'), E(v ? alt('Open (window)', 'Open') : i18n('Closed'))); q('flip').setAttribute('aria-pressed', String(v)); }
       if (t.kind === 'press') txt(q('press'), E(t.label()));
       if (t.kind === 'ac') {
         tog(q('acpow'), isOn(val(AC, 'power')));
@@ -546,6 +584,55 @@
   }
 
   // ---- the feed: toasts and map highlights when the house acts on its own ----
+  // The server writes a line once, in English, for a flat shared by screens of both languages ("<name> <what> -> <name> <value>",
+  // __init__.py _on_event): here a line of known names and words is said again; any other (a name a guest typed) stays as sent.
+  const FEED = {pressed: i18n('pressed'), 'pressed twice': i18n('pressed twice'), held: i18n('held'), on: i18n('on'), off: i18n('off'), toggle: i18n('toggle'),
+    'went above its threshold': i18n('went above its threshold'), 'went below its threshold': i18n('went below its threshold'),
+    ON: i18n('on'), OFF: i18n('off'), true: i18n('on'), false: i18n('off'), True: i18n('on'), False: i18n('off'),
+    state: alt('state (feed)', 'state'), state_l1: alt('state (feed)', 'state_l1'), state_l2: alt('state (feed)', 'state_l2'), brightness: alt('brightness (feed)', 'brightness'),
+    power: alt('power (feed)', 'power'), temp: alt('temp (feed)', 'temp'), mode: alt('mode (feed)', 'mode'), fan: alt('fan (feed)', 'fan'), volume: alt('volume (feed)', 'volume'),
+    mute: alt('mute (feed)', 'mute'), input: alt('input (feed)', 'input'), locked: i18n('locked (lock)'),
+    cool: alt('cool (feed)', 'cool'), heat: alt('heat (feed)', 'heat'), dry: alt('dry (feed)', 'dry'), auto: alt('auto (feed)', 'auto'),
+    low: alt('low (feed)', 'low'), med: alt('med (feed)', 'med'), max: alt('max (feed)', 'max'),
+    'HDMI 1': 'HDMI 1', 'HDMI 2': 'HDMI 2'};
+  const SOURCE = {schedule: i18n('(schedule)'), inching: i18n('(timer)'), timer: i18n('(timer)')};
+  const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  const known = w => /^-?[\d.]+$/.test(w) || has(FEED, w);
+  const feedSaid = s => s.split(', ').map(p => {          // "on", "brightness 120", "on, brightness 120"
+    const m = p.match(/^(.+) (-?[\d.]+)$/);
+    return m && has(FEED, m[1]) ? `${FEED[m[1]]} ${m[2]}` : has(FEED, p) ? FEED[p] : p;
+  }).join(', ');
+  const feedKnown = s => s.split(', ').every(p => known(p) || known(p.replace(/ -?[\d.]+$/, '')));
+  const feedPart = s => {                                 // "<name> <what>": the longest name of the flat, as [name here, what, name]; null when the rest is not known
+    const w = s.split(' ');
+    for (let n = w.length; n >= 1; n--) {
+      const head = w.slice(0, n).join(' '), rest = w.slice(n).join(' ');
+      if (name(head) !== head && (!rest || feedKnown(rest))) return [name(head), rest, head];
+    }
+    return null;
+  };
+  // the server says what a contact sensor's gesture was (false: "off"), a person reads an open window; the presence device has a line of its own
+  const CONTACTS = ['Living room window', 'Bedroom window', 'Kids room door', 'Front door'];
+  const WHOLE = {'Who is home arrival': alt('someone came home (feed)', ''), 'Who is home departure': alt('everyone left (feed)', '')};
+  const feedSide = ([said, what, raw]) => {
+    if (!what) return said;
+    if (CONTACTS.includes(raw) && (what === 'on' || what === 'off')) return `${said}: ${/door$/.test(raw) ? (what === 'on' ? i18n('closed (door)') : i18n('open (door)')) : what === 'on' ? i18n('closed (contact)') : i18n('open (contact)')}`;
+    return `${said}: ${feedSaid(what)}`;
+  };
+  function feedLine(text) {
+    const [l, r, more] = text.split(' -> ');
+    if (r === undefined || more !== undefined) return text;
+    const src = r.match(/^(.*) \((schedule|inching|timer)\)$/), rhs = src ? src[1] : r, tail = src ? ' ' + SOURCE[src[2]] : '';
+    const a = feedPart(l);
+    if (a && feedKnown(rhs)) {                            // what a guest or a timer did: "<name> <code> -> <value>", said as a sentence
+      if (a[1] === 'locked') return `${a[0]}: ${/^(on|true)$/i.test(rhs) ? i18n('locked (lock)') : i18n('unlocked (lock)')}${tail}`;
+      if (a[1] === 'mute') return `${a[0]}: ${/^(on|true)$/i.test(rhs) ? i18n('sound off (mute)') : i18n('sound on (mute)')}${tail}`;
+      return `${a[0]}: ${/^(state|state_l1|state_l2|power)?$/.test(a[1]) ? '' : feedSaid(a[1]) + ' '}${feedSaid(rhs)}${tail}`;
+    }
+    const left = (has(WHOLE, l) && WHOLE[l]) || (a && feedSide(a)), b = feedPart(rhs);
+    return left && b ? `${left} -> ${feedSide(b)}${tail}` : text;
+  }
+
   async function poll() {
     try {
       const d = await Home.api(`/api/demo/feed?after=${after}`);
@@ -555,7 +642,8 @@
         feed.push(f);
         if (f.who === 'rule' && after) {
           const then = expect && Date.now() < expect.until;
-          toast(then ? `${E(expect.did)} &rarr; <b>${E(f.text.split(' -> ').pop())}</b> (rule)` : `<b>Rule fired:</b> ${E(f.text)}`, then ? 7000 : 5000);
+          const line = feedLine(f.text);
+          toast(then ? i18n('{0} &rarr; {1} (rule)', E(expect.did), `<b>${E(line.split(' -> ').pop())}</b>`) : `<b>${E(i18n('Rule fired:'))}</b> ${E(line)}`, then ? 7000 : 5000);
           highlight(f.device); highlight(f.src);
         }
       }
@@ -590,22 +678,23 @@
   }
 
   // ---- the Simulate tab: built once, then updated in place (a button under a finger is never replaced) ----
-  const EVENTS = [['doorbell', 'Ring the doorbell'], ['window_open', 'Open the living room window'], ['window_close', 'Close it'],
-    ['leak', 'Water leak in the kitchen'], ['leak_dry', 'Dry it'], ['smoke', 'Smoke in the kitchen'], ['smoke_clear', 'Clear it']];
+  const EVENTS = [['doorbell', i18n('Ring the doorbell')], ['window_open', i18n('Open the living room window')], ['window_close', i18n('Close it')],
+    ['leak', i18n('Water leak in the kitchen')], ['leak_dry', i18n('Dry it')], ['smoke', i18n('Smoke in the kitchen')], ['smoke_clear', i18n('Clear it')]];
+  const WEATHER = {clear: alt('clear (weather)', 'clear'), cloudy: i18n('cloudy'), rain: i18n('rain'), heatwave: i18n('heatwave')};
   function buildSim(box) {
     const b = (a, v, label) => `<button class="demo-btn" data-s="${a}" data-v="${E(v)}">${E(label)}</button>`;
     box.innerHTML = `<div class="demo-panel">
       <p data-x="status"></p>
-      <h3>Things to try</h3>${TASKS.map(t => `<div class="demo-task" data-t="${t.id}"><span class="txt">${E(t.text)}<span class="see">${E(t.see)}</span></span>
-        ${taskControl(t)}<span class="ck" title="Tried"></span></div>`).join('')}
-      <h3>Wall panel</h3><div class="demo-row"><button class="demo-btn" data-x="float">See the tablet</button><a class="demo-btn" href="/panel-builder?panel=playground" target="_blank" rel="noopener">Shape it in the builder</a></div>
-      <h3>Time</h3><div class="demo-row">${[1, 10, 60].map(x => b('speed', x, `x${x}`)).join('')}</div>
-      <h3>Weather <span class="demo-dim" data-x="held"></span></h3><div class="demo-row">${['clear', 'cloudy', 'rain', 'heatwave'].map(w => b('weather', w, w)).join('')}${b('weather', 'auto', 'Back to normal')}</div>
-      <h3>Events</h3><div class="demo-row" data-sec="events">${EVENTS.map(e => b('event', e[0], e[1])).join('')}</div>
-      <h3>Residents</h3><div data-sec="residents">${['Alex', 'Sam', 'Mia'].map(r => `<div class="demo-row" style="margin:4px 0"><b style="min-width:48px">${r}</b>
+      <h3>${E(i18n('Things to try'))}</h3>${TASKS.map(t => `<div class="demo-task" data-t="${t.id}"><span class="txt">${E(t.text)}<span class="see">${E(t.see)}</span></span>
+        ${taskControl(t)}<span class="ck" title="${E(i18n('Tried'))}"></span></div>`).join('')}
+      <h3>${E(i18n('Wall panel'))}</h3><div class="demo-row"><button class="demo-btn" data-x="float">${E(i18n('See the tablet'))}</button><a class="demo-btn" href="/panel-builder?panel=playground" target="_blank" rel="noopener">${E(i18n('Shape it in the builder'))}</a></div>
+      <h3>${E(i18n('Time'))}</h3><div class="demo-row">${[1, 10, 60].map(x => b('speed', x, `x${x}`)).join('')}</div>
+      <h3>${E(i18n('Weather'))} <span class="demo-dim" data-x="held"></span></h3><div class="demo-row">${Object.entries(WEATHER).map(([w, t]) => b('weather', w, t)).join('')}${b('weather', 'auto', i18n('Back to normal'))}</div>
+      <h3>${E(i18n('Events'))}</h3><div class="demo-row" data-sec="events">${EVENTS.map(e => b('event', e[0], e[1])).join('')}</div>
+      <h3>${E(i18n('Residents'))}</h3><div data-sec="residents">${['Alex', 'Sam', 'Mia'].map(r => `<div class="demo-row" style="margin:4px 0"><b style="min-width:48px">${E(name(r))}</b>
         <span class="demo-dim" style="min-width:90px" data-where="${r}"></span>
-        ${Object.entries(ROOMS).map(([k, n]) => b('move', `${r}=${k}`, n)).join('')}${b('move', `${r}=`, 'Out')}</div>`).join('')}</div>
-      <h3>What happened</h3><div class="demo-feed" data-x="feed"></div>
+        ${Object.entries(ROOMS).map(([k, n]) => b('move', `${r}=${k}`, n)).join('')}${b('move', `${r}=`, i18n('Out'))}</div>`).join('')}</div>
+      <h3>${E(i18n('What happened'))}</h3><div class="demo-feed" data-x="feed"></div>
     </div>`;
     TASKS.forEach(t => bindTask(box.querySelector(`.demo-task[data-t="${t.id}"]`), t));
     box.querySelector('[data-x="float"]').onclick = () => {        // over the map: press on the tablet, watch the flat react
@@ -632,10 +721,10 @@
     if (!box.querySelector('[data-x=status]')) buildSim(box);
     const can = control(), res = sim.residents || {};
     const set = (sel, text) => { const el = box.querySelector(sel); if (el && el.textContent !== text) el.textContent = text; };
-    const sd = side.querySelector('.shead .demo-dim'), sdt = can ? 'you are in control' : '';
+    const sd = side.querySelector('.shead .demo-dim'), sdt = can ? i18n('you are in control') : '';
     if (sd.textContent !== sdt) sd.textContent = sdt;
-    set('[data-x=status]', `Flat time ${sim.time || '--:--'} \u00b7 outside ${sim.outdoor ?? '-'}\u00b0 \u00b7 ${sim.weather || ''}`);
-    set('[data-x=held]', sim.held_until ? `(yours until ${sim.held_until})` : '(the day\'s own)');
+    set('[data-x=status]', i18n('Flat time {0} \u00b7 outside {1}\u00b0 \u00b7 {2}', sim.time || '--:--', sim.outdoor ?? '-', WEATHER[sim.weather] || sim.weather || ''));
+    set('[data-x=held]', sim.held_until ? i18n('(yours until {0})', sim.held_until) : i18n('(the day\'s own)'));
     box.querySelectorAll('[data-s]').forEach(el => {
       const a = el.dataset.s, v = el.dataset.v;
       const sel = a === 'speed' ? sim.speed === +v : a === 'weather' ? (v === 'auto' ? !sim.held_until : sim.held_until && sim.weather === v)
@@ -646,8 +735,8 @@
       else el.setAttribute('aria-disabled', 'true');
     });
     drawTasks();
-    box.querySelectorAll('[data-where]').forEach(el => { const w = res[el.dataset.where]; const t = w ? ROOMS[w] : 'out'; if (el.textContent !== t) el.textContent = t; });
-    const html = feed.slice(-15).reverse().map(f => `<div><span class="demo-dim">${new Date(f.ts * 1000).toTimeString().slice(0, 5)}</span> ${f.who === 'rule' ? '<b>rule</b>' : 'you'} - ${E(f.text)}${f.n > 1 ? ` <span class="demo-dim">x${f.n}</span>` : ''}</div>`).join('') || '<span class="demo-dim">Nothing yet.</span>';
+    box.querySelectorAll('[data-where]').forEach(el => { const w = res[el.dataset.where]; const t = w ? ROOMS[w] : i18n('out'); if (el.textContent !== t) el.textContent = t; });
+    const html = feed.slice(-15).reverse().map(f => `<div><span class="demo-dim">${new Date(f.ts * 1000).toTimeString().slice(0, 5)}</span> ${f.who === 'rule' ? `<b>${E(i18n('rule'))}</b>` : E(i18n('you'))} - ${E(feedLine(f.text))}${f.n > 1 ? ` <span class="demo-dim">x${f.n}</span>` : ''}</div>`).join('') || `<span class="demo-dim">${E(i18n('Nothing yet.'))}</span>`;
     const fd = box.querySelector('[data-x=feed]');
     if (fd && fd.innerHTML !== html) fd.innerHTML = html;
   }
@@ -655,65 +744,70 @@
   // ---- Ask the house (the header's field): no language model in the demo; example questions answered from the flat now ----
   const LIGHT = /light|ceiling|lamp|strip/i;
   const lights = () => Home.devices().filter(d => LIGHT.test(d.id + ' ' + (d.name || '')) && (d.controls || []).some(c => c.code === 'state'));
-  const nameOf = d => d.name || d.id;
-  const list = xs => xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1];
+  const nameOf = d => name(d.name || d.id);
+  const list = xs => xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ' ' + i18n('and') + ' ' + xs[xs.length - 1];
+  const IN_ROOM = {living: w => i18n('{0} is in the living room', w), kitchen: w => i18n('{0} is in the kitchen', w), bedroom: w => i18n('{0} is in the bedroom', w),
+    kids: w => i18n('{0} is in the kids room', w), hall: w => i18n('{0} is in the hallway', w), bath: w => i18n('{0} is in the bathroom', w)};
   const ASK = [
     ['Is anyone home?', async () => {
       const res = sim.residents || {}, here = Object.entries(res).filter(([, r]) => r), out = Object.keys(res).filter(k => !res[k]);
-      if (!here.length) return 'Nobody is home right now.';
-      return list(here.map(([w, r]) => `${w} is in the ${(ROOMS[r] || r).toLowerCase()}`)) + (out.length ? `; ${list(out)} ${out.length > 1 ? 'are' : 'is'} out.` : '.');
+      if (!here.length) return i18n('Nobody is home right now.');
+      const who = list(here.map(([w, r]) => IN_ROOM[r] ? IN_ROOM[r](name(w)) : `${name(w)}: ${r}`)), gone = list(out.map(name));
+      return who + (out.length ? '; ' + (out.length > 1 ? fill('residents out', '{0} are out.', gone) : fill('resident out', '{0} is out.', gone)) : '.');
     }],
     ['How warm is the bedroom?', async () => {
       const t = val('Bedroom climate', 'temperature'), h = val('Bedroom climate', 'humidity');
-      return t == null ? 'The bedroom sensor has not reported yet.' : `${(+t).toFixed(1)} degrees in the bedroom${h != null ? `, humidity ${Math.round(h)} %` : ''}.`;
+      if (t == null) return i18n('The bedroom sensor has not reported yet.');
+      return h != null ? i18n('{0} degrees in the bedroom, humidity {1} %.', (+t).toFixed(1), Math.round(h)) : i18n('{0} degrees in the bedroom.', (+t).toFixed(1));
     }],
     ['Which lights are on?', async () => {
       const on = lights().filter(d => isOn(val(d.id, 'state'))).map(nameOf);
-      return on.length ? `On now: ${list(on)}.` : 'All the lights are off.';
+      return on.length ? i18n('On now: {0}.', list(on)) : i18n('All the lights are off.');
     }],
     ['Turn off all the lights', async () => {
       const on = lights().filter(d => isOn(val(d.id, 'state')));
-      if (!on.length) return 'They are all off already.';
-      if (!control()) return `That would switch off ${list(on.map(nameOf))}. Your turn is over, so it stays as it is.`;
+      if (!on.length) return i18n('They are all off already.');
+      if (!control()) return i18n('That would switch off {0}. Your turn is over, so it stays as it is.', list(on.map(nameOf)));
       for (const d of on) await Home.sendControl(d.id, 'state', false);
       on.forEach(d => highlight(d.id));
-      return `Switched off: ${list(on.map(nameOf))}.`;
+      return i18n('Switched off: {0}.', list(on.map(nameOf)));
     }],
     ['Will it rain today?', async () => {
       const w = await Home.api('/api/weather').catch(() => null), hr = (w && w.hourly) || {}, now = Date.now(), today = new Date().toDateString();
       const p = (hr.time || []).map((t, i) => [new Date(t), (hr.precipitation_probability || [])[i]])
         .filter(([t, v]) => v != null && t.toDateString() === today && t.getTime() > now - 3600e3).map(([, v]) => v);
-      if (!p.length) return 'The forecast is not here yet.';
+      if (!p.length) return i18n('The forecast is not here yet.');
       const most = Math.max(...p);
-      return most >= 50 ? `Yes, likely: up to ${most} % chance of rain later today.` : most >= 20 ? `Maybe: up to ${most} % chance of rain today.` : `No, ${most} % at most today.`;
+      return most >= 50 ? i18n('Yes, likely: up to {0} % chance of rain later today.', most) : most >= 20 ? i18n('Maybe: up to {0} % chance of rain today.', most) : i18n('No, {0} % at most today.', most);
     }],
     ['Why did the hallway light turn on?', async () => {
       const f = [...feed].reverse().find(x => x.who === 'rule' && x.device === 'Hallway light');
-      return f ? `At ${new Date(f.ts * 1000).toTimeString().slice(0, 5)} a rule did it: ${f.text}.` : 'No rule has switched it on in this turn yet. Ring the doorbell or send someone into the hallway.';
+      return f ? i18n('At {0} a rule did it: {1}.', new Date(f.ts * 1000).toTimeString().slice(0, 5), feedLine(f.text)) : i18n('No rule has switched it on in this turn yet. Ring the doorbell or send someone into the hallway.');
     }],
     ['Lock the front door', async () => {
       const locked = ![false, 'UNLOCKED', 'unlocked'].includes(val('front_lock', 'locked'));
-      if (locked) return 'The front door is locked already.';
-      if (!control()) return 'It is unlocked now. Your turn is over, so it stays as it is.';
+      if (locked) return i18n('The front door is locked already.');
+      if (!control()) return i18n('It is unlocked now. Your turn is over, so it stays as it is.');
       await Home.sendControl('front_lock', 'locked', true);
       highlight('front_lock');
-      return 'Done: the front door is locked.';
+      return i18n('Done: the front door is locked.');
     }],
   ];
-  const NOTE = 'The language model is not connected in this demo: pick one of the example questions to see how answers look.';
+  const NOTE = i18n('The language model is not connected in this demo: pick one of the example questions to see how answers look.');
   async function askOpen(text) {
     const box = '<div style="padding:16px 18px;display:flex;flex-direction:column;gap:12px;max-width:520px">' +
-      '<div class="demo-row" style="justify-content:space-between"><h2 style="margin:0">Ask the house</h2><button class="dlg-btn" data-x="close" aria-label="Close">&times;</button></div>' +
+      '<div class="demo-row" style="justify-content:space-between"><h2 style="margin:0">' + E(i18n('Ask the house')) + '</h2><button class="dlg-btn" data-x="close" aria-label="' + E(i18n('Close')) + '">&times;</button></div>' +
       `<p class="demo-dim" style="margin:0">${E(NOTE)}</p><div class="demo-log" data-x="log"></div>` +
-      `<div class="askex">${ASK.map((q, i) => `<button class="demo-btn" data-q="${i}">${E(q[0])}</button>`).join('')}</div></div>`;
+      `<div class="askex">${ASK.map((q, i) => `<button class="demo-btn" data-q="${i}">${E(i18n(q[0]))}</button>`).join('')}</div></div>`;
     Home.openModal(box, '__demo_ask__');
     const md = document.getElementById('md'), log = md.querySelector('[data-x=log]');
     const say = (mine, t) => { const d = document.createElement('div'); d.className = 'demo-bub' + (mine ? ' mine' : ''); d.textContent = t; log.append(d); log.scrollTop = log.scrollHeight; };
-    const ask = async i => { say(true, ASK[i][0]); try { say(false, await ASK[i][1]()); } catch (e) { say(false, why(e)); } };
+    const ask = async i => { say(true, i18n(ASK[i][0])); try { say(false, await ASK[i][1]()); } catch (e) { say(false, why(e)); } };
     md.querySelector('[data-x=close]').onclick = () => Home.closeModal();
     md.querySelectorAll('[data-q]').forEach(b => { b.onclick = () => ask(+b.dataset.q); });
     if (!text) return;
-    const i = ASK.findIndex(q => q[0].toLowerCase().replace(/[?.!]/g, '') === text.toLowerCase().replace(/[?.!]/g, '').trim());
+    const plain = s => s.toLowerCase().replace(/[?.!]/g, '').trim();
+    const i = ASK.findIndex(q => [q[0], i18n(q[0])].some(s => plain(s) === plain(text)));      // an example as shown, or in English
     if (i >= 0) return ask(i);
     say(true, text); say(false, NOTE);            // free text: the note again, never a model
   }
@@ -722,18 +816,18 @@
   // ---- bottom tabs ----
   const svg = p => `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">${p}</svg>`;    // drawn: a typed sign may be missing from the font
   const BOTTOM = [
-    ['map', 'Map', svg('<path d="M3 3h18v18H3V3zm2 2v6h6V5H5zm8 0v4h6V5h-6zm0 6v8h6v-8h-6zM5 13v6h6v-6H5z" fill="currentColor" fill-rule="evenodd"/>'), 'p:map'],
-    ['dev', 'Devices', Home.icon('switch', 20), 'switch'],
+    ['map', i18n('Map'), svg('<path d="M3 3h18v18H3V3zm2 2v6h6V5H5zm8 0v4h6V5h-6zm0 6v8h6v-8h-6zM5 13v6h6v-6H5z" fill="currentColor" fill-rule="evenodd"/>'), 'p:map'],
+    ['dev', i18n('Devices'), Home.icon('switch', 20), 'switch'],
   ];
   const bar = Object.assign(document.createElement('nav'), {className: 'demo-bottom'});
-  bar.innerHTML = BOTTOM.map(t => `<button data-t="${t[3]}"><span>${t[2]}</span>${t[1]}</button>`).join('');
+  bar.innerHTML = BOTTOM.map(t => `<button data-t="${t[3]}"><span>${t[2]}</span>${E(t[1])}</button>`).join('');
   bar.querySelectorAll('button').forEach(b => { b.onclick = () => { Home.openTab(b.dataset.t); markBar(); }; });
   document.body.appendChild(bar);
   // ---- the simulation panel beside the live map: a left column when wide, a bottom sheet on a phone ----
   const side = Object.assign(document.createElement('aside'), {className: 'demo-side'});
-  side.setAttribute('aria-label', 'Simulation');
-  side.innerHTML = '<div class="sgrip"></div><div class="shead"><b>Simulation</b><span class="demo-dim"></span>' +
-    '<button class="sfold" data-x="fold" aria-label="Fold the panel">&lsaquo;</button></div><div class="sbody"></div>';
+  side.setAttribute('aria-label', i18n('Simulation'));
+  side.innerHTML = `<div class="sgrip"></div><div class="shead"><b>${E(i18n('Simulation'))}</b><span class="demo-dim"></span>` +
+    `<button class="sfold" data-x="fold" aria-label="${E(i18n('Fold the panel'))}">&lsaquo;</button></div><div class="sbody"></div>`;
   document.body.appendChild(side);
   simBox = side.querySelector('.sbody');
   const wide = () => innerWidth >= 900 || (innerWidth > innerHeight && innerWidth >= 640);
@@ -785,11 +879,11 @@
 
   // ---- the first 20 s: a look around the flat, nothing is switched ----
   const SCENE = [
-    [null, 'Welcome to a demo flat: six rooms, 42 simulated devices, the same software as a real home.'],
-    ['Living room ceiling', 'Every icon is a device or a lamp on the plan. Tap one to open it.'],
-    ['Hallway motion', 'Rules run by themselves: motion in the hallway at dusk switches its light on.'],
-    ['living_radar', 'Three residents move through the day; radars and motion sensors see them.'],
-    [null, 'One guest at a time: the flat is yours now. Try the things in the simulation panel.'],
+    [null, i18n('Welcome to a demo flat: six rooms, 42 simulated devices, the same software as a real home.')],
+    ['Living room ceiling', i18n('Every icon is a device or a lamp on the plan. Tap one to open it.')],
+    ['Hallway motion', i18n('Rules run by themselves: motion in the hallway at dusk switches its light on.')],
+    ['living_radar', i18n('Three residents move through the day; radars and motion sensors see them.')],
+    [null, i18n('One guest at a time: the flat is yours now. Try the things in the simulation panel.')],
   ];
   function scene() {
     if (sessionStorage.getItem('demo-seen')) return;
@@ -800,7 +894,7 @@
     const step = () => {
       if (i >= SCENE.length || !cap.isConnected) { cap.remove(); return; }
       const [dev, text] = SCENE[i++];
-      cap.innerHTML = `<div class="demo-row" style="justify-content:space-between"><span>${E(text)}</span><button class="demo-btn" data-x="skip">Skip</button></div><div class="bar" style="width:0"></div>`;
+      cap.innerHTML = `<div class="demo-row" style="justify-content:space-between"><span>${E(text)}</span><button class="demo-btn" data-x="skip">${E(i18n('Skip'))}</button></div><div class="bar" style="width:0"></div>`;
       cap.querySelector('[data-x="skip"]').onclick = () => cap.remove();
       requestAnimationFrame(() => { const b = cap.querySelector('.bar'); if (b) b.style.width = '100%'; });
       highlight(dev);
@@ -889,7 +983,7 @@
     const hdr = document.querySelector('header');
     const ov = Object.assign(document.createElement('div'), {className: 'demo-intro'});
     ov.style.top = Math.max(0, hdr ? hdr.getBoundingClientRect().bottom : 0) + 'px';
-    ov.innerHTML = `<div class="ihead"><div class="icap"><div class="itext" aria-live="polite"></div><div class="ibtns">${still ? '<button class="demo-btn" data-i="back">Back</button><button class="demo-btn main" data-i="next">Next</button>' : ''}<button class="demo-btn" data-i="skip">Skip</button></div></div><div class="idots">${IS.map(() => '<i></i>').join('')}</div></div>
+    ov.innerHTML = `<div class="ihead"><div class="icap"><div class="itext" aria-live="polite"></div><div class="ibtns">${still ? `<button class="demo-btn" data-i="back">${E(i18n('Back'))}</button><button class="demo-btn main" data-i="next">${E(i18n('Next'))}</button>` : ''}<button class="demo-btn" data-i="skip">${E(i18n('Skip'))}</button></div></div><div class="idots">${IS.map(() => '<i></i>').join('')}</div></div>
       <div class="imap"></div><div class="iside"></div>
 `;
     document.body.appendChild(ov);
@@ -909,11 +1003,11 @@
       step = i;
       const cap = ov.querySelector('.icap');
       document.querySelectorAll('.imark').forEach(e => e.classList.remove('imark', 'imark-dev'));     // the last step's frames go
-      cap.querySelector('.itext').innerHTML = `<b>${E(IS[i][0])}</b><span>${E(IS[i][1])}</span>`;
+      cap.querySelector('.itext').innerHTML = `<b>${E(i18n(IS[i][0]))}</b><span>${E(i18n(IS[i][1]))}</span>`;
       const nx = cap.querySelector('[data-i="next"]');
-      if (nx) nx.textContent = i === IS.length - 1 ? 'Start' : 'Next';
+      if (nx) nx.textContent = i === IS.length - 1 ? i18n('Start') : i18n('Next');
       const sk = cap.querySelector('[data-i="skip"]');
-      if (sk && !nx) { sk.textContent = i === IS.length - 1 ? 'Start' : 'Skip'; sk.classList.toggle('main', i === IS.length - 1); }   // the film's end: Start
+      if (sk && !nx) { sk.textContent = i === IS.length - 1 ? i18n('Start') : i18n('Skip'); sk.classList.toggle('main', i === IS.length - 1); }   // the film's end: Start
       cap.classList.remove('imark'); void cap.offsetWidth; cap.classList.add('imark');          // where to read: the step's caption
       ov.querySelectorAll('.idots i').forEach((dot, k) => dot.classList.toggle('on', k <= i));
       side.innerHTML = '';
@@ -943,7 +1037,7 @@
       if (f.focus === 'underlay') ctl.underlay(true);
       if (f.focus === 'radio') { ctl.lines(auto, wiring); ctl.layers(true, true); }
       if (f.focus === 'rule') {
-        side.innerHTML = '<div class="icard"><b>Rule</b><br>When <b>Hallway motion</b> sees someone<br>then <b>Hallway light</b> on</div>';
+        side.innerHTML = `<div class="icard"><b>${E(i18n('Rule'))}</b><br>${i18n('When {0} sees someone', `<b>${E(name('Hallway motion'))}</b>`)}<br>${fill('intro then on', 'then {0} on', `<b>${E(name('Hallway light'))}</b>`)}</div>`;
         const m = (src.items.find(x => x.dev === 'Hallway motion') || {}).id, ln = (src.links || []).find(l => l.dev === 'Hallway light');
         const both = [m, ln && ln.load].filter(Boolean);
         both.forEach((id, k) => setTimeout(() => { const e = ctl.el(id); if (e) e.classList.add(k ? 'iglow' : 'ipop'); }, (600 + k * 1600) / speed));
@@ -953,7 +1047,7 @@
         setTimeout(() => both.forEach(id => { const e = ctl.el(id); if (e) e.classList.add('imark', 'imark-dev'); }), 300 / speed);
       }
       if (f.focus === 'panel') {
-        side.innerHTML = '<iframe class="ipanel" title="The playground tablet" src="/panel-view.html?panel=playground&camslow=1"></iframe>';
+        side.innerHTML = `<iframe class="ipanel" title="${E(i18n('The playground tablet'))}" src="/panel-view.html?panel=playground&camslow=1"></iframe>`;
         ctl.fit(); park(side);
       }
       if (f.focus === 'end') {
@@ -1026,7 +1120,7 @@
     if (!tipLater) return;
     const b = document.getElementById('helpbtn');
     if (b) { b.classList.remove('hq-wiggle'); void b.offsetWidth; b.classList.add('hq-wiggle'); }
-    toast('<b>The "?" top left:</b> tap it for all the hints, or drag it onto anything to see what that is.', 7000);
+    toast(`<b>${E(i18n('The "?" top left:'))}</b> ${E(i18n('tap it for all the hints, or drag it onto anything to see what that is.'))}`, 7000);
   }
 
   // a closed page says goodbye (a beacon carries no header: the token goes in the body); a hidden one just pauses
@@ -1038,7 +1132,7 @@
 
   HomePlugins.register({
     header: [{slot: 'conn', render(b) { pill = b; beat(); }}],
-    ask: [{open: askOpen, examples: () => ASK.map(q => q[0])}],      // the header's Ask the house
+    ask: [{open: askOpen, examples: () => ASK.map(q => i18n(q[0]))}],      // the header's Ask the house
     onReload: [async () => { markHeader(); applyGrey(); }],
     settings: showSettings,           // the pages of the plug-ins this demo keeps off: what each item is
     onState: [() => drawTasks()],

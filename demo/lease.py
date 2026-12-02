@@ -11,7 +11,8 @@ import threading
 import time
 
 LEASE_S = 15 * 60        # the longest turn
-IDLE_S = 3 * 60          # a turn ends after this long without an action
+IDLE_S = 10 * 60         # a turn ends after this long without an action
+LINE_SILENT_S = 3 * 60   # a place in line whose tab was not heard this long is skipped
 HEARTBEAT_S = 30         # a tab that said goodbye (closed) and did not beat again frees control after this
 # a tab that is only hidden (an app switch, a locked screen) beats no more but keeps control until IDLE_S
 GONE_S = 10 * 60         # a session out of turn and not seen this long is signed out
@@ -259,9 +260,9 @@ class Lease:
         return bool(s.get("bye")) and s["bye"] >= s.get("seen", 0) and now - s["bye"] >= HEARTBEAT_S
 
     def _gone(self, h, now) -> bool:
-        """A session in line that cannot take its turn: its tab closed, or nothing heard of it for IDLE_S."""
+        """A session in line that cannot take its turn: its tab closed, or nothing heard of it for LINE_SILENT_S."""
         s = self.sessions.get(h) or {}
-        return self._closed(h, now) or now - s.get("seen", 0) > IDLE_S
+        return self._closed(h, now) or now - s.get("seen", 0) > LINE_SILENT_S
 
     def _next(self):
         if self.reset_due or self.ctl is not None:

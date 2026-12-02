@@ -107,7 +107,7 @@ class Limiter:
 
 # ---- what a guest in control may store ----
 CORE_ACTIONS = {"on", "off", "toggle", "bright_up", "bright_down", "press"}
-ALIAS = re.compile(r"^[A-Za-z0-9 ]{1,24}$")
+ALIAS = re.compile(r"(?:[^\W_]|[ \u00b7-]){1,40}")     # a favourite's name, whole (fullmatch): the picker's "Under-cabinet lights \u00b7 State" too, any language
 SENSOR_GESTURES = {"true", "false", "above", "below"}
 WRITES_PER_S, WRITES_BURST = 2.0, 6.0
 _bucket = {"tokens": WRITES_BURST, "at": 0.0}
@@ -128,7 +128,7 @@ BINDING_KEYS = {"target", "code", "action", "threshold", "hyst", "conditions", "
 SHORT = re.compile(r"^[A-Za-z0-9 ._:/|-]{0,64}$")
 NAME_KEYS = {"name", "label", "title", "text", "alias", "new_name", "to", "friendly_name", "caption"}
 LINKISH = re.compile(r"(?i)https?://|www\.|\b[a-z0-9-]+\.(com|net|org|io|ru|il|dev|app|me|info|co|xyz|ly|gg)\b"
-                     r"|\S+@\S+\.\w{2,}|\+?\d[\d\s().-]{7,}\d")       # a link, an e-mail address, a phone number
+                     r"|\S+@\S+\.\w{2,}|\+?\d[\d\s().\u00b7-]{7,}\d")       # a link, an e-mail address, a phone number
 BIG = {"/api/map", "/api/wiring", "/api/map/zones", "/api/map/rooms", "/api/map/rooms/{rid}"}     # whole documents: the core's own limit
 
 
@@ -219,8 +219,8 @@ def check(method: str, path: str, params: dict, body: bytes, devices=None, scope
                 or b.get("source") not in (None, "app"):
             return "a control is {code, value}"
     elif path == "/api/favorites/{device}/{code}":
-        if set(b) - {"alias"} or not isinstance(b.get("alias"), str) or not ALIAS.match(b["alias"]):
-            return "a favourite's name: up to 24 letters, digits and spaces"
+        if set(b) - {"alias"} or not isinstance(b.get("alias"), str) or not ALIAS.fullmatch(b["alias"]):
+            return "a favourite's name: up to 40 letters, digits and spaces"
     elif path in ("/api/favorites/reorder", "/api/tab_order/{tab_id}"):
         if set(b) - {"order"} or not _ids_ok(b.get("order")):
             return "an order is at most 100 names"

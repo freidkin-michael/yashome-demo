@@ -269,7 +269,7 @@
 <div class="bar-progress" id="prog"></div>
 <canvas id="fx"></canvas>
 <img class="corner" src="img/yash-wordmark-dark-transparent.svg" alt="Yash!">
-<a class="skip" href="/try?seen" id="skip" data-en="Skip to the demo" data-ru="Пропустить - к демо"></a>
+<a class="skip" href="/try?from=showcase" id="skip" data-go data-en="Skip to the demo" data-ru="Пропустить - к демо" data-he="דלג לדמו"></a>
 
 <!-- the floor plan of the demo flat, cloned into every svg[data-plan] -->
 <template id="plan"><svg>
@@ -289,12 +289,12 @@
   <path class="d" pathLength="1" style="--d:4.9s" d="M440 600 V540 M500 600 A60 60 0 0 0 440 540"/>
   <path class="win" pathLength="1" style="--d:5.2s" d="M130 40 H310 M660 40 H840 M40 400 V520 M960 340 V430 M960 505 V565"/>
   <path class="win2" pathLength="1" style="--d:5.3s" d="M130 40 H310 M660 40 H840 M40 400 V520 M960 340 V430 M960 505 V565"/>
-  <text class="lbl" x="280" y="180" style="--d:5.9s" data-en="Living room" data-ru="Гостиная"></text>
-  <text class="lbl" x="740" y="180" style="--d:6.05s" data-en="Kitchen" data-ru="Кухня"></text>
-  <text class="lbl" x="840" y="440" style="--d:6.2s" data-en="Bedroom" data-ru="Спальня"></text>
-  <text class="lbl" x="190" y="470" style="--d:6.35s" data-en="Kids room" data-ru="Детская"></text>
-  <text class="lbl" x="480" y="470" style="--d:6.5s" data-en="Hallway" data-ru="Коридор"></text>
-  <text class="lbl" x="800" y="545" style="--d:6.65s" data-en="Bathroom" data-ru="Ванная"></text>
+  <text class="lbl" x="280" y="180" style="--d:5.9s" data-en="Living room" data-ru="Гостиная" data-he="סלון"></text>
+  <text class="lbl" x="740" y="180" style="--d:6.05s" data-en="Kitchen" data-ru="Кухня" data-he="מטבח"></text>
+  <text class="lbl" x="840" y="440" style="--d:6.2s" data-en="Bedroom" data-ru="Спальня" data-he="חדר שינה"></text>
+  <text class="lbl" x="190" y="470" style="--d:6.35s" data-en="Kids room" data-ru="Детская" data-he="חדר ילדים"></text>
+  <text class="lbl" x="480" y="470" style="--d:6.5s" data-en="Hallway" data-ru="Коридор" data-he="מסדרון"></text>
+  <text class="lbl" x="800" y="545" style="--d:6.65s" data-en="Bathroom" data-ru="Ванная" data-he="שירותים"></text>
 </svg></template>
 
 <!-- the device icons, 44 units across, centred on 0,0 -->
@@ -317,25 +317,25 @@
     <div class="hero" data-bg="map.png"></div>
     <div>
       <img class="wm" src="img/yash-wordmark-dark-transparent.svg" alt="Yash!">
-      <h1 class="glow" data-en="Your whole home on one screen" data-ru="Весь дом на одном экране"></h1>
-      <p class="lead" style="margin:0 auto" data-en="Self-hosted, private, no cloud needed. Lights, climate, TVs, locks and sensors of many brands - on a map of your own flat. Every step below is shown, not just named." data-ru="Свой сервер, приватно, без облака. Свет, климат, телевизоры, замки и датчики разных марок - на карте вашей квартиры. Каждый шаг ниже показан, а не просто назван."></p>
-      <div class="badges"><span class="badge" style="--at:.6s" data-en="No cloud needed" data-ru="Без облака"></span><span class="badge" style="--at:.8s" data-en="No accounts" data-ru="Без аккаунтов"></span>
-        <span class="badge" style="--at:1s" data-en="Open source, MIT" data-ru="Открытый код, MIT"></span><span class="badge" style="--at:1.2s" data-en="Runs on a Raspberry Pi" data-ru="Работает на Raspberry Pi"></span></div>
+      <h1 class="glow" data-en="Your whole home on one screen" data-ru="Весь дом на одном экране" data-he="כל הבית שלך במסך אחד"></h1>
+      <p class="lead" style="margin:0 auto" data-en="Self-hosted, private, no cloud needed. Lights, climate, TVs, locks and sensors of many brands - on a map of your own flat. Every step below is shown, not just named." data-ru="Свой сервер, приватно, без облака. Свет, климат, телевизоры, замки и датчики разных марок - на карте вашей квартиры. Каждый шаг ниже показан, а не просто назван." data-he="מתארח אצלך, פרטי, בלי צורך בענן. אורות, אקלים, טלוויזיות, מנעולים וחיישנים של הרבה מותגים - על מפה של הדירה שלך. כל צעד למטה מוצג, לא רק מוזכר."></p>
+      <div class="badges"><span class="badge" style="--at:.6s" data-en="No cloud needed" data-ru="Без облака" data-he="בלי צורך בענן"></span><span class="badge" style="--at:.8s" data-en="No accounts" data-ru="Без аккаунтов" data-he="בלי חשבונות"></span>
+        <span class="badge" style="--at:1s" data-en="Open source, MIT" data-ru="Открытый код, MIT" data-he="קוד פתוח, MIT"></span><span class="badge" style="--at:1.2s" data-en="Runs on a Raspberry Pi" data-ru="Работает на Raspberry Pi" data-he="רץ על Raspberry Pi"></span></div>
     </div>
   </section>
 
   <!-- 2 -->
   <section class="slide">
     <div>
-      <div class="step" data-en="Step 1 - Install" data-ru="Шаг 1 - Установка"></div>
-      <h2 data-en="Up and running in three commands" data-ru="Запуск за три команды"></h2>
-      <p class="lead" data-en="Any always-on Linux computer with Docker: a Raspberry Pi 4, a NUC, an old laptop." data-ru="Любой постоянно включённый компьютер с Linux и Docker: Raspberry Pi 4, NUC, старый ноутбук."></p>
+      <div class="step" data-en="Step 1 - Install" data-ru="Шаг 1 - Установка" data-he="שלב 1 - התקנה"></div>
+      <h2 data-en="Up and running in three commands" data-ru="Запуск за три команды" data-he="עובד בשלוש פקודות"></h2>
+      <p class="lead" data-en="Any always-on Linux computer with Docker: a Raspberry Pi 4, a NUC, an old laptop." data-ru="Любой постоянно включённый компьютер с Linux и Docker: Raspberry Pi 4, NUC, старый ноутбук." data-he="כל מחשב Linux שתמיד דולק עם Docker: ‏Raspberry Pi 4, ‏NUC, מחשב נייד ישן."></p>
       <ul class="points">
-        <li><b>1</b><code>git clone</code> <span data-en="- get Yashome" data-ru="- скачать Yashome"></span></li>
-        <li><b>2</b><code>make check</code> <span data-en="- can this computer run it?" data-ru="- потянет ли компьютер?"></span></li>
-        <li><b>3</b><code>make install</code> <span data-en="- keys, broker, dashboard" data-ru="- ключи, брокер, дашборд"></span></li>
+        <li><b>1</b><code>git clone</code> <span data-en="- get Yashome" data-ru="- скачать Yashome" data-he="- להוריד את Yashome"></span></li>
+        <li><b>2</b><code>make check</code> <span data-en="- can this computer run it?" data-ru="- потянет ли компьютер?" data-he="- האם המחשב הזה יכול להריץ אותו?"></span></li>
+        <li><b>3</b><code>make install</code> <span data-en="- keys, broker, dashboard" data-ru="- ключи, брокер, дашборд" data-he="- מפתחות, ברוקר, לוח בקרה"></span></li>
       </ul>
-      <div class="bigline" data-en="Copy, paste, done." data-ru="Скопировал, вставил, готово."></div>
+      <div class="bigline" data-en="Copy, paste, done." data-ru="Скопировал, вставил, готово." data-he="העתק, הדבק, סיימת."></div>
     </div>
     <div class="term" id="term"></div>
   </section>
@@ -343,25 +343,25 @@
   <!-- 3 -->
   <section class="slide" data-scene="plan" data-dur="22500">
     <div>
-      <div class="step" data-en="Step 2 - Your flat" data-ru="Шаг 2 - Ваша квартира"></div>
-      <h2 data-en="Draw your flat in a minute" data-ru="Нарисуйте квартиру за минуту"></h2>
-      <p class="lead" data-en="Pick Walls and drag along each wall. Openings puts in the doors and the windows. Then New room: click inside, type its name. Or upload a photo of your plan and draw over it." data-ru="Выберите «Стены» и проведите мышью вдоль каждой стены. «Проёмы» добавляют двери и окна. Потом «Новая комната»: щелчок внутри, введите название. Или загрузите фото плана и обведите его."></p>
+      <div class="step" data-en="Step 2 - Your flat" data-ru="Шаг 2 - Ваша квартира" data-he="שלב 2 - הדירה שלך"></div>
+      <h2 data-en="Draw your flat in a minute" data-ru="Нарисуйте квартиру за минуту" data-he="צייר את הדירה שלך בדקה"></h2>
+      <p class="lead" data-en="Pick Walls and drag along each wall. Openings puts in the doors and the windows. Then New room: click inside, type its name. Or upload a photo of your plan and draw over it." data-ru="Выберите «Стены» и проведите мышью вдоль каждой стены. «Проёмы» добавляют двери и окна. Потом «Новая комната»: щелчок внутри, введите название. Или загрузите фото плана и обведите его." data-he="בחר &quot;קירות&quot; וגרור לאורך כל קיר. &quot;פתחים&quot; מוסיף את הדלתות והחלונות. אחר כך &quot;חדר חדש&quot;: לחץ בפנים והקלד את השם. או העלה תמונה של התוכנית שלך וצייר עליה."></p>
       <ul class="flow">
-        <li style="--at:1.1s"><i>1</i><span data-en="Walls: drag from corner to corner" data-ru="Стены: тянем от угла к углу"></span></li>
-        <li style="--at:9.4s"><i>2</i><span data-en="Openings: doors and windows" data-ru="Проёмы: двери и окна"></span></li>
-        <li style="--at:15.7s"><i>3</i><span data-en="New room: click inside, type the name" data-ru="Новая комната: щелчок внутри, название"></span></li>
-        <li style="--at:21.1s"><i>4</i><span data-en="The plan is ready for your devices" data-ru="План готов для ваших устройств"></span></li>
+        <li style="--at:1.1s"><i>1</i><span data-en="Walls: drag from corner to corner" data-ru="Стены: тянем от угла к углу" data-he="קירות: גרור מפינה לפינה"></span></li>
+        <li style="--at:9.4s"><i>2</i><span data-en="Openings: doors and windows" data-ru="Проёмы: двери и окна" data-he="פתחים: דלתות וחלונות"></span></li>
+        <li style="--at:15.7s"><i>3</i><span data-en="New room: click inside, type the name" data-ru="Новая комната: щелчок внутри, название" data-he="חדר חדש: לחץ בפנים, הקלד את השם"></span></li>
+        <li style="--at:21.1s"><i>4</i><span data-en="The plan is ready for your devices" data-ru="План готов для ваших устройств" data-he="התוכנית מוכנה למכשירים שלך"></span></li>
       </ul>
     </div>
     <svg class="sc" viewBox="0 0 1000 680">
       <defs><pattern id="grid40" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1a212c" stroke-width="1.5"/></pattern></defs>
       <rect class="win" x="0" y="0" width="1000" height="680" rx="14"/>
-      <g class="btn" transform="translate(20 14)"><rect width="170" height="44" rx="9"/><text x="85" y="22" data-en="Plan of the flat" data-ru="План квартиры"></text></g>
-      <g class="btn" data-k="bWalls" transform="translate(200 14)"><rect width="100" height="44" rx="9"/><text x="50" y="22" data-en="Walls" data-ru="Стены"></text></g>
-      <g class="btn" data-k="bOpen" transform="translate(310 14)"><rect width="120" height="44" rx="9"/><text x="60" y="22" data-en="Openings" data-ru="Проёмы"></text></g>
-      <g class="btn" data-k="bRoom" transform="translate(440 14)"><rect width="170" height="44" rx="9"/><text x="85" y="22" data-en="New room" data-ru="Новая комната"></text></g>
+      <g class="btn" transform="translate(20 14)"><rect width="170" height="44" rx="9"/><text x="85" y="22" data-en="Plan of the flat" data-ru="План квартиры" data-he="תוכנית הדירה"></text></g>
+      <g class="btn" data-k="bWalls" transform="translate(200 14)"><rect width="100" height="44" rx="9"/><text x="50" y="22" data-en="Walls" data-ru="Стены" data-he="קירות"></text></g>
+      <g class="btn" data-k="bOpen" transform="translate(310 14)"><rect width="120" height="44" rx="9"/><text x="60" y="22" data-en="Openings" data-ru="Проёмы" data-he="פתחים"></text></g>
+      <g class="btn" data-k="bRoom" transform="translate(440 14)"><rect width="170" height="44" rx="9"/><text x="85" y="22" data-en="New room" data-ru="Новая комната" data-he="חדר חדש"></text></g>
       <g data-k="ready" opacity="0" data-fx="21.1"><rect x="760" y="14" width="220" height="44" rx="22" fill="rgba(61,220,132,.15)" stroke="#3ddc84" stroke-width="2"/>
-        <text x="870" y="37" text-anchor="middle" dominant-baseline="central" font-weight="700" style="fill:#3ddc84" data-en="✓ Plan saved" data-ru="✓ План сохранён"></text></g>
+        <text x="870" y="37" text-anchor="middle" dominant-baseline="central" font-weight="700" style="fill:#3ddc84" data-en="✓ Plan saved" data-ru="✓ План сохранён" data-he="✓ התוכנית נשמרה"></text></g>
       <rect x="14" y="72" width="972" height="594" rx="8" fill="#0d1118"/><rect x="14" y="72" width="972" height="594" rx="8" fill="url(#grid40)"/>
       <g class="plan" data-plan data-k="pl" transform="translate(36 72) scale(.928)">
         <rect data-k="r0" x="40" y="40" width="480" height="260" fill="#3CC2B8" opacity="0"/><rect data-k="r1" x="520" y="40" width="440" height="260" fill="#3CC2B8" opacity="0"/>
@@ -382,48 +382,48 @@
   <!-- 4 -->
   <section class="slide">
     <div>
-      <div class="step" data-en="Step 3 - Devices" data-ru="Шаг 3 - Устройства"></div>
-      <h2 data-en="What works with it" data-ru="Что с ним работает"></h2>
-      <p class="lead" data-en="Inexpensive Zigbee and Wi-Fi devices, the TVs and air conditioners you already have, wall screens and the family's phones. No lock-in to one brand." data-ru="Недорогие устройства Zigbee и Wi-Fi, ваши телевизоры и кондиционеры, настенные экраны и телефоны семьи. Без привязки к одной марке."></p>
+      <div class="step" data-en="Step 3 - Devices" data-ru="Шаг 3 - Устройства" data-he="שלב 3 - מכשירים"></div>
+      <h2 data-en="What works with it" data-ru="Что с ним работает" data-he="עם מה זה עובד"></h2>
+      <p class="lead" data-en="Inexpensive Zigbee and Wi-Fi devices, the TVs and air conditioners you already have, wall screens and the family's phones. No lock-in to one brand." data-ru="Недорогие устройства Zigbee и Wi-Fi, ваши телевизоры и кондиционеры, настенные экраны и телефоны семьи. Без привязки к одной марке." data-he="מכשירי Zigbee ו-Wi-Fi זולים, הטלוויזיות והמזגנים שכבר יש לך, מסכי קיר והטלפונים של המשפחה. בלי נעילה למותג אחד."></p>
       <div class="stats">
-        <div class="stat" style="--at:.4s"><b class="glow" data-to="27" data-at=".4">0</b><span data-en="plug-ins in the box" data-ru="плагинов в комплекте"></span></div>
-        <div class="stat" style="--at:.6s"><b class="glow" data-to="3" data-at=".6">0</b><span data-en="containers at the core" data-ru="контейнера в основе"></span></div>
-        <div class="stat" style="--at:.8s"><b class="glow"><i data-to="2" data-at=".8">0</i> GB</b><span data-en="of RAM is plenty (Raspberry Pi 4)" data-ru="памяти хватит (Raspberry Pi 4)"></span></div>
+        <div class="stat" style="--at:.4s"><b class="glow" data-to="31" data-at=".4">0</b><span data-en="plug-ins in the box" data-ru="плагинов в комплекте" data-he="תוספים בקופסה"></span></div>
+        <div class="stat" style="--at:.6s"><b class="glow" data-to="3" data-at=".6">0</b><span data-en="containers at the core" data-ru="контейнера в основе" data-he="מכולות בליבה"></span></div>
+        <div class="stat" style="--at:.8s"><b class="glow"><i data-to="2" data-at=".8">0</i> GB</b><span data-en="of RAM is plenty (Raspberry Pi 4)" data-ru="памяти хватит (Raspberry Pi 4)" data-he="של RAM זה מספיק (Raspberry Pi 4)"></span></div>
       </div>
-      <div class="compat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><span data-en="Works with Yashome" data-ru="Работает с Yashome"></span></div>
+      <div class="compat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><span data-en="Works with Yashome" data-ru="Работает с Yashome" data-he="עובד עם Yashome"></span></div>
     </div>
     <div class="kinds">
-      <div class="kind" style="--d:.2s"><div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#0E1116" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg><b data-en="Zigbee" data-ru="Zigbee"></b><span data-en="Lights, switches, sensors, plugs, buttons: any device zigbee2mqtt supports" data-ru="Свет, выключатели, датчики, розетки, кнопки: любое устройство, которое поддерживает zigbee2mqtt"></span></div>
-      <div class="kind" style="--d:.35s"><div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#0E1116" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></svg><b data-en="Wi-Fi" data-ru="Wi-Fi"></b><span data-en="ESPHome nodes, Tasmota, Shelly - anything on MQTT" data-ru="Узлы ESPHome, Tasmota, Shelly - всё, что говорит по MQTT"></span></div>
-      <div class="kind" style="--d:.5s"><div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#0E1116" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/></svg><b data-en="TVs" data-ru="Телевизоры"></b><span data-en="Samsung (Tizen), LG (webOS), any TV by IR" data-ru="Samsung (Tizen), LG (webOS), любой - по ИК"></span></div>
-      <div class="kind" style="--d:.65s"><div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#0E1116" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="8" rx="2"/><path d="M7 17l-1 3M12 17v3M17 17l1 3"/></svg><b data-en="Air conditioners" data-ru="Кондиционеры"></b><span data-en="Through an IR blaster that learns its remote" data-ru="Через ИК-бластер, который выучит пульт"></span></div>
-      <div class="kind" style="--d:.8s"><div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#0E1116" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="10" width="12" height="11" rx="2"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg><b data-en="Locks" data-ru="Замки"></b><span data-en="SwitchBot Lock, Lock Pro, Lock Ultra over Bluetooth" data-ru="SwitchBot Lock, Lock Pro, Lock Ultra по Bluetooth"></span></div>
-      <div class="kind" style="--d:.95s"><div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#0E1116" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h5v6H6zM14 9h4M14 13h4"/></svg><b data-en="Wall panels" data-ru="Настенные панели"></b><span data-en="ESP32 screens and Android tablets" data-ru="Экраны ESP32 и Android-планшеты"></span></div>
-      <div class="kind" style="--d:1.1s"><div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#0E1116" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><b data-en="Phones" data-ru="Телефоны"></b><span data-en="The Yash! app, paired by a QR" data-ru="Приложение Yash!, привязка по QR"></span></div>
-      <div class="kind" style="--d:1.25s"><div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#0E1116" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><b data-en="And more" data-ru="И не только"></b><span data-en="Cameras, weather, NFC door cards" data-ru="Камеры, погода, NFC-карты для дверей"></span></div>
+      <div class="kind" style="--d:.2s"><div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#0E1116" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg><b data-en="Zigbee, Thread, Matter" data-ru="Zigbee, Thread, Matter" data-he="Zigbee, ‏Thread, ‏Matter"></b><span data-en="Lights, switches, sensors, plugs, buttons: any device zigbee2mqtt supports; Thread and Matter devices through the house's border routers" data-ru="Свет, выключатели, датчики, розетки, кнопки: любое устройство, которое поддерживает zigbee2mqtt; устройства Thread и Matter - через пограничные маршрутизаторы дома" data-he="אורות, מתגים, חיישנים, שקעים, כפתורים: כל מכשיר ש-zigbee2mqtt תומך בו; מכשירי Thread ו-Matter דרך נתבי הגבול של הבית"></span></div>
+      <div class="kind" style="--d:.35s"><div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#0E1116" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></svg><b data-en="Wi-Fi" data-ru="Wi-Fi" data-he="Wi-Fi"></b><span data-en="ESPHome nodes, Tasmota, Shelly - anything on MQTT" data-ru="Узлы ESPHome, Tasmota, Shelly - всё, что говорит по MQTT" data-he="צמתי ESPHome, ‏Tasmota, ‏Shelly - כל דבר ב-MQTT"></span></div>
+      <div class="kind" style="--d:.5s"><div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#0E1116" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/></svg><b data-en="TVs" data-ru="Телевизоры" data-he="טלוויזיות"></b><span data-en="Samsung (Tizen), LG (webOS), Android TV and Google TV, any TV by IR" data-ru="Samsung (Tizen), LG (webOS), Android TV и Google TV, любой - по ИК" data-he="Samsung ‏(Tizen), ‏LG ‏(webOS), ‏Android TV ו-Google TV, כל טלוויזיה דרך IR"></span></div>
+      <div class="kind" style="--d:.65s"><div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#0E1116" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="8" rx="2"/><path d="M7 17l-1 3M12 17v3M17 17l1 3"/></svg><b data-en="Air conditioners" data-ru="Кондиционеры" data-he="מזגנים"></b><span data-en="Through an IR blaster that learns its remote" data-ru="Через ИК-бластер, который выучит пульт" data-he="דרך משדר IR שלומד את השלט שלהם"></span></div>
+      <div class="kind" style="--d:.8s"><div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#0E1116" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="10" width="12" height="11" rx="2"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg><b data-en="Locks" data-ru="Замки" data-he="מנעולים"></b><span data-en="SwitchBot Lock, Lock Pro, Lock Ultra over Bluetooth" data-ru="SwitchBot Lock, Lock Pro, Lock Ultra по Bluetooth" data-he="SwitchBot Lock, ‏Lock Pro, ‏Lock Ultra דרך Bluetooth"></span></div>
+      <div class="kind" style="--d:.95s"><div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#0E1116" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h5v6H6zM14 9h4M14 13h4"/></svg><b data-en="Wall panels" data-ru="Настенные панели" data-he="לוחות קיר"></b><span data-en="ESP32 screens and Android tablets" data-ru="Экраны ESP32 и Android-планшеты" data-he="מסכי ESP32 וטאבלטים של Android"></span></div>
+      <div class="kind" style="--d:1.1s"><div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#0E1116" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><b data-en="Phones" data-ru="Телефоны" data-he="טלפונים"></b><span data-en="The Yash! app, paired by a QR" data-ru="Приложение Yash!, привязка по QR" data-he="אפליקציית Yash!, מצומדת ב-QR"></span></div>
+      <div class="kind" style="--d:1.25s"><div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#0E1116" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><b data-en="And more" data-ru="И не только" data-he="ועוד"></b><span data-en="Cameras, weather, NFC door cards" data-ru="Камеры, погода, NFC-карты для дверей" data-he="מצלמות, מזג אוויר, כרטיסי NFC לדלת"></span></div>
     </div>
   </section>
 
   <!-- 5 -->
   <section class="slide" data-scene="add" data-dur="12500">
     <div>
-      <div class="step" data-en="Step 4 - Add devices" data-ru="Шаг 4 - Новые устройства"></div>
-      <h2 data-en="New devices find the house by themselves" data-ru="Новые устройства находят дом сами"></h2>
-      <p class="lead" data-en="Add device, then Zigbee: Pairing. For 254 seconds the house lets new devices in: put each one into pairing mode and it shows up in the list. Any device zigbee2mqtt supports." data-ru="«Добавить устройство», затем «Zigbee: сопряжение». 254 секунды дом впускает новые устройства: переведите каждое в режим сопряжения, и оно появится в списке. Подходит любое устройство, которое поддерживает zigbee2mqtt."></p>
+      <div class="step" data-en="Step 4 - Add devices" data-ru="Шаг 4 - Новые устройства" data-he="שלב 4 - הוספת מכשירים"></div>
+      <h2 data-en="New devices find the house by themselves" data-ru="Новые устройства находят дом сами" data-he="מכשירים חדשים מוצאים את הבית בעצמם"></h2>
+      <p class="lead" data-en="Add device, then Zigbee: Pairing. For 254 seconds the house lets new devices in: put each one into pairing mode and it shows up in the list. Any device zigbee2mqtt supports." data-ru="«Добавить устройство», затем «Zigbee: сопряжение». 254 секунды дом впускает новые устройства: переведите каждое в режим сопряжения, и оно появится в списке. Подходит любое устройство, которое поддерживает zigbee2mqtt." data-he="&quot;הוסף מכשיר&quot;, ואז Zigbee: צימוד. במשך 254 שניות הבית מכניס מכשירים חדשים: העבר כל אחד למצב צימוד והוא מופיע ברשימה. כל מכשיר ש-zigbee2mqtt תומך בו."></p>
       <ul class="flow">
-        <li style="--at:1.1s"><i>1</i><span data-en="Add device" data-ru="Добавить устройство"></span></li>
-        <li style="--at:2.1s"><i>2</i><span data-en="Zigbee: Pairing" data-ru="Zigbee: сопряжение"></span></li>
-        <li style="--at:3.8s"><i>3</i><span data-en="Devices appear one by one" data-ru="Устройства появляются одно за другим"></span></li>
-        <li style="--at:9.2s"><i>4</i><span data-en="Ready to use" data-ru="Готовы к работе"></span></li>
+        <li style="--at:1.1s"><i>1</i><span data-en="Add device" data-ru="Добавить устройство" data-he="הוסף מכשיר"></span></li>
+        <li style="--at:2.1s"><i>2</i><span data-en="Zigbee: Pairing" data-ru="Zigbee: сопряжение" data-he="Zigbee: צימוד"></span></li>
+        <li style="--at:3.8s"><i>3</i><span data-en="Devices appear one by one" data-ru="Устройства появляются одно за другим" data-he="המכשירים מופיעים אחד אחד"></span></li>
+        <li style="--at:9.2s"><i>4</i><span data-en="Ready to use" data-ru="Готовы к работе" data-he="מוכן לשימוש"></span></li>
       </ul>
     </div>
     <svg class="sc" viewBox="0 0 1000 680">
       <rect class="win" x="0" y="0" width="1000" height="680" rx="14"/>
       <rect x="20" y="14" width="130" height="44" rx="10" fill="#1f9d6b"/><text x="85" y="37" font-size="24" font-weight="800" text-anchor="middle" dominant-baseline="central">Yash!</text>
-      <g class="btn pri" data-k="bAdd" transform="translate(716 14)"><rect width="264" height="44" rx="9"/><text x="132" y="22" data-en="+ Add device" data-ru="+ Добавить устройство"></text></g>
+      <g class="btn pri" data-k="bAdd" transform="translate(716 14)"><rect width="264" height="44" rx="9"/><text x="132" y="22" data-en="+ Add device" data-ru="+ Добавить устройство" data-he="+ הוסף מכשיר"></text></g>
       <g font-size="18" font-weight="700" class="dimt">
-        <text x="30" y="100" class="dimt" data-en="Favourites" data-ru="Избранное"></text><text x="190" y="100" class="dimt" data-en="Living room" data-ru="Гостиная"></text>
-        <text x="350" y="100" class="dimt" data-en="Kitchen" data-ru="Кухня"></text><text x="480" y="100" class="dimt" data-en="Hallway" data-ru="Коридор"></text></g>
+        <text x="30" y="100" class="dimt" data-en="Favourites" data-ru="Избранное" data-he="מועדפים"></text><text x="190" y="100" class="dimt" data-en="Living room" data-ru="Гостиная" data-he="סלון"></text>
+        <text x="350" y="100" class="dimt" data-en="Kitchen" data-ru="Кухня" data-he="מטבח"></text><text x="480" y="100" class="dimt" data-en="Hallway" data-ru="Коридор" data-he="מסדרון"></text></g>
       <g opacity=".6">
         <rect class="card" x="20" y="130" width="306" height="150" rx="14"/><rect class="card" x="347" y="130" width="306" height="150" rx="14"/><rect class="card" x="674" y="130" width="306" height="150" rx="14"/>
         <rect class="card" x="20" y="300" width="306" height="150" rx="14"/><rect class="card" x="347" y="300" width="306" height="150" rx="14"/><rect class="card" x="674" y="300" width="306" height="150" rx="14"/>
@@ -433,32 +433,32 @@
       <g data-k="dlg" opacity="0">
         <rect x="190" y="80" width="620" height="580" rx="18" fill="#1a1f29" stroke="#3a4352" stroke-width="2"/>
         <g data-k="m1">
-          <text x="222" y="130" font-size="28" font-weight="800" data-en="Add device" data-ru="Добавить устройство"></text>
-          <g data-k="opt0"><rect x="220" y="160" width="560" height="56" rx="12" fill="#141922" stroke="#2f3746" stroke-width="2"/><text x="250" y="189" font-size="21" font-weight="700" dominant-baseline="central" data-en="Zigbee: Pairing" data-ru="Zigbee: сопряжение"></text></g>
-          <rect x="220" y="228" width="560" height="56" rx="12" fill="#141922" stroke="#2f3746" stroke-width="2"/><text x="250" y="257" font-size="21" dominant-baseline="central" class="dimt" data-en="ESPHome node" data-ru="Узел ESPHome"></text>
-          <rect x="220" y="296" width="560" height="56" rx="12" fill="#141922" stroke="#2f3746" stroke-width="2"/><text x="250" y="325" font-size="21" dominant-baseline="central" class="dimt" data-en="Android tablet" data-ru="Android-планшет"></text>
-          <rect x="220" y="364" width="560" height="56" rx="12" fill="#141922" stroke="#2f3746" stroke-width="2"/><text x="250" y="393" font-size="21" dominant-baseline="central" class="dimt" data-en="TV" data-ru="Телевизор"></text>
+          <text x="222" y="130" font-size="28" font-weight="800" data-en="Add device" data-ru="Добавить устройство" data-he="הוסף מכשיר"></text>
+          <g data-k="opt0"><rect x="220" y="160" width="560" height="56" rx="12" fill="#141922" stroke="#2f3746" stroke-width="2"/><text x="250" y="189" font-size="21" font-weight="700" dominant-baseline="central" data-en="Zigbee: Pairing" data-ru="Zigbee: сопряжение" data-he="Zigbee: צימוד"></text></g>
+          <rect x="220" y="228" width="560" height="56" rx="12" fill="#141922" stroke="#2f3746" stroke-width="2"/><text x="250" y="257" font-size="21" dominant-baseline="central" class="dimt" data-en="ESPHome node" data-ru="Узел ESPHome" data-he="צומת ESPHome"></text>
+          <rect x="220" y="296" width="560" height="56" rx="12" fill="#141922" stroke="#2f3746" stroke-width="2"/><text x="250" y="325" font-size="21" dominant-baseline="central" class="dimt" data-en="Android tablet" data-ru="Android-планшет" data-he="טאבלט Android"></text>
+          <rect x="220" y="364" width="560" height="56" rx="12" fill="#141922" stroke="#2f3746" stroke-width="2"/><text x="250" y="393" font-size="21" dominant-baseline="central" class="dimt" data-en="TV" data-ru="Телевизор" data-he="טלוויזיה"></text>
         </g>
         <g data-k="m2" opacity="0">
-          <text x="222" y="130" font-size="28" font-weight="800" data-en="Zigbee: Pairing" data-ru="Zigbee: сопряжение"></text>
+          <text x="222" y="130" font-size="28" font-weight="800" data-en="Zigbee: Pairing" data-ru="Zigbee: сопряжение" data-he="Zigbee: צימוד"></text>
           <circle cx="245" cy="182" r="18" fill="none" stroke="#2a313d" stroke-width="5"/>
           <path data-k="spin" d="M245 164 a18 18 0 0 1 18 18" fill="none" stroke="#3CC2B8" stroke-width="5" stroke-linecap="round"/>
           <path data-k="tick" d="M236 182 l6 6 l12 -13" fill="none" stroke="#3ddc84" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>
           <text data-k="sTxt" x="278" y="176" font-size="22" font-weight="700"></text>
           <text data-k="sLeft" x="278" y="202" font-size="16" class="dimt"></text>
-          <text x="222" y="244" font-size="16" class="dimt" data-en="Put each device into pairing mode (its button, or power it on)" data-ru="Переведите устройство в режим сопряжения"></text>
-          <text x="772" y="140" font-size="15" class="dimt" text-anchor="end" data-en="Found" data-ru="Найдено"></text>
+          <text x="222" y="244" font-size="16" class="dimt" data-en="Put each device into pairing mode (its button, or power it on)" data-ru="Переведите устройство в режим сопряжения" data-he="העבר כל מכשיר למצב צימוד (הכפתור שלו, או הדלקה)"></text>
+          <text x="772" y="140" font-size="15" class="dimt" text-anchor="end" data-en="Found" data-ru="Найдено" data-he="נמצא"></text>
           <text data-k="cnt" x="772" y="196" font-size="52" font-weight="800" text-anchor="end" style="fill:#FFC34D">0</text>
           <g data-k="row0" data-fx="3.8"><rect x="220" y="262" width="560" height="62" rx="12" fill="#141922" stroke="#2f3746" stroke-width="2"/><use href="#i-motion" x="256" y="293"/>
-            <text x="294" y="288" font-size="20" font-weight="700" data-en="Motion sensor" data-ru="Датчик движения"></text><text x="294" y="312" font-size="15" style="fill:#3ddc84" data-en="✓ Interview done" data-ru="✓ Опрос завершён"></text></g>
+            <text x="294" y="288" font-size="20" font-weight="700" data-en="Motion sensor" data-ru="Датчик движения" data-he="חיישן תנועה"></text><text x="294" y="312" font-size="15" style="fill:#3ddc84" data-en="✓ Interview done" data-ru="✓ Опрос завершён" data-he="✓ הזיהוי הסתיים"></text></g>
           <g data-k="row1" data-fx="5.1"><rect x="220" y="334" width="560" height="62" rx="12" fill="#141922" stroke="#2f3746" stroke-width="2"/><use href="#i-button" x="256" y="365"/>
-            <text x="294" y="360" font-size="20" font-weight="700" data-en="Wireless button" data-ru="Беспроводная кнопка"></text><text x="294" y="384" font-size="15" style="fill:#3ddc84" data-en="✓ Interview done" data-ru="✓ Опрос завершён"></text></g>
+            <text x="294" y="360" font-size="20" font-weight="700" data-en="Wireless button" data-ru="Беспроводная кнопка" data-he="כפתור אלחוטי"></text><text x="294" y="384" font-size="15" style="fill:#3ddc84" data-en="✓ Interview done" data-ru="✓ Опрос завершён" data-he="✓ הזיהוי הסתיים"></text></g>
           <g data-k="row2" data-fx="6.4"><rect x="220" y="406" width="560" height="62" rx="12" fill="#141922" stroke="#2f3746" stroke-width="2"/><use href="#i-plug" x="256" y="437"/>
-            <text x="294" y="432" font-size="20" font-weight="700" data-en="Smart plug" data-ru="Умная розетка"></text><text x="294" y="456" font-size="15" style="fill:#3ddc84" data-en="✓ Interview done" data-ru="✓ Опрос завершён"></text></g>
+            <text x="294" y="432" font-size="20" font-weight="700" data-en="Smart plug" data-ru="Умная розетка" data-he="שקע חכם"></text><text x="294" y="456" font-size="15" style="fill:#3ddc84" data-en="✓ Interview done" data-ru="✓ Опрос завершён" data-he="✓ הזיהוי הסתיים"></text></g>
           <g data-k="row3" data-fx="7.7"><rect x="220" y="478" width="560" height="62" rx="12" fill="#141922" stroke="#2f3746" stroke-width="2"/><use href="#i-switch" x="256" y="509"/>
-            <text x="294" y="504" font-size="20" font-weight="700" data-en="Wall switch" data-ru="Настенный выключатель"></text><text x="294" y="528" font-size="15" style="fill:#3ddc84" data-en="✓ Interview done" data-ru="✓ Опрос завершён"></text></g>
+            <text x="294" y="504" font-size="20" font-weight="700" data-en="Wall switch" data-ru="Настенный выключатель" data-he="מתג קיר"></text><text x="294" y="528" font-size="15" style="fill:#3ddc84" data-en="✓ Interview done" data-ru="✓ Опрос завершён" data-he="✓ הזיהוי הסתיים"></text></g>
           <g data-k="fin" opacity="0"><rect x="220" y="566" width="560" height="64" rx="32" fill="rgba(61,220,132,.16)" stroke="#3ddc84" stroke-width="2"/>
-            <text x="500" y="598" font-size="22" font-weight="800" text-anchor="middle" dominant-baseline="central" style="fill:#3ddc84" data-en="✓ 4 new devices - ready to use" data-ru="✓ 4 новых устройства - готовы к работе"></text></g>
+            <text x="500" y="598" font-size="22" font-weight="800" text-anchor="middle" dominant-baseline="central" style="fill:#3ddc84" data-en="✓ 4 new devices - ready to use" data-ru="✓ 4 новых устройства - готовы к работе" data-he="✓ 4 מכשירים חדשים - מוכנים לשימוש"></text></g>
         </g>
       </g>
       <g class="rips"></g>
@@ -469,14 +469,14 @@
   <!-- IR and TV setup -->
   <section class="slide wide" data-scene="irtv" data-dur="19000">
     <div>
-      <div class="step" data-en="Step 5 - IR and TVs" data-ru="Шаг 5 - ИК и телевизоры"></div>
-      <h2 data-en="Your old remotes and your TV join too" data-ru="Старые пульты и телевизор - тоже в доме"></h2>
-      <p class="lead" data-en="Add an IR blaster by its ESPHome name. Point the old remote at it and press a key: the code is learned. A Samsung TV is found on the network; press Allow on the TV." data-ru="Добавьте ИК-бластер по его имени в ESPHome. Направьте на него старый пульт и нажмите кнопку: код запомнится. Телевизор Samsung находится в сети - нажмите «Разрешить» на телевизоре."></p>
+      <div class="step" data-en="Step 5 - IR and TVs" data-ru="Шаг 5 - ИК и телевизоры" data-he="שלב 5 - IR וטלוויזיות"></div>
+      <h2 data-en="Your old remotes and your TV join too" data-ru="Старые пульты и телевизор - тоже в доме" data-he="גם השלטים הישנים והטלוויזיה שלך מצטרפים"></h2>
+      <p class="lead" data-en="Add an IR blaster by its ESPHome name. Point the old remote at it and press a key: the code is learned. A Samsung TV is found on the network; press Allow on the TV." data-ru="Добавьте ИК-бластер по его имени в ESPHome. Направьте на него старый пульт и нажмите кнопку: код запомнится. Телевизор Samsung находится в сети - нажмите «Разрешить» на телевизоре." data-he="הוסף משדר IR לפי שם ה-ESPHome שלו. כוון אליו את השלט הישן ולחץ על מקש: הקוד נלמד. טלוויזיית Samsung נמצאת ברשת; לחץ &quot;אפשר&quot; בטלוויזיה."></p>
       <ul class="flow">
-        <li style="--at:1s"><i>1</i><span data-en="+ Blaster: its name" data-ru="+ Бластер: его имя"></span></li>
-        <li style="--at:4.7s"><i>2</i><span data-en="+ Learn a button from the old remote" data-ru="+ Выучить кнопку со старого пульта"></span></li>
-        <li style="--at:9.6s"><i>3</i><span data-en="+ IR appliance: remote + blaster" data-ru="+ ИК-прибор: пульт + бластер"></span></li>
-        <li style="--at:12.5s"><i>4</i><span data-en="Samsung TV: Find on the network, Allow" data-ru="Samsung: найти в сети, «Разрешить»"></span></li>
+        <li style="--at:1s"><i>1</i><span data-en="+ Blaster: its name" data-ru="+ Бластер: его имя" data-he="+ משדר: השם שלו"></span></li>
+        <li style="--at:4.7s"><i>2</i><span data-en="+ Learn a button from the old remote" data-ru="+ Выучить кнопку со старого пульта" data-he="+ למד כפתור מהשלט הישן"></span></li>
+        <li style="--at:9.6s"><i>3</i><span data-en="+ IR appliance: remote + blaster" data-ru="+ ИК-прибор: пульт + бластер" data-he="+ מכשיר IR: שלט + משדר"></span></li>
+        <li style="--at:12.5s"><i>4</i><span data-en="Samsung TV: Find on the network, Allow" data-ru="Samsung: найти в сети, «Разрешить»" data-he="טלוויזיית Samsung: חפש ברשת, אפשר"></span></li>
       </ul>
     </div>
     <svg class="sc" viewBox="0 0 1100 680">
@@ -485,39 +485,39 @@
       <!-- the physical side: the blaster, the old remote, the TV -->
       <rect x="860" y="70" width="90" height="50" rx="12" fill="#2a2f3a" stroke="#4a5263" stroke-width="2"/><circle cx="880" cy="95" r="7" fill="#1b1f27" stroke="#4a5263"/>
       <circle data-k="led" cx="932" cy="85" r="5" fill="#3a3f48"/>
-      <text x="905" y="146" font-size="15" class="dimt" text-anchor="middle" data-en="IR blaster" data-ru="ИК-бластер"></text>
+      <text x="905" y="146" font-size="15" class="dimt" text-anchor="middle" data-en="IR blaster" data-ru="ИК-бластер" data-he="משדר IR"></text>
       <g data-k="waves" fill="none" stroke="#b48cff" stroke-width="4" stroke-linecap="round">
         <path d="M-22 0 a26 26 0 0 1 44 0"/><path d="M-36 -10 a44 44 0 0 1 72 0"/><path d="M-50 -20 a62 62 0 0 1 100 0"/></g>
       <g data-k="hrem"><rect x="-30" y="0" width="60" height="140" rx="14" fill="#cfd5de" stroke="#8a93a3" stroke-width="2"/><rect x="-14" y="10" width="28" height="12" rx="3" fill="#2a2f3a"/>
         <circle cx="0" cy="45" r="10" fill="#d9534f"/><circle cx="-12" cy="75" r="7" fill="#7d8796"/><circle cx="12" cy="75" r="7" fill="#7d8796"/><circle cx="-12" cy="98" r="7" fill="#7d8796"/><circle cx="12" cy="98" r="7" fill="#7d8796"/>
         <circle data-k="hpress" cx="0" cy="45" r="16" fill="none" stroke="#FFC34D" stroke-width="3" opacity="0"/></g>
-      <text data-k="hlab" x="1010" y="390" font-size="15" class="dimt" text-anchor="middle" data-en="the old AC remote" data-ru="старый пульт кондиционера"></text>
+      <text data-k="hlab" x="1010" y="390" font-size="15" class="dimt" text-anchor="middle" data-en="the old AC remote" data-ru="старый пульт кондиционера" data-he="השלט הישן של המזגן"></text>
       <rect x="740" y="430" width="340" height="210" rx="10" fill="#0a0c10" stroke="#3a4352" stroke-width="3"/><rect x="895" y="640" width="30" height="18" fill="#3a4352"/>
       <rect x="752" y="442" width="316" height="186" rx="4" fill="#06080b"/>
       <text data-k="tvlogo" x="910" y="540" font-size="22" font-weight="800" text-anchor="middle" style="fill:#5d6573;letter-spacing:.2em">SAMSUNG</text>
       <g data-k="tvask" opacity="0"><rect x="772" y="468" width="276" height="136" rx="10" fill="#1d2330" stroke="#5b8cff" stroke-width="2"/>
-        <text x="910" y="502" font-size="17" font-weight="700" fill="#E6EAF0" text-anchor="middle" data-en="Allow Yashome to connect?" data-ru="Разрешить Yashome подключиться?"></text>
-        <rect data-k="tvAllow" x="792" y="530" width="110" height="44" rx="8" fill="#2a313d"/><text x="847" y="558" font-size="17" font-weight="700" fill="#E6EAF0" text-anchor="middle" data-en="Allow" data-ru="Разрешить"></text>
-        <rect x="918" y="530" width="110" height="44" rx="8" fill="#2a313d"/><text x="973" y="558" font-size="17" class="dimt" text-anchor="middle" data-en="Deny" data-ru="Запретить"></text></g>
-      <text data-k="tvok" x="910" y="545" font-size="24" font-weight="800" text-anchor="middle" style="fill:#3ddc84" opacity="0" data-en="✓ Allowed" data-ru="✓ Разрешено"></text>
+        <text x="910" y="502" font-size="17" font-weight="700" fill="#E6EAF0" text-anchor="middle" data-en="Allow Yashome to connect?" data-ru="Разрешить Yashome подключиться?" data-he="לאפשר ל-Yashome להתחבר?"></text>
+        <rect data-k="tvAllow" x="792" y="530" width="110" height="44" rx="8" fill="#2a313d"/><text x="847" y="558" font-size="17" font-weight="700" fill="#E6EAF0" text-anchor="middle" data-en="Allow" data-ru="Разрешить" data-he="אפשר"></text>
+        <rect x="918" y="530" width="110" height="44" rx="8" fill="#2a313d"/><text x="973" y="558" font-size="17" class="dimt" text-anchor="middle" data-en="Deny" data-ru="Запретить" data-he="דחה"></text></g>
+      <text data-k="tvok" x="910" y="545" font-size="24" font-weight="800" text-anchor="middle" style="fill:#3ddc84" opacity="0" data-en="✓ Allowed" data-ru="✓ Разрешено" data-he="✓ אושר"></text>
       <!-- the dashboard -->
       <rect class="win" x="0" y="0" width="700" height="680" rx="14"/>
       <text data-k="hdr" x="24" y="46" font-size="26" font-weight="800"></text>
       <g data-k="pIR">
-        <g class="btn pri" transform="translate(24 70)"><rect width="150" height="46" rx="9"/><text x="75" y="23" data-en="+ Blaster" data-ru="+ Бластер"></text></g>
-        <g class="btn pri" transform="translate(186 70)"><rect width="150" height="46" rx="9"/><text x="75" y="23" data-en="+ Remote" data-ru="+ Пульт"></text></g>
-        <g class="btn pri" transform="translate(348 70)"><rect width="200" height="46" rx="9"/><text x="100" y="23" data-en="+ IR appliance" data-ru="+ ИК-прибор"></text></g>
+        <g class="btn pri" transform="translate(24 70)"><rect width="150" height="46" rx="9"/><text x="75" y="23" data-en="+ Blaster" data-ru="+ Бластер" data-he="+ משדר"></text></g>
+        <g class="btn pri" transform="translate(186 70)"><rect width="150" height="46" rx="9"/><text x="75" y="23" data-en="+ Remote" data-ru="+ Пульт" data-he="+ שלט"></text></g>
+        <g class="btn pri" transform="translate(348 70)"><rect width="200" height="46" rx="9"/><text x="100" y="23" data-en="+ IR appliance" data-ru="+ ИК-прибор" data-he="+ מכשיר IR"></text></g>
         <g data-k="irf" opacity="0"><rect class="card" x="24" y="130" width="652" height="150" rx="14"/>
-          <text x="44" y="158" font-size="15" class="dimt" data-en="ESPHome name" data-ru="Имя в ESPHome"></text><text x="360" y="158" font-size="15" class="dimt" data-en="Name" data-ru="Название"></text>
+          <text x="44" y="158" font-size="15" class="dimt" data-en="ESPHome name" data-ru="Имя в ESPHome" data-he="שם ESPHome"></text><text x="360" y="158" font-size="15" class="dimt" data-en="Name" data-ru="Название" data-he="שם"></text>
           <rect data-k="fNode" x="44" y="168" width="296" height="44" rx="9" fill="#141922" stroke="#343d4c" stroke-width="2"/><text data-k="tNode" x="58" y="191" font-size="20" class="mono" dominant-baseline="central"></text>
           <rect data-k="fBn" x="360" y="168" width="296" height="44" rx="9" fill="#141922" stroke="#343d4c" stroke-width="2"/><text data-k="tBn" x="374" y="191" font-size="20" dominant-baseline="central"></text>
-          <g class="btn pri" transform="translate(44 226)"><rect width="140" height="40" rx="9"/><text x="70" y="20" data-en="Add" data-ru="Добавить"></text></g></g>
+          <g class="btn pri" transform="translate(44 226)"><rect width="140" height="40" rx="9"/><text x="70" y="20" data-en="Add" data-ru="Добавить" data-he="הוסף"></text></g></g>
         <g data-k="brow" opacity="0"><rect class="card" x="24" y="130" width="652" height="56" rx="12"/><circle cx="50" cy="158" r="7" fill="#3ddc84"/>
-          <text x="68" y="158" font-size="19" font-weight="700" dominant-baseline="central" data-en="Living room blaster" data-ru="Бластер в гостиной"></text>
+          <text x="68" y="158" font-size="19" font-weight="700" dominant-baseline="central" data-en="Living room blaster" data-ru="Бластер в гостиной" data-he="משדר הסלון"></text>
           <text x="656" y="158" font-size="15" class="dimt mono" text-anchor="end" dominant-baseline="central">ir-living</text></g>
         <g data-k="rem" opacity="0"><rect class="card" x="24" y="200" width="652" height="250" rx="14"/>
-          <text x="44" y="232" font-size="20" font-weight="800" data-en="AC remote" data-ru="Пульт кондиционера"></text>
-          <g class="btn" transform="translate(44 250)"><rect width="220" height="42" rx="9"/><text x="110" y="21" data-en="+ Learn a button" data-ru="+ Выучить кнопку"></text></g>
+          <text x="44" y="232" font-size="20" font-weight="800" data-en="AC remote" data-ru="Пульт кондиционера" data-he="שלט המזגן"></text>
+          <g class="btn" transform="translate(44 250)"><rect width="220" height="42" rx="9"/><text x="110" y="21" data-en="+ Learn a button" data-ru="+ Выучить кнопку" data-he="+ למד כפתור"></text></g>
           <text data-k="lst" x="44" y="320" font-size="16" class="dimt"></text>
           <g data-k="lname" opacity="0"><rect data-k="fL" x="44" y="340" width="200" height="42" rx="9" fill="#141922" stroke="#343d4c" stroke-width="2"/><text data-k="tL" x="58" y="362" font-size="19" dominant-baseline="central"></text>
             <circle data-k="ic0" cx="290" cy="361" r="20" fill="#141922" stroke="#343d4c" stroke-width="2"/><path d="M290 351 v9 M283 355 a10 10 0 1 0 14 0" fill="none" stroke="#E6EAF0" stroke-width="2.4" stroke-linecap="round"/>
@@ -526,18 +526,18 @@
           <g data-k="lbtn" opacity="0"><circle cx="580" cy="300" r="36" fill="#232a35" stroke="#d9534f" stroke-width="3"/><path d="M580 284 v14 M569 290 a16 16 0 1 0 22 0" fill="none" stroke="#E6EAF0" stroke-width="3.4" stroke-linecap="round"/>
             <text data-k="lbl2" x="580" y="360" font-size="16" text-anchor="middle"></text></g></g>
         <g data-k="app" opacity="0"><rect class="card" x="24" y="466" width="652" height="70" rx="12" style="stroke:#3ddc84"/>
-          <text x="44" y="495" font-size="19" font-weight="800" data-en="Living room AC" data-ru="Кондиционер в гостиной"></text>
-          <text x="44" y="520" font-size="15" class="dimt" data-en="AC remote + Living room blaster" data-ru="Пульт кондиционера + бластер в гостиной"></text></g>
+          <text x="44" y="495" font-size="19" font-weight="800" data-en="Living room AC" data-ru="Кондиционер в гостиной" data-he="מזגן הסלון"></text>
+          <text x="44" y="520" font-size="15" class="dimt" data-en="AC remote + Living room blaster" data-ru="Пульт кондиционера + бластер в гостиной" data-he="שלט המזגן + משדר הסלון"></text></g>
       </g>
       <g data-k="pTV" opacity="0">
-        <g class="btn" transform="translate(24 70)"><rect width="240" height="46" rx="9"/><text x="120" y="23" data-en="Add a Samsung TV" data-ru="Добавить Samsung"></text></g>
-        <g class="btn pri" transform="translate(276 70)"><rect width="250" height="46" rx="9"/><text x="125" y="23" data-en="Find on the network" data-ru="Найти в сети"></text></g>
+        <g class="btn" transform="translate(24 70)"><rect width="240" height="46" rx="9"/><text x="120" y="23" data-en="Add a Samsung TV" data-ru="Добавить Samsung" data-he="הוסף טלוויזיית Samsung"></text></g>
+        <g class="btn pri" transform="translate(276 70)"><rect width="250" height="46" rx="9"/><text x="125" y="23" data-en="Find on the network" data-ru="Найти в сети" data-he="חפש ברשת"></text></g>
         <g data-k="srch" opacity="0"><circle cx="44" cy="160" r="14" fill="none" stroke="#2a313d" stroke-width="4"/><path data-k="spin2" d="M44 146 a14 14 0 0 1 14 14" fill="none" stroke="#3CC2B8" stroke-width="4" stroke-linecap="round"/>
-          <text x="70" y="166" font-size="18" data-en="Searching..." data-ru="Ищу..."></text></g>
+          <text x="70" y="166" font-size="18" data-en="Searching..." data-ru="Ищу..." data-he="מחפש..."></text></g>
         <g data-k="found" opacity="0"><rect data-k="fcard" class="card" x="24" y="196" width="652" height="96" rx="14"/>
           <text x="44" y="234" font-size="21" font-weight="800">Samsung TV</text>
-          <text x="44" y="264" font-size="15" class="dimt" data-en="192.0.2.40 - found on the network" data-ru="192.0.2.40 - найден в сети"></text>
-          <g class="btn pri" transform="translate(500 220)"><rect width="156" height="48" rx="9"/><text x="78" y="24" data-en="Pairing" data-ru="Сопряжение"></text></g></g>
+          <text x="44" y="264" font-size="15" class="dimt" data-en="192.0.2.40 - found on the network" data-ru="192.0.2.40 - найден в сети" data-he="192.0.2.40 - נמצאה ברשת"></text>
+          <g class="btn pri" transform="translate(500 220)"><rect width="156" height="48" rx="9"/><text x="78" y="24" data-en="Pairing" data-ru="Сопряжение" data-he="צימוד"></text></g></g>
         <text data-k="pst" x="44" y="330" font-size="18"></text>
       </g>
       <g class="rips"></g>
@@ -548,32 +548,32 @@
   <!-- 6 -->
   <section class="slide wide" data-scene="place" data-dur="15500">
     <div>
-      <div class="step" data-en="Step 6 - Place it" data-ru="Шаг 6 - На карту"></div>
-      <h2 data-en="Drag each thing to its place" data-ru="Перетащите каждую вещь на её место"></h2>
-      <p class="lead" data-en="Grab a device from Left to place and drop it into its room. Link a switch to its lamp: a line is drawn, and the lamp lights up when the switch is on." data-ru="Возьмите устройство из списка «Осталось расставить» и отпустите в его комнате. Свяжите выключатель с лампой: появится линия, и лампа загорится, когда выключатель включён."></p>
+      <div class="step" data-en="Step 6 - Place it" data-ru="Шаг 6 - На карту" data-he="שלב 6 - מיקום"></div>
+      <h2 data-en="Drag each thing to its place" data-ru="Перетащите каждую вещь на её место" data-he="גרור כל דבר למקום שלו"></h2>
+      <p class="lead" data-en="Grab a device from Left to place and drop it into its room. Link a switch to its lamp: the line is there at once, and the lamp lights up when the switch is on." data-ru="Возьмите устройство из списка «Осталось расставить» и отпустите в его комнате. Свяжите выключатель с лампой: линия появится сразу, и лампа загорится, когда выключатель включён." data-he="תפוס מכשיר מ&quot;נשאר למקם&quot; ושחרר אותו בחדר שלו. קשר מתג למנורה שלו: הקו מופיע מיד, והמנורה נדלקת כשהמתג פועל."></p>
       <ul class="flow">
-        <li style="--at:1.1s"><i>1</i><span data-en="Drag from Left to place into the room" data-ru="Из списка - в комнату"></span></li>
-        <li style="--at:8.4s"><i>2</i><span data-en="Link: the switch -> its lamp" data-ru="Связать: выключатель -> лампа"></span></li>
-        <li style="--at:12.1s"><i>3</i><span data-en="Switch on - the lamp lights up" data-ru="Включили - лампа горит"></span></li>
+        <li style="--at:1.1s"><i>1</i><span data-en="Drag from Left to place into the room" data-ru="Из списка - в комнату" data-he="גרור מ&quot;נשאר למקם&quot; לתוך החדר"></span></li>
+        <li style="--at:8.4s"><i>2</i><span data-en="Link: the switch -> its lamp" data-ru="Связать: выключатель -> лампа" data-he="קשר: המתג -&gt; המנורה שלו"></span></li>
+        <li style="--at:12.1s"><i>3</i><span data-en="Switch on - the lamp lights up" data-ru="Включили - лампа горит" data-he="הדלק - המנורה נדלקת"></span></li>
       </ul>
-      <p class="lead" style="margin-top:14px;font-size:.92em" data-en="Not only sensors and lamps: computers, TVs, players, wall panels, speakers, locks - everything the house controls gets its place on the map." data-ru="Не только датчики и лампы: компьютеры, телевизоры, плееры, настенные панели, колонки, замки - всё, чем управляет дом, получает своё место на карте."></p>
-      <div class="badges"><span class="badge" style="--at:2s" data-en="Computers" data-ru="Компьютеры"></span><span class="badge" style="--at:2.3s" data-en="TVs and players" data-ru="Телевизоры и плееры"></span><span class="badge" style="--at:2.6s" data-en="Panels and speakers" data-ru="Панели и колонки"></span><span class="badge" style="--at:2.9s" data-en="Locks" data-ru="Замки"></span></div>
+      <p class="lead" style="margin-top:14px;font-size:.92em" data-en="Not only sensors and lamps: computers, TVs, players, wall panels, speakers, locks - everything the house controls gets its place on the map." data-ru="Не только датчики и лампы: компьютеры, телевизоры, плееры, настенные панели, колонки, замки - всё, чем управляет дом, получает своё место на карте." data-he="לא רק חיישנים ומנורות: מחשבים, טלוויזיות, נגנים, לוחות קיר, רמקולים, מנעולים - כל מה שהבית שולט בו מקבל מקום במפה."></p>
+      <div class="badges"><span class="badge" style="--at:2s" data-en="Computers" data-ru="Компьютеры" data-he="מחשבים"></span><span class="badge" style="--at:2.3s" data-en="TVs and players" data-ru="Телевизоры и плееры" data-he="טלוויזיות ונגנים"></span><span class="badge" style="--at:2.6s" data-en="Panels and speakers" data-ru="Панели и колонки" data-he="לוחות ורמקולים"></span><span class="badge" style="--at:2.9s" data-en="Locks" data-ru="Замки" data-he="מנעולים"></span></div>
     </div>
     <svg class="sc" viewBox="0 0 1300 700">
       <rect class="win" x="0" y="0" width="1300" height="700" rx="14"/>
       <g class="btn" transform="translate(10 10)"><rect width="270" height="44" rx="9"/><text data-k="left" x="135" y="22"></text></g>
-      <g class="btn" transform="translate(290 10)"><rect width="120" height="44" rx="9"/><text x="60" y="22" data-en="Legend" data-ru="Легенда"></text></g>
-      <g class="btn" transform="translate(420 10)"><rect width="110" height="44" rx="9"/><text x="55" y="22" data-en="Walls" data-ru="Стены"></text></g>
-      <g class="btn" transform="translate(540 10)"><rect width="170" height="44" rx="9"/><text x="85" y="22" data-en="New room" data-ru="Новая комната"></text></g>
+      <g class="btn" transform="translate(290 10)"><rect width="120" height="44" rx="9"/><text x="60" y="22" data-en="Legend" data-ru="Легенда" data-he="מקרא"></text></g>
+      <g class="btn" transform="translate(420 10)"><rect width="110" height="44" rx="9"/><text x="55" y="22" data-en="Walls" data-ru="Стены" data-he="קירות"></text></g>
+      <g class="btn" transform="translate(540 10)"><rect width="170" height="44" rx="9"/><text x="85" y="22" data-en="New room" data-ru="Новая комната" data-he="חדר חדש"></text></g>
       <g class="plan" data-plan transform="translate(10 64)"></g>
       <circle data-k="glow" cx="200" cy="170" r="170" fill="url(#g-lamp)" opacity="0"/>
       <rect x="990" y="64" width="300" height="400" rx="16" fill="#1b2029" stroke="#2a313d" stroke-width="2"/>
-      <text x="1012" y="104" font-size="20" class="dimt" data-en="Left to place" data-ru="Осталось расставить"></text>
-      <text data-k="tn0" x="1078" y="166" font-size="18" data-en="Wall switch" data-ru="Настенный выключатель"></text>
-      <text data-k="tn1" x="1078" y="246" font-size="18" data-en="Motion sensor" data-ru="Датчик движения"></text>
-      <text data-k="tn2" x="1078" y="326" font-size="18" data-en="Wireless button" data-ru="Беспроводная кнопка"></text>
-      <text data-k="tn3" x="1078" y="406" font-size="18" data-en="Smart plug" data-ru="Умная розетка"></text>
-      <text data-k="allp" x="1140" y="270" font-size="22" font-weight="800" text-anchor="middle" style="fill:#3ddc84" opacity="0" data-en="✓ All placed" data-ru="✓ Всё на местах"></text>
+      <text x="1012" y="104" font-size="20" class="dimt" data-en="Left to place" data-ru="Осталось расставить" data-he="נשאר למקם"></text>
+      <text data-k="tn0" x="1078" y="166" font-size="18" data-en="Wall switch" data-ru="Настенный выключатель" data-he="מתג קיר"></text>
+      <text data-k="tn1" x="1078" y="246" font-size="18" data-en="Motion sensor" data-ru="Датчик движения" data-he="חיישן תנועה"></text>
+      <text data-k="tn2" x="1078" y="326" font-size="18" data-en="Wireless button" data-ru="Беспроводная кнопка" data-he="כפתור אלחוטי"></text>
+      <text data-k="tn3" x="1078" y="406" font-size="18" data-en="Smart plug" data-ru="Умная розетка" data-he="שקע חכם"></text>
+      <text data-k="allp" x="1140" y="270" font-size="22" font-weight="800" text-anchor="middle" style="fill:#3ddc84" opacity="0" data-en="✓ All placed" data-ru="✓ Всё на местах" data-he="✓ הכול מוקם"></text>
       <path data-k="wire" fill="none" stroke="#5b8cff" stroke-width="5" stroke-linecap="round" opacity="0"/>
       <g transform="translate(200 170)"><use href="#i-lamp"/><g data-k="lampon" opacity="0"><circle r="22" fill="#ffd76a"/><path d="M-4 9 H4 M-3 13 H3 M0 -12 a8 8 0 0 0 -5 14 c1 1 1.5 2 1.5 4 h7 c0 -2 .5 -3 1.5 -4 A8 8 0 0 0 0 -12z" fill="none" stroke="#5a3d00" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g></g>
       <g data-k="d0"><ellipse data-k="sh0" cx="4" cy="30" rx="20" ry="6" fill="#000" opacity="0"/><use href="#i-switch"/></g>
@@ -582,12 +582,12 @@
       <g data-k="d3"><ellipse cx="4" cy="30" rx="20" ry="6" fill="#000" opacity="0"/><use href="#i-plug"/></g>
       <g data-k="menu" opacity="0"><rect x="215" y="188" width="220" height="132" rx="10" fill="#232a35" stroke="#3a4352" stroke-width="2"/>
         <rect data-k="mLink" x="217" y="190" width="216" height="42" rx="8" fill="rgba(255,195,77,.18)"/>
-        <text x="235" y="212" font-size="18" dominant-baseline="central" data-en="Link" data-ru="Связать"></text>
-        <text x="235" y="254" font-size="18" dominant-baseline="central" data-en="Move" data-ru="Переместить"></text>
-        <text x="235" y="296" font-size="18" dominant-baseline="central" data-en="Blink" data-ru="Мигнуть"></text></g>
+        <text x="235" y="212" font-size="18" dominant-baseline="central" data-en="Link" data-ru="Связать" data-he="קשר"></text>
+        <text x="235" y="254" font-size="18" dominant-baseline="central" data-en="Move" data-ru="Переместить" data-he="הזז"></text>
+        <text x="235" y="296" font-size="18" dominant-baseline="central" data-en="Blink" data-ru="Мигнуть" data-he="הבהב"></text></g>
       <g data-k="sheet" opacity="0"><rect x="40" y="460" width="330" height="150" rx="14" fill="#1a1f29" stroke="#3a4352" stroke-width="2"/>
-        <text x="62" y="498" font-size="19" font-weight="700" data-en="Wall switch" data-ru="Настенный выключатель"></text>
-        <text x="62" y="526" font-size="16" class="dimt" data-en="Living room" data-ru="Гостиная"></text>
+        <text x="62" y="498" font-size="19" font-weight="700" data-en="Wall switch" data-ru="Настенный выключатель" data-he="מתג קיר"></text>
+        <text x="62" y="526" font-size="16" class="dimt" data-en="Living room" data-ru="Гостиная" data-he="סלון"></text>
         <rect data-k="tg" x="270" y="550" width="76" height="40" rx="20" fill="#2a313d"/><circle data-k="knob" cx="290" cy="570" r="15" fill="#E6EAF0"/>
         <text data-k="tgt" x="62" y="577" font-size="18" font-weight="700"></text></g>
       <g class="rips"></g>
@@ -598,16 +598,16 @@
   <!-- wall panel -->
   <section class="slide wide" data-scene="panel" data-dur="19000">
     <div>
-      <div class="step" data-en="Step 7 - Wall panel" data-ru="Шаг 7 - Настенная панель"></div>
-      <h2 data-en="Old phone in a drawer? Now it is a wall panel" data-ru="Старый телефон в ящике? Теперь это панель на стене"></h2>
-      <p class="lead" data-en="Install the Home Panel app on an old Android phone or tablet, connect it by its code, drag widgets onto its screen: it shows the result at once." data-ru="Установите Home Panel на старый Android-телефон или планшет, подключите по коду, перетащите виджеты на его экран - он сразу покажет результат."></p>
+      <div class="step" data-en="Step 7 - Wall panel" data-ru="Шаг 7 - Настенная панель" data-he="שלב 7 - לוח קיר"></div>
+      <h2 data-en="Old phone in a drawer? Now it is a wall panel" data-ru="Старый телефон в ящике? Теперь это панель на стене" data-he="טלפון ישן במגירה? עכשיו הוא לוח קיר"></h2>
+      <p class="lead" data-en="Install the Home Panel app on an old Android phone or tablet, connect it by its code, drag widgets onto its screen: it shows the result at once." data-ru="Установите Home Panel на старый Android-телефон или планшет, подключите по коду, перетащите виджеты на его экран - он сразу покажет результат." data-he="התקן את אפליקציית Home Panel בטלפון או בטאבלט Android ישן, חבר אותו לפי הקוד שלו, גרור ווידג׳טים למסך שלו: הוא מציג את התוצאה מיד."></p>
       <ul class="flow">
-        <li style="--at:.3s"><i>1</i><span data-en="Install the Home Panel app" data-ru="Установить приложение Home Panel"></span></li>
-        <li style="--at:1.7s"><i>2</i><span data-en="Connect: its code, Bind" data-ru="Подключить: код, «Привязать»"></span></li>
-        <li style="--at:6.6s"><i>3</i><span data-en="Widgets onto its screen, Save" data-ru="Виджеты на экран, «Сохранить»"></span></li>
-        <li style="--at:15.3s"><i>4</i><span data-en="A tap on the wall turns the light on" data-ru="Касание на стене включает свет"></span></li>
+        <li style="--at:.3s"><i>1</i><span data-en="Install the Home Panel app" data-ru="Установить приложение Home Panel" data-he="התקן את אפליקציית Home Panel"></span></li>
+        <li style="--at:1.7s"><i>2</i><span data-en="Connect: its code, Bind" data-ru="Подключить: код, «Привязать»" data-he="חבר: הקוד שלו, קשר"></span></li>
+        <li style="--at:6.6s"><i>3</i><span data-en="Widgets onto its screen, Save" data-ru="Виджеты на экран, «Сохранить»" data-he="ווידג׳טים למסך שלו, שמור"></span></li>
+        <li style="--at:15.3s"><i>4</i><span data-en="A tap on the wall turns the light on" data-ru="Касание на стене включает свет" data-he="הקשה על הקיר מדליקה את האור"></span></li>
       </ul>
-      <div class="badges"><span class="badge" style="--at:1s" data-en="Any Android 7+ phone or tablet" data-ru="Любой телефон или планшет на Android 7+"></span></div>
+      <div class="badges"><span class="badge" style="--at:1s" data-en="Any Android 7+ phone or tablet" data-ru="Любой телефон или планшет на Android 7+" data-he="כל טלפון או טאבלט עם Android 7 ומעלה"></span><span class="badge" style="--at:1.3s" data-en="Up to 3 pages, a swipe turns them" data-ru="До 3 страниц, листаются свайпом" data-he="עד 3 דפים, החלקה מחליפה ביניהם"></span></div>
     </div>
     <svg class="sc" viewBox="0 0 1100 680">
       <defs><linearGradient id="wallg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232834"/><stop offset="1" stop-color="#171b23"/></linearGradient></defs>
@@ -622,12 +622,12 @@
         <rect x="742" y="500" width="286" height="164" rx="22" fill="#1d2027" stroke="#4a4f5a" stroke-width="3"/><circle cx="1015" cy="582" r="4" fill="#3a3f48"/>
         <rect x="756" y="512" width="248" height="140" rx="6" fill="#0E1116"/>
         <rect data-k="pl0" x="766" y="522" width="112" height="120" rx="8" fill="#1a1f29" stroke="#3a4352" stroke-width="2"/>
-        <text x="822" y="570" font-size="16" font-weight="700" fill="#E6EAF0" text-anchor="middle" data-en="Light" data-ru="Свет"></text>
+        <text x="822" y="570" font-size="16" font-weight="700" fill="#E6EAF0" text-anchor="middle" data-en="Light" data-ru="Свет" data-he="אור"></text>
         <text data-k="pl0t" x="822" y="596" font-size="13" fill="#8A93A3" text-anchor="middle"></text>
         <rect x="886" y="522" width="108" height="120" rx="8" fill="#1a1f29" stroke="#3a4352" stroke-width="2"/>
         <text x="940" y="590" font-size="26" font-weight="800" fill="#3CC2B8" text-anchor="middle">12:30</text>
         <path d="M1000 514 L968 548 L978 566 L950 600 M968 548 L944 556" fill="none" stroke="#fff" stroke-width="1.4" opacity=".45"/>
-        <text x="885" y="676" font-size="14" fill="#8A93A3" text-anchor="middle" data-en="an old phone, a panel of its own" data-ru="старый телефон - своя панель"></text>
+        <text x="885" y="676" font-size="14" fill="#8A93A3" text-anchor="middle" data-en="an old phone, a panel of its own" data-ru="старый телефон - своя панель" data-he="טלפון ישן, לוח משלו"></text>
       </g>
       <g data-k="tA">
         <rect x="850" y="250" width="70" height="70" rx="16" fill="#177A75"/><path d="M866 290 L885 272 L904 290 V306 H866 Z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
@@ -636,48 +636,48 @@
         <text data-k="tWait" x="885" y="378" font-size="15" class="dimt" text-anchor="middle" opacity="0"></text>
       </g>
       <g data-k="tB" opacity="0">
-        <text x="885" y="290" font-size="17" class="dimt" text-anchor="middle" data-en="Type this code on the dashboard" data-ru="Введите этот код в дашборде"></text>
+        <text x="885" y="290" font-size="17" class="dimt" text-anchor="middle" data-en="Type this code on the dashboard" data-ru="Введите этот код в дашборде" data-he="הקלד את הקוד הזה בלוח הבקרה"></text>
         <text x="885" y="350" font-size="54" font-weight="800" text-anchor="middle" class="mono" style="fill:#FFC34D;letter-spacing:.12em">7314</text>
-        <text data-k="tOk" x="885" y="405" font-size="20" font-weight="800" text-anchor="middle" style="fill:#3ddc84" opacity="0" data-en="✓ Bound: Hallway" data-ru="✓ Привязан: Коридор"></text>
+        <text data-k="tOk" x="885" y="405" font-size="20" font-weight="800" text-anchor="middle" style="fill:#3ddc84" opacity="0" data-en="✓ Bound: Hallway" data-ru="✓ Привязан: Коридор" data-he="✓ מקושר: מסדרון"></text>
       </g>
       <g data-k="tC" opacity="0"><use href="#pw-ws" transform="translate(694 214) scale(.8967) translate(-190 -140)"/></g>
 
       <g data-k="dash">
         <rect class="win" x="0" y="0" width="640" height="680" rx="14"/>
         <text data-k="hdr" x="24" y="46" font-size="26" font-weight="800"></text>
-        <g data-k="cBtn" class="btn pri" transform="translate(24 70)"><rect width="340" height="46" rx="9"/><text x="170" y="23" data-en="Connect an Android tablet" data-ru="Подключить Android-планшет"></text></g>
+        <g data-k="cBtn" class="btn pri" transform="translate(24 70)"><rect width="340" height="46" rx="9"/><text x="170" y="23" data-en="Connect an Android tablet" data-ru="Подключить Android-планшет" data-he="חבר טאבלט Android"></text></g>
         <g data-k="cdlg" opacity="0">
           <rect x="24" y="140" width="592" height="350" rx="16" fill="#1a1f29" stroke="#3a4352" stroke-width="2"/>
-          <text x="44" y="176" font-size="16" class="dimt" data-en="For 5 minutes the house invites the tablets of this network" data-ru="5 минут дом приглашает планшеты этой сети"></text>
-          <text x="44" y="214" font-size="15" class="dimt" data-en="Code on the tablet" data-ru="Код на планшете"></text>
+          <text x="44" y="176" font-size="16" class="dimt" data-en="For 5 minutes the house invites the tablets of this network" data-ru="5 минут дом приглашает планшеты этой сети" data-he="במשך 5 דקות הבית מזמין את הטאבלטים של הרשת הזאת"></text>
+          <text x="44" y="214" font-size="15" class="dimt" data-en="Code on the tablet" data-ru="Код на планшете" data-he="הקוד בטאבלט"></text>
           <rect data-k="fCode" x="44" y="224" width="250" height="50" rx="10" fill="#141922" stroke="#343d4c" stroke-width="2"/>
           <text data-k="tCode" x="60" y="250" font-size="24" font-weight="700" dominant-baseline="central" class="mono"></text>
-          <text x="44" y="304" font-size="15" class="dimt" data-en="Panel name" data-ru="Имя панели"></text>
+          <text x="44" y="304" font-size="15" class="dimt" data-en="Panel name" data-ru="Имя панели" data-he="שם הלוח"></text>
           <rect data-k="fName" x="44" y="314" width="552" height="50" rx="10" fill="#141922" stroke="#343d4c" stroke-width="2"/>
           <text data-k="tName" x="60" y="340" font-size="22" dominant-baseline="central"></text>
-          <g class="btn pri" transform="translate(44 394)"><rect width="170" height="50" rx="10"/><text x="85" y="25" data-en="Bind" data-ru="Привязать"></text></g>
-          <text data-k="bound" x="236" y="420" font-size="20" font-weight="800" dominant-baseline="central" style="fill:#3ddc84" opacity="0" data-en="✓ Bound" data-ru="✓ Привязан"></text>
+          <g class="btn pri" transform="translate(44 394)"><rect width="170" height="50" rx="10"/><text x="85" y="25" data-en="Bind" data-ru="Привязать" data-he="קשר"></text></g>
+          <text data-k="bound" x="236" y="420" font-size="20" font-weight="800" dominant-baseline="central" style="fill:#3ddc84" opacity="0" data-en="✓ Bound" data-ru="✓ Привязан" data-he="✓ מקושר"></text>
         </g>
         <g data-k="bld" opacity="0">
-          <g class="btn pri" transform="translate(456 70)"><rect width="160" height="46" rx="9"/><text x="80" y="23" data-en="Save" data-ru="Сохранить"></text></g>
-          <text x="24" y="160" font-size="15" class="dimt" data-en="Widgets" data-ru="Виджеты"></text>
+          <g class="btn pri" transform="translate(456 70)"><rect width="160" height="46" rx="9"/><text x="80" y="23" data-en="Save" data-ru="Сохранить" data-he="שמור"></text></g>
+          <text x="24" y="160" font-size="15" class="dimt" data-en="Widgets" data-ru="Виджеты" data-he="ווידג׳טים"></text>
           <g font-size="16" font-weight="700">
-            <rect class="card" x="24" y="176" width="146" height="56" rx="10"/><text x="97" y="204" text-anchor="middle" dominant-baseline="central" data-en="Light" data-ru="Свет"></text>
-            <rect class="card" x="24" y="244" width="146" height="56" rx="10"/><text x="97" y="272" text-anchor="middle" dominant-baseline="central" data-en="AC" data-ru="Кондиционер"></text>
-            <rect class="card" x="24" y="312" width="146" height="56" rx="10"/><text x="97" y="340" text-anchor="middle" dominant-baseline="central" data-en="TV remote" data-ru="Пульт ТВ"></text>
-            <rect class="card" x="24" y="380" width="146" height="56" rx="10"/><text x="97" y="408" text-anchor="middle" dominant-baseline="central" data-en="Clock" data-ru="Часы"></text>
+            <rect class="card" x="24" y="176" width="146" height="56" rx="10"/><text x="97" y="204" text-anchor="middle" dominant-baseline="central" data-en="Light" data-ru="Свет" data-he="אור"></text>
+            <rect class="card" x="24" y="244" width="146" height="56" rx="10"/><text x="97" y="272" text-anchor="middle" dominant-baseline="central" data-en="AC" data-ru="Кондиционер" data-he="מזגן"></text>
+            <rect class="card" x="24" y="312" width="146" height="56" rx="10"/><text x="97" y="340" text-anchor="middle" dominant-baseline="central" data-en="TV remote" data-ru="Пульт ТВ" data-he="שלט טלוויזיה"></text>
+            <rect class="card" x="24" y="380" width="146" height="56" rx="10"/><text x="97" y="408" text-anchor="middle" dominant-baseline="central" data-en="Clock" data-ru="Часы" data-he="שעון"></text>
           </g>
           <rect x="190" y="140" width="426" height="270" rx="6" fill="#0E1116" stroke="#3a4352" stroke-width="2"/>
           <path d="M332 140 V410 M474 140 V410 M190 275 H616" stroke="#2a313d" stroke-width="2" stroke-dasharray="6 6"/>
-          <text x="403" y="440" font-size="14" class="dimt" text-anchor="middle" data-en="The tablet's screen" data-ru="Экран планшета"></text>
+          <text x="403" y="440" font-size="14" class="dimt" text-anchor="middle" data-en="The tablet's screen" data-ru="Экран планшета" data-he="המסך של הטאבלט"></text>
           <g data-k="saved" opacity="0"><rect x="24" y="590" width="592" height="56" rx="28" fill="rgba(61,220,132,.15)" stroke="#3ddc84" stroke-width="2"/>
-            <text x="320" y="618" font-size="20" font-weight="800" text-anchor="middle" dominant-baseline="central" style="fill:#3ddc84" data-en="✓ Saved - the tablet shows it now" data-ru="✓ Сохранено - планшет уже показывает"></text></g>
+            <text x="320" y="618" font-size="20" font-weight="800" text-anchor="middle" dominant-baseline="central" style="fill:#3ddc84" data-en="✓ Saved - the tablet shows it now" data-ru="✓ Сохранено - планшет уже показывает" data-he="✓ נשמר - הטאבלט מציג את זה עכשיו"></text></g>
         </g>
         <g id="pw-ws" data-k="ws">
-          <g data-k="wg0" opacity="0"><rect rx="10" fill="#1a1f29" stroke="#3a4352" stroke-width="2"/><text font-size="16" font-weight="700" fill="#E6EAF0" text-anchor="middle" dominant-baseline="central" data-en="Light" data-ru="Свет"></text><text font-size="15" text-anchor="middle" dominant-baseline="central" fill="#8A93A3" class="dimt"></text></g>
-          <g data-k="wg1" opacity="0"><rect rx="10" fill="#1a1f29" stroke="#3a4352" stroke-width="2"/><text font-size="16" font-weight="700" fill="#E6EAF0" text-anchor="middle" dominant-baseline="central" data-en="AC" data-ru="Кондиционер"></text><text font-size="15" text-anchor="middle" dominant-baseline="central" fill="#8A93A3" class="dimt">24°</text></g>
-          <g data-k="wg2" opacity="0"><rect rx="10" fill="#1a1f29" stroke="#3a4352" stroke-width="2"/><text font-size="16" font-weight="700" fill="#E6EAF0" text-anchor="middle" dominant-baseline="central" data-en="TV remote" data-ru="Пульт ТВ"></text><text font-size="26" text-anchor="middle" dominant-baseline="central" fill="#8A93A3" class="dimt">◀ ● ▶</text></g>
-          <g data-k="wg3" opacity="0"><rect rx="10" fill="#1a1f29" stroke="#3a4352" stroke-width="2"/><text font-size="16" font-weight="700" fill="#E6EAF0" text-anchor="middle" dominant-baseline="central" data-en="Clock" data-ru="Часы"></text><text font-size="34" font-weight="800" fill="#3CC2B8" text-anchor="middle" dominant-baseline="central">12:30</text></g>
+          <g data-k="wg0" opacity="0"><rect rx="10" fill="#1a1f29" stroke="#3a4352" stroke-width="2"/><text font-size="16" font-weight="700" fill="#E6EAF0" text-anchor="middle" dominant-baseline="central" data-en="Light" data-ru="Свет" data-he="אור"></text><text font-size="15" text-anchor="middle" dominant-baseline="central" fill="#8A93A3" class="dimt"></text></g>
+          <g data-k="wg1" opacity="0"><rect rx="10" fill="#1a1f29" stroke="#3a4352" stroke-width="2"/><text font-size="16" font-weight="700" fill="#E6EAF0" text-anchor="middle" dominant-baseline="central" data-en="AC" data-ru="Кондиционер" data-he="מזגן"></text><text font-size="15" text-anchor="middle" dominant-baseline="central" fill="#8A93A3" class="dimt">24°</text></g>
+          <g data-k="wg2" opacity="0"><rect rx="10" fill="#1a1f29" stroke="#3a4352" stroke-width="2"/><text font-size="16" font-weight="700" fill="#E6EAF0" text-anchor="middle" dominant-baseline="central" data-en="TV remote" data-ru="Пульт ТВ" data-he="שלט טלוויזיה"></text><text font-size="26" text-anchor="middle" dominant-baseline="central" fill="#8A93A3" class="dimt">◀ ● ▶</text></g>
+          <g data-k="wg3" opacity="0"><rect rx="10" fill="#1a1f29" stroke="#3a4352" stroke-width="2"/><text font-size="16" font-weight="700" fill="#E6EAF0" text-anchor="middle" dominant-baseline="central" data-en="Clock" data-ru="Часы" data-he="שעון"></text><text font-size="34" font-weight="800" fill="#3CC2B8" text-anchor="middle" dominant-baseline="central">12:30</text></g>
         </g>
         <g data-k="chip" opacity="0"><rect x="-70" y="-26" width="140" height="52" rx="10" fill="#232a35" stroke="#FFC34D" stroke-width="2"/><text font-size="17" font-weight="700" text-anchor="middle" dominant-baseline="central"></text></g>
         <rect data-k="dim" x="0" y="0" width="640" height="680" rx="14" fill="#0E1116" opacity="0"/>
@@ -692,18 +692,18 @@
   <!-- remotes on screen -->
   <section class="slide wide" data-scene="remotes" data-dur="12000">
     <div>
-      <div class="step" data-en="Step 8 - Remotes" data-ru="Шаг 8 - Пульты"></div>
-      <h2 data-en="Every remote, on your screen" data-ru="Все пульты - на экране"></h2>
-      <p class="lead" data-en="The air conditioner: power, temperature, mode and fan. The TV: power, volume, channels and the arrows - its learned IR remote, or Samsung and LG over the network. The blaster in the room sends the key; the map shows the new state." data-ru="Кондиционер: питание, температура, режим и вентилятор. Телевизор: питание, громкость, каналы и стрелки - выученный ИК-пульт или Samsung и LG по сети. Бластер в комнате отправляет команду, а карта показывает новое состояние."></p>
-      <div class="legend2"><span><i></i><span data-en="dashed line = IR blaster -> what it controls" data-ru="пунктир = ИК-бластер -> чем он управляет"></span></span></div>
+      <div class="step" data-en="Step 8 - Remotes" data-ru="Шаг 8 - Пульты" data-he="שלב 8 - שלטים"></div>
+      <h2 data-en="Every remote, on your screen" data-ru="Все пульты - на экране" data-he="כל שלט, במסך שלך"></h2>
+      <p class="lead" data-en="The air conditioner: power, temperature, mode and fan. The TV: power, volume, channels and the arrows - its learned IR remote, or Samsung and LG over the network. The blaster in the room sends the key; the map shows the new state." data-ru="Кондиционер: питание, температура, режим и вентилятор. Телевизор: питание, громкость, каналы и стрелки - выученный ИК-пульт или Samsung и LG по сети. Бластер в комнате отправляет команду, а карта показывает новое состояние." data-he="המזגן: הפעלה, טמפרטורה, מצב ומאוורר. הטלוויזיה: הפעלה, עוצמה, ערוצים והחצים - שלט ה-IR הנלמד שלה, או Samsung ו-LG דרך הרשת. המשדר בחדר שולח את המקש; המפה מציגה את המצב החדש."></p>
+      <div class="legend2"><span><i></i><span data-en="dashed line = IR blaster -> what it controls" data-ru="пунктир = ИК-бластер -> чем он управляет" data-he="קו מקווקו = משדר IR -&gt; מה שהוא שולט בו"></span></span></div>
     </div>
     <svg class="sc" viewBox="0 0 1100 680">
       <rect class="win" x="0" y="0" width="500" height="680" rx="14"/>
-      <text x="24" y="46" font-size="22" font-weight="800" data-en="Home map" data-ru="Карта дома"></text>
+      <text x="24" y="46" font-size="22" font-weight="800" data-en="Home map" data-ru="Карта дома" data-he="מפת הבית"></text>
       <rect x="30" y="140" width="440" height="330" fill="#141922"/>
       <path d="M30 140 H470 V470 H30 Z" fill="none" stroke="#c9d3e0" stroke-width="10"/>
       <path d="M120 140 H260" stroke="#6fb7ff" stroke-width="12"/><path d="M120 140 H260" stroke="#141922" stroke-width="4"/>
-      <text x="250" y="320" font-size="24" font-weight="600" class="dimt" text-anchor="middle" data-en="Living room" data-ru="Гостиная"></text>
+      <text x="250" y="320" font-size="24" font-weight="600" class="dimt" text-anchor="middle" data-en="Living room" data-ru="Гостиная" data-he="סלון"></text>
       <path data-k="l0" d="M50 300 L360 160" fill="none" stroke="#b48cff" stroke-width="4" stroke-dasharray="12 9"/>
       <path data-k="l1" d="M50 300 L240 450" fill="none" stroke="#b48cff" stroke-width="4" stroke-dasharray="12 9"/>
       <circle data-k="dot" r="8" fill="#e6d8ff" opacity="0"/>
@@ -714,30 +714,30 @@
 
       <rect class="win" x="520" y="0" width="580" height="680" rx="14"/>
       <rect class="card" x="536" y="20" width="264" height="640" rx="14"/>
-      <text x="556" y="56" font-size="19" font-weight="800" data-en="AC" data-ru="Кондиционер"></text>
+      <text x="556" y="56" font-size="19" font-weight="800" data-en="AC" data-ru="Кондиционер" data-he="מזגן"></text>
       <circle data-k="acP" cx="668" cy="110" r="30" fill="#232a35" stroke="#3a4352" stroke-width="2"/><path d="M668 96 v12 M658 101 a14 14 0 1 0 20 0" fill="none" stroke="#E6EAF0" stroke-width="3" stroke-linecap="round"/>
       <text data-k="acT" x="668" y="222" font-size="64" font-weight="800" text-anchor="middle" style="fill:#3CC2B8">24°</text>
       <g class="btn" transform="translate(556 260)"><rect width="100" height="56" rx="12"/><text x="50" y="28" style="font-size:30px">−</text></g>
       <g class="btn" transform="translate(680 260)"><rect width="100" height="56" rx="12"/><text x="50" y="28" style="font-size:30px">+</text></g>
-      <text x="556" y="362" font-size="15" class="dimt" data-en="Mode" data-ru="Режим"></text>
-      <g class="btn on" transform="translate(556 372)"><rect width="70" height="44" rx="10"/><text x="35" y="22" style="font-size:15px" data-en="Cool" data-ru="Холод"></text></g>
-      <g class="btn" transform="translate(633 372)"><rect width="70" height="44" rx="10"/><text x="35" y="22" style="font-size:15px" data-en="Heat" data-ru="Тепло"></text></g>
-      <g class="btn" transform="translate(710 372)"><rect width="70" height="44" rx="10"/><text x="35" y="22" style="font-size:15px" data-en="Auto" data-ru="Авто"></text></g>
-      <text x="556" y="462" font-size="15" class="dimt" data-en="Fan" data-ru="Вентилятор"></text>
-      <g class="btn" data-k="f0" transform="translate(556 472)"><rect width="52" height="44" rx="10"/><text x="26" y="22" style="font-size:15px" data-en="Auto" data-ru="Авто"></text></g>
+      <text x="556" y="362" font-size="15" class="dimt" data-en="Mode" data-ru="Режим" data-he="מצב"></text>
+      <g class="btn on" transform="translate(556 372)"><rect width="70" height="44" rx="10"/><text x="35" y="22" style="font-size:15px" data-en="Cool" data-ru="Холод" data-he="קירור"></text></g>
+      <g class="btn" transform="translate(633 372)"><rect width="70" height="44" rx="10"/><text x="35" y="22" style="font-size:15px" data-en="Heat" data-ru="Тепло" data-he="חימום"></text></g>
+      <g class="btn" transform="translate(710 372)"><rect width="70" height="44" rx="10"/><text x="35" y="22" style="font-size:15px" data-en="Auto" data-ru="Авто" data-he="אוטומטי"></text></g>
+      <text x="556" y="462" font-size="15" class="dimt" data-en="Fan" data-ru="Вентилятор" data-he="מאוורר"></text>
+      <g class="btn" data-k="f0" transform="translate(556 472)"><rect width="52" height="44" rx="10"/><text x="26" y="22" style="font-size:15px" data-en="Auto" data-ru="Авто" data-he="אוטומטי"></text></g>
       <g class="btn" transform="translate(613 472)"><rect width="52" height="44" rx="10"/><text x="26" y="22" style="font-size:16px">1</text></g>
       <g class="btn" transform="translate(670 472)"><rect width="52" height="44" rx="10"/><text x="26" y="22" style="font-size:16px">2</text></g>
       <g class="btn" data-k="f3" transform="translate(727 472)"><rect width="52" height="44" rx="10"/><text x="26" y="22" style="font-size:16px">3</text></g>
 
       <rect class="card" x="816" y="20" width="268" height="640" rx="14"/>
-      <text x="836" y="56" font-size="19" font-weight="800" data-en="TV" data-ru="Телевизор"></text>
+      <text x="836" y="56" font-size="19" font-weight="800" data-en="TV" data-ru="Телевизор" data-he="טלוויזיה"></text>
       <circle data-k="tvP" cx="950" cy="110" r="30" fill="#232a35" stroke="#3a4352" stroke-width="2"/><path d="M950 96 v12 M940 101 a14 14 0 1 0 20 0" fill="none" stroke="#E6EAF0" stroke-width="3" stroke-linecap="round"/>
-      <g class="btn" transform="translate(840 166)"><rect width="52" height="48" rx="12"/><text x="26" y="24" style="font-size:26px">+</text></g>
-      <text x="866" y="244" font-size="15" class="dimt" text-anchor="middle" data-en="Vol" data-ru="Гр."></text>
-      <g class="btn" transform="translate(840 258)"><rect width="52" height="48" rx="12"/><text x="26" y="24" style="font-size:26px">−</text></g>
-      <g class="btn" transform="translate(1008 166)"><rect width="52" height="48" rx="12"/><text x="26" y="24" style="font-size:26px">+</text></g>
-      <text x="1034" y="244" font-size="15" class="dimt" text-anchor="middle" data-en="CH" data-ru="Кан."></text>
-      <g class="btn" transform="translate(1008 258)"><rect width="52" height="48" rx="12"/><text x="26" y="24" style="font-size:26px">−</text></g>
+      <g class="btn" transform="translate(840 172)"><rect width="52" height="48" rx="12"/><text x="26" y="24" style="font-size:26px">−</text></g>
+      <g class="btn" transform="translate(900 172)"><rect width="100" height="48" rx="12"/><text x="50" y="24" style="font-size:16px" data-en="VOL" data-ru="ГРОМК." data-he="עוצמה"></text></g>
+      <g class="btn" transform="translate(1008 172)"><rect width="52" height="48" rx="12"/><text x="26" y="24" style="font-size:26px">+</text></g>
+      <g class="btn" transform="translate(840 232)"><rect width="52" height="48" rx="12"/><text x="26" y="24" style="font-size:26px">−</text></g>
+      <g class="btn" transform="translate(900 232)"><rect width="100" height="48" rx="12"/><text x="50" y="24" style="font-size:16px" data-en="CH" data-ru="КАНАЛ" data-he="ערוץ"></text></g>
+      <g class="btn" transform="translate(1008 232)"><rect width="52" height="48" rx="12"/><text x="26" y="24" style="font-size:26px">+</text></g>
       <circle cx="950" cy="440" r="96" fill="#1a1f29" stroke="#343d4c" stroke-width="2"/>
       <text x="950" y="382" font-size="22" text-anchor="middle" dominant-baseline="central">▲</text><text x="950" y="498" font-size="22" text-anchor="middle" dominant-baseline="central">▼</text>
       <text x="892" y="440" font-size="22" text-anchor="middle" dominant-baseline="central">◀</text><text x="1008" y="440" font-size="22" text-anchor="middle" dominant-baseline="central">▶</text>
@@ -750,13 +750,13 @@
   <!-- touchmouse -->
   <section class="slide wide" data-scene="touch" data-dur="12000">
     <div>
-      <div class="step" data-en="Step 9 - Touchmouse" data-ru="Шаг 9 - Тачпад"></div>
-      <h2 data-en="Your phone is the touchpad of the TV" data-ru="Телефон - тачпад для телевизора"></h2>
-      <p class="lead" data-en="Touchmouse in the Yash! app (or on a wall panel's status bar) moves the pointer of a media PC or a TV box of the house: one finger moves, a tap clicks, two fingers scroll. Under the pad: rewind, Play/Pause, fast forward and the volume." data-ru="Тачпад в приложении Yash! (или в строке состояния настенной панели) двигает указатель медиа-ПК или ТВ-приставки: один палец двигает, касание - щелчок, два пальца прокручивают. Под панелью: назад, пуск/пауза, вперёд и громкость."></p>
+      <div class="step" data-en="Step 9 - Touchmouse" data-ru="Шаг 9 - Тачпад" data-he="שלב 9 - עכבר מגע"></div>
+      <h2 data-en="Your phone is the touchpad of the TV" data-ru="Телефон - тачпад для телевизора" data-he="הטלפון שלך הוא משטח המגע של הטלוויזיה"></h2>
+      <p class="lead" data-en="Touchmouse in the Yash! app (or on a wall panel's status bar) moves the pointer of a media PC or a TV box of the house: one finger moves, a tap clicks, two fingers scroll. Under the pad: rewind, Play/Pause, fast forward and the volume." data-ru="Тачпад в приложении Yash! (или в строке состояния настенной панели) двигает указатель медиа-ПК или ТВ-приставки: один палец двигает, касание - щелчок, два пальца прокручивают. Под панелью: назад, пуск/пауза, вперёд и громкость." data-he="עכבר המגע באפליקציית Yash! (או בשורת המצב של לוח קיר) מזיז את הסמן של מחשב מדיה או ממיר טלוויזיה של הבית: אצבע אחת מזיזה, הקשה לוחצת, שתי אצבעות גוללות. מתחת למשטח: הרצה אחורה, נגן/השהה, הרצה קדימה ועוצמת השמע."></p>
       <ul class="flow">
-        <li style="--at:1s"><i>1</i><span data-en="Two fingers scroll the list" data-ru="Два пальца прокручивают список"></span></li>
-        <li style="--at:3s"><i>2</i><span data-en="One finger moves, a tap starts the film" data-ru="Палец ведёт, касание запускает фильм"></span></li>
-        <li style="--at:7s"><i>3</i><span data-en="Volume and Play/Pause under the pad" data-ru="Громкость и пуск/пауза под панелью"></span></li>
+        <li style="--at:1s"><i>1</i><span data-en="Two fingers scroll the list" data-ru="Два пальца прокручивают список" data-he="שתי אצבעות גוללות את הרשימה"></span></li>
+        <li style="--at:3s"><i>2</i><span data-en="One finger moves, a tap starts the film" data-ru="Палец ведёт, касание запускает фильм" data-he="אצבע אחת מזיזה, הקשה מתחילה את הסרט"></span></li>
+        <li style="--at:7s"><i>3</i><span data-en="Volume and Play/Pause under the pad" data-ru="Громкость и пуск/пауза под панелью" data-he="עוצמה ונגן/השהה מתחת למשטח"></span></li>
       </ul>
     </div>
     <svg class="sc" viewBox="0 0 1100 680">
@@ -772,14 +772,14 @@
           <rect x="60" y="160" width="180" height="130" rx="10" fill="url(#tg1)"/><rect x="260" y="160" width="180" height="130" rx="10" fill="url(#tg2)"/><rect x="460" y="160" width="180" height="130" rx="10" fill="url(#tg1)"/>
           <rect x="60" y="310" width="180" height="130" rx="10" fill="url(#tg2)"/><rect x="260" y="310" width="180" height="130" rx="10" fill="url(#tg1)"/><rect x="460" y="310" width="180" height="130" rx="10" fill="url(#tg2)"/>
           <rect x="60" y="460" width="180" height="130" rx="10" fill="url(#tg0)"/><rect x="260" y="460" width="180" height="130" rx="10" fill="url(#tg1)"/><rect x="460" y="460" width="180" height="130" rx="10" fill="url(#tg2)"/>
-          <text x="74" y="570" font-size="15" font-weight="800" data-en="Sea trip" data-ru="Поездка на море"></text>
-          <text x="76" y="270" font-size="16" font-weight="700" data-en="Concert" data-ru="Концерт"></text><text x="276" y="420" font-size="16" font-weight="700" data-en="Cartoons" data-ru="Мультики"></text>
+          <text x="74" y="570" font-size="15" font-weight="800" data-en="Sea trip" data-ru="Поездка на море" data-he="טיול בים"></text>
+          <text x="76" y="270" font-size="16" font-weight="700" data-en="Concert" data-ru="Концерт" data-he="קונצרט"></text><text x="276" y="420" font-size="16" font-weight="700" data-en="Cartoons" data-ru="Мультики" data-he="סרטים מצוירים"></text>
         </g>
         <rect x="30" y="90" width="660" height="60" fill="#0E1116"/>
-        <text x="60" y="130" font-size="20" font-weight="800" data-en="Player" data-ru="Плеер"></text>
+        <text x="60" y="130" font-size="20" font-weight="800" data-en="Player" data-ru="Плеер" data-he="נגן"></text>
         <g data-k="play" opacity="0"><rect x="36" y="96" width="648" height="388" fill="url(#tg0)"/>
           <circle cx="540" cy="250" r="44" fill="#FFC34D" opacity=".9"/><path data-k="sea" d="M-700 360 q40 -24 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 V484 H-700 Z" fill="#0d4f73" opacity=".8"/>
-          <text x="60" y="150" font-size="30" font-weight="800" data-en="Sea trip" data-ru="Поездка на море"></text>
+          <text x="60" y="150" font-size="30" font-weight="800" data-en="Sea trip" data-ru="Поездка на море" data-he="טיול בים"></text>
           <rect x="60" y="446" width="600" height="8" rx="4" fill="rgba(0,0,0,.35)"/><rect data-k="prog2" x="60" y="446" width="0" height="8" rx="4" fill="#fff"/>
           <text data-k="pbig" x="360" y="300" font-size="90" font-weight="800" text-anchor="middle" dominant-baseline="central" opacity="0">II</text>
           <g data-k="vol" opacity="0"><rect x="470" y="116" width="194" height="60" rx="10" fill="rgba(0,0,0,.55)"/><text data-k="volt" x="486" y="140" font-size="16" font-weight="700"></text>
@@ -790,17 +790,17 @@
       <rect x="22" y="82" width="676" height="15" fill="#0a0c10"/>
       <rect x="760" y="30" width="320" height="630" rx="40" fill="#0b0d11" stroke="#3a4352" stroke-width="3"/>
       <rect x="776" y="50" width="288" height="590" rx="26" fill="#11151d"/>
-      <text x="796" y="92" font-size="20" font-weight="800" data-en="Touchmouse" data-ru="Тачпад"></text>
-      <text x="796" y="116" font-size="14" class="dimt" data-en="Media PC - living room" data-ru="Медиа-ПК - гостиная"></text>
+      <text x="796" y="92" font-size="20" font-weight="800" data-en="Touchmouse" data-ru="Тачпад" data-he="עכבר מגע"></text>
+      <text x="796" y="116" font-size="14" class="dimt" data-en="Media PC - living room" data-ru="Медиа-ПК - гостиная" data-he="מחשב מדיה - סלון"></text>
       <rect x="792" y="134" width="256" height="340" rx="14" fill="#141922" stroke="#343d4c" stroke-width="2" stroke-dasharray="8 6"/>
-      <text x="920" y="440" font-size="13" class="dimt" text-anchor="middle" data-en="1 finger: move, tap: click" data-ru="1 палец ведёт, касание - щелчок"></text>
-      <text x="920" y="458" font-size="13" class="dimt" text-anchor="middle" data-en="2 fingers: scroll" data-ru="2 пальца: прокрутка"></text>
+      <text x="920" y="440" font-size="13" class="dimt" text-anchor="middle" data-en="1 finger: move, tap: click" data-ru="1 палец ведёт, касание - щелчок" data-he="אצבע 1: הזזה, הקשה: לחיצה"></text>
+      <text x="920" y="458" font-size="13" class="dimt" text-anchor="middle" data-en="2 fingers: scroll" data-ru="2 пальца: прокрутка" data-he="2 אצבעות: גלילה"></text>
       <g class="btn" transform="translate(792 490)"><rect width="80" height="50" rx="12"/><text x="40" y="25">◀◀</text></g>
       <g class="btn" data-k="bPP" transform="translate(880 490)"><rect width="80" height="50" rx="12"/><text x="40" y="25">▶ II</text></g>
       <g class="btn" transform="translate(968 490)"><rect width="80" height="50" rx="12"/><text x="40" y="25">▶▶</text></g>
-      <g class="btn" transform="translate(792 552)"><rect width="80" height="50" rx="12"/><text x="40" y="25" data-en="Vol −" data-ru="Гр. −"></text></g>
-      <g class="btn" transform="translate(880 552)"><rect width="80" height="50" rx="12"/><text x="40" y="25" style="font-size:15px" data-en="Mute" data-ru="Тихо"></text></g>
-      <g class="btn" data-k="bVol" transform="translate(968 552)"><rect width="80" height="50" rx="12"/><text x="40" y="25" data-en="Vol +" data-ru="Гр. +"></text></g>
+      <g class="btn" transform="translate(792 552)"><rect width="80" height="50" rx="12"/><text x="40" y="25" data-en="Vol −" data-ru="Гр. −" data-he="עוצמה −"></text></g>
+      <g class="btn" transform="translate(880 552)"><rect width="80" height="50" rx="12"/><text x="40" y="25" style="font-size:15px" data-en="Mute" data-ru="Тихо" data-he="השתק"></text></g>
+      <g class="btn" data-k="bVol" transform="translate(968 552)"><rect width="80" height="50" rx="12"/><text x="40" y="25" data-en="Vol +" data-ru="Гр. +" data-he="עוצמה +"></text></g>
       <circle data-k="fA" r="20" fill="rgba(255,255,255,.3)" stroke="#fff" stroke-width="3" opacity="0"/>
       <circle data-k="fB" r="20" fill="rgba(255,255,255,.3)" stroke="#fff" stroke-width="3" opacity="0"/>
       <circle data-k="frip" fill="none" stroke="#FFC34D" stroke-width="4" opacity="0"/>
@@ -810,19 +810,19 @@
   <!-- 7 -->
   <section class="slide">
     <div>
-      <div class="step" data-en="Step 10 - Rules" data-ru="Шаг 10 - Правила"></div>
-      <h2 data-en="Rules in plain words" data-ru="Правила простыми словами"></h2>
-      <p class="lead" data-en="When something happens, if the conditions hold, then do this. Picked from lists, no code." data-ru="Когда что-то случилось, если условия выполнены, то сделать вот это. Выбирается из списков, без кода."></p>
+      <div class="step" data-en="Step 10 - Rules" data-ru="Шаг 10 - Правила" data-he="שלב 10 - כללים"></div>
+      <h2 data-en="Rules in plain words" data-ru="Правила простыми словами" data-he="כללים במילים פשוטות"></h2>
+      <p class="lead" data-en="When something happens, if the conditions hold, then do this. Picked from lists, no code." data-ru="Когда что-то случилось, если условия выполнены, то сделать вот это. Выбирается из списков, без кода." data-he="כשמשהו קורה, אם התנאים מתקיימים, אז עשה את זה. נבחר מרשימות, בלי קוד."></p>
     </div>
     <div>
       <div class="rule">
-        <span class="kw" style="--at:.3s" data-en="When" data-ru="Когда"></span>
-        <span class="chip wh" style="--at:.6s" data-en="motion in the Hallway" data-ru="движение в коридоре"></span>
-        <span class="kw" style="--at:1.2s" data-en="and" data-ru="и"></span>
-        <span class="chip if" style="--at:1.5s" data-en="it is dark (under 15 lx)" data-ru="темно (меньше 15 лк)"></span>
-        <span style="flex-basis:100%;height:0"></span><span class="kw" style="--at:2.1s" data-en="then" data-ru="то"></span>
-        <span class="chip th" style="--at:2.4s" data-en="Hallway light" data-ru="свет в коридоре"></span>
-        <span class="chip th" style="--at:2.9s" data-en="on for 2 min" data-ru="вкл. на 2 мин"></span>
+        <span class="kw" style="--at:.3s" data-en="When" data-ru="Когда" data-he="כאשר"></span>
+        <span class="chip wh" style="--at:.6s" data-en="motion in the Hallway" data-ru="движение в коридоре" data-he="תנועה במסדרון"></span>
+        <span class="kw" style="--at:1.2s" data-en="and" data-ru="и" data-he="ו"></span>
+        <span class="chip if" style="--at:1.5s" data-en="it is dark (under 15 lx)" data-ru="темно (меньше 15 лк)" data-he="חשוך (מתחת ל-15 לוקס)"></span>
+        <span style="flex-basis:100%;height:0"></span><span class="kw" style="--at:2.1s" data-en="then" data-ru="то" data-he="אז"></span>
+        <span class="chip th" style="--at:2.4s" data-en="Hallway light" data-ru="свет в коридоре" data-he="אור המסדרון"></span>
+        <span class="chip th" style="--at:2.9s" data-en="on for 2 min" data-ru="вкл. на 2 мин" data-he="פועל ל-2 דק׳"></span>
       </div>
       <svg class="plan mini" data-plan viewBox="0 0 1000 640">
         <rect class="halltint" style="--at:4.2s" x="340" y="300" width="280" height="300"/>
@@ -834,7 +834,7 @@
         <g class="timerg" style="--at:4.4s">
           <circle cx="560" cy="540" r="34" fill="#0E1116" stroke="#2a313d" stroke-width="8"/>
           <circle class="timer" style="--at:4.4s" pathLength="1" cx="560" cy="540" r="34"/>
-          <text x="560" y="546" fill="#E6EAF0" font-size="16" font-weight="700" text-anchor="middle" data-en="2 min" data-ru="2 мин"></text>
+          <text x="560" y="546" fill="#E6EAF0" font-size="16" font-weight="700" text-anchor="middle" data-en="2 min" data-ru="2 мин" data-he="2 דק׳"></text>
         </g>
       </svg>
     </div>
@@ -843,14 +843,14 @@
   <!-- NFC -->
   <section class="slide">
     <div>
-      <div class="step" data-en="Step 11 - NFC stickers" data-ru="Шаг 11 - NFC-метки"></div>
-      <h2 data-en="Tap a sticker with your phone" data-ru="Коснитесь метки телефоном"></h2>
-      <p class="lead" data-en="Stick an NFC tag where you need it. Every tap is checked by the house, then your rule decides what it does." data-ru="Наклейте NFC-метку, где удобно. Каждое касание дом проверяет, а что оно делает - решает ваше правило."></p>
-      <div class="anyrule"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span data-en="A tap on a sticker can start any rule" data-ru="Касание метки запускает любое правило"></span></div>
+      <div class="step" data-en="Step 11 - NFC stickers" data-ru="Шаг 11 - NFC-метки" data-he="שלב 11 - מדבקות NFC"></div>
+      <h2 data-en="Tap a sticker with your phone" data-ru="Коснитесь метки телефоном" data-he="גע במדבקה עם הטלפון שלך"></h2>
+      <p class="lead" data-en="Stick an NFC tag where you need it. Every tap is checked by the house, then your rule decides what it does." data-ru="Наклейте NFC-метку, где удобно. Каждое касание дом проверяет, а что оно делает - решает ваше правило." data-he="הדבק תג NFC איפה שאתה צריך. כל נגיעה נבדקת על ידי הבית, ואז הכלל שלך מחליט מה היא עושה."></p>
+      <div class="anyrule"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span data-en="A tap on a sticker can start any rule" data-ru="Касание метки запускает любое правило" data-he="נגיעה במדבקה יכולה להתחיל כל כלל"></span></div>
     </div>
     <div class="taps">
       <div class="tap" style="--at:.3s;--t:.8s">
-        <h4 data-en="Sticker by the bed" data-ru="Метка у кровати"></h4>
+        <h4 data-en="Sticker by the bed" data-ru="Метка у кровати" data-he="מדבקה ליד המיטה"></h4>
         <svg viewBox="0 0 400 260">
           <circle class="lightoff" cx="120" cy="40" r="60" fill="url(#g-lamp)"/>
           <path d="M120 0 V20" stroke="#8A93A3" stroke-width="3"/><circle class="lightoff" cx="120" cy="30" r="12" fill="#ffd76a"/>
@@ -861,10 +861,10 @@
           <circle class="wave" cx="285" cy="200" r="22" fill="none" stroke="#3CC2B8" stroke-width="4"/>
           <g transform="translate(0 -12)"><g class="ph"><rect x="250" y="70" width="70" height="130" rx="12" fill="#262d38" stroke="#4a5568" stroke-width="3"/><rect x="257" y="82" width="56" height="100" rx="4" fill="#177A75"/><text x="285" y="138" fill="#E6EAF0" font-size="18" font-weight="800" text-anchor="middle">Yash!</text></g></g>
         </svg>
-        <div class="res"><b data-en="Good night" data-ru="Спокойной ночи"></b><span data-en="Lights off, TV off" data-ru="Свет выключен, телевизор выключен"></span></div>
+        <div class="res"><b data-en="Good night" data-ru="Спокойной ночи" data-he="לילה טוב"></b><span data-en="Lights off, TV off" data-ru="Свет выключен, телевизор выключен" data-he="אורות כבויים, טלוויזיה כבויה"></span></div>
       </div>
       <div class="tap" style="--at:3.6s;--t:4.0s">
-        <h4 data-en="Sticker at the front door" data-ru="Метка у входной двери"></h4>
+        <h4 data-en="Sticker at the front door" data-ru="Метка у входной двери" data-he="מדבקה ליד הדלת הראשית"></h4>
         <svg viewBox="0 0 400 260">
           <rect x="40" y="20" width="130" height="230" fill="#0E1116" stroke="#c9d3e0" stroke-width="6"/>
           <g class="dooropen" style="transform-origin:43px 0;transform-box:view-box"><rect x="43" y="23" width="124" height="224" fill="#6b4e37"/><circle cx="150" cy="140" r="7" fill="#FFC34D"/></g>
@@ -872,7 +872,7 @@
           <circle class="wave" cx="215" cy="140" r="22" fill="none" stroke="#3CC2B8" stroke-width="4"/>
           <g transform="translate(-70 -70)"><g class="ph"><rect x="250" y="70" width="70" height="130" rx="12" fill="#262d38" stroke="#4a5568" stroke-width="3"/><rect x="257" y="82" width="56" height="100" rx="4" fill="#177A75"/><text x="285" y="138" fill="#E6EAF0" font-size="18" font-weight="800" text-anchor="middle">Yash!</text></g></g>
         </svg>
-        <div class="res"><b data-en="Front door: Unlocked" data-ru="Входная дверь: открыта"></b><span data-en="Only once the lock itself reports it" data-ru="Только когда сам замок это подтвердит"></span></div>
+        <div class="res"><b data-en="Front door: Unlocked" data-ru="Входная дверь: открыта" data-he="הדלת הראשית: פתוחה"></b><span data-en="Only once the lock itself reports it" data-ru="Только когда сам замок это подтвердит" data-he="רק אחרי שהמנעול עצמו מדווח את זה"></span></div>
       </div>
     </div>
   </section>
@@ -880,22 +880,22 @@
   <!-- 8 -->
   <section class="slide">
     <div>
-      <div class="step" data-en="Step 12 - The family" data-ru="Шаг 12 - Семья"></div>
-      <h2 data-en="Each phone pairs by one QR" data-ru="Телефон привязывается по одному QR"></h2>
-      <p class="lead" data-en="Open Family phone on the dashboard, scan the code with the Yash! app - the phone shows the house and its own key. The dashboard then knows who is home." data-ru="Откройте «Телефон семьи» в дашборде, отсканируйте код приложением Yash! - телефон видит дом и получает свой ключ. А дашборд знает, кто дома."></p>
+      <div class="step" data-en="Step 12 - The family" data-ru="Шаг 12 - Семья" data-he="שלב 12 - המשפחה"></div>
+      <h2 data-en="Each phone pairs by one QR" data-ru="Телефон привязывается по одному QR" data-he="כל טלפון מצטמד ב-QR אחד"></h2>
+      <p class="lead" data-en="Open Family phone on the dashboard, scan the code with the Yash! app - the phone shows the house and its own key. The dashboard then knows who is home." data-ru="Откройте «Телефон семьи» в дашборде, отсканируйте код приложением Yash! - телефон видит дом и получает свой ключ. А дашборд знает, кто дома." data-he="פתח את &quot;טלפון משפחה&quot; בלוח הבקרה, סרוק את הקוד עם אפליקציית Yash! - הטלפון מציג את הבית ואת המפתח שלו. אז לוח הבקרה יודע מי בבית."></p>
     </div>
     <div class="pair">
       <div class="dash">
-        <h3 data-en="Family phone" data-ru="Телефон семьи"></h3>
-        <p data-en="Scan with the Yash! app" data-ru="Отсканируйте приложением Yash!"></p>
+        <h3 data-en="Family phone" data-ru="Телефон семьи" data-he="טלפון משפחה"></h3>
+        <p data-en="Scan with the Yash! app" data-ru="Отсканируйте приложением Yash!" data-he="סרוק עם אפליקציית Yash!"></p>
         <div class="qr"><svg class="qrsvg" viewBox="0 0 25 25" shape-rendering="crispEdges"></svg></div>
-        <div class="home-chip"><i></i><span data-en="Michael is home" data-ru="Михаил дома"></span></div>
+        <div class="home-chip"><i></i><span data-en="Alex is home" data-ru="Алекс дома" data-he="אלכס בבית"></span></div>
       </div>
       <div class="phonef">
         <div class="cam">
           <div class="qr"><svg class="qrsvg" viewBox="0 0 25 25" shape-rendering="crispEdges"></svg></div>
           <div class="scan"></div>
-          <div class="lab" data-en="Scanning..." data-ru="Сканирую..."></div>
+          <div class="lab" data-en="Scanning..." data-ru="Сканирую..." data-he="סורק..."></div>
         </div>
         <img data-img="mobile.png" alt="">
         <div class="flash"></div>
@@ -906,36 +906,36 @@
   <!-- 9 -->
   <section class="slide">
     <div>
-      <div class="step" data-en="Step 13 - Guests" data-ru="Шаг 13 - Гости"></div>
-      <h2 data-en="Guests: a key for a few hours" data-ru="Гостям - ключ на несколько часов"></h2>
-      <p class="lead" data-en="A guest's browser asks to come in and shows a code. Your phone asks you: for how long, and what may they touch." data-ru="Браузер гостя просится войти и показывает код. Ваш телефон спрашивает: на сколько и что можно трогать."></p>
+      <div class="step" data-en="Step 13 - Guests" data-ru="Шаг 13 - Гости" data-he="שלב 13 - אורחים"></div>
+      <h2 data-en="Guests: a key for a few hours" data-ru="Гостям - ключ на несколько часов" data-he="אורחים: מפתח לכמה שעות"></h2>
+      <p class="lead" data-en="A guest's browser asks to come in and shows a code. Your phone asks you: for how long, and what may they touch." data-ru="Браузер гостя просится войти и показывает код. Ваш телефон спрашивает: на сколько и что можно трогать." data-he="הדפדפן של אורח מבקש להיכנס ומציג קוד. הטלפון שלך שואל אותך: לכמה זמן, ובמה מותר לו לגעת."></p>
       <div class="keyline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
-        <span data-en="The house's own key never leaves home: each phone and each guest gets a key of its own, which you can revoke." data-ru="Главный ключ дома никогда не покидает дом: у каждого телефона и гостя свой ключ, и его можно отозвать."></span></div>
+        <span data-en="The house's own key never leaves home: each phone and each guest gets a key of its own, which you can revoke." data-ru="Главный ключ дома никогда не покидает дом: у каждого телефона и гостя свой ключ, и его можно отозвать." data-he="המפתח של הבית עצמו אף פעם לא יוצא מהבית: כל טלפון וכל אורח מקבלים מפתח משלהם, שאפשר לבטל."></span></div>
     </div>
     <div class="guest">
       <div class="gb a"><div class="shot" style="box-shadow:none;border-radius:0"><div class="bar"><i></i><i></i><i></i><span>/guest</span></div></div>
         <div class="in">
-          <h3 data-en="Ask to come in" data-ru="Попроситься войти"></h3>
-          <p data-en="Tell the host this code:" data-ru="Назовите хозяину этот код:"></p>
+          <h3 data-en="Ask to come in" data-ru="Попроситься войти" data-he="בקש להיכנס"></h3>
+          <p data-en="Tell the host this code:" data-ru="Назовите хозяину этот код:" data-he="אמור למארח את הקוד הזה:"></p>
           <div class="code"><span style="animation-delay:.6s">4</span><span style="animation-delay:.7s">8</span><span style="animation-delay:.8s">2</span> <span style="animation-delay:.9s">9</span><span style="animation-delay:1s">1</span><span style="animation-delay:1.1s">3</span></div>
-          <div class="welcome"><div><b data-en="Welcome!" data-ru="Добро пожаловать!"></b><span data-en="Guest key for 2 h" data-ru="Гостевой ключ на 2 ч"></span></div></div>
+          <div class="welcome"><div><b data-en="Welcome!" data-ru="Добро пожаловать!" data-he="ברוך הבא!"></b><span data-en="Guest key for 2 h" data-ru="Гостевой ключ на 2 ч" data-he="מפתח אורח ל-2 שע׳"></span></div></div>
         </div>
       </div>
       <div class="gphone">
-        <div class="notif"><b data-en="A browser asks to come in" data-ru="Браузер просится войти"></b><span class="code2">482 913</span></div>
+        <div class="notif"><b data-en="A browser asks to come in" data-ru="Браузер просится войти" data-he="דפדפן מבקש להיכנס"></b><span class="code2">482 913</span></div>
         <div class="opts">
-          <small data-en="For how long" data-ru="На сколько"></small>
-          <div class="row"><span class="o" data-en="1 h" data-ru="1 ч"></span><span class="o sel1" data-en="2 h" data-ru="2 ч"></span><span class="o" data-en="8 h" data-ru="8 ч"></span><span class="o" data-en="24 h" data-ru="24 ч"></span></div>
-          <small data-en="Rights" data-ru="Права"></small>
-          <div class="scope" data-en="Everything except locks and the gate" data-ru="Всё, кроме замков и калитки"></div>
-          <div class="allow"><div class="n" data-en="Deny" data-ru="Отказать"></div><div class="y" data-en="Allow" data-ru="Разрешить"></div>
+          <small data-en="For how long" data-ru="На сколько" data-he="לכמה זמן"></small>
+          <div class="row"><span class="o" data-en="1 h" data-ru="1 ч" data-he="שעה 1"></span><span class="o sel1" data-en="2 h" data-ru="2 ч" data-he="2 שע׳"></span><span class="o" data-en="8 h" data-ru="8 ч" data-he="8 שע׳"></span><span class="o" data-en="24 h" data-ru="24 ч" data-he="24 שע׳"></span></div>
+          <small data-en="Rights" data-ru="Права" data-he="הרשאות"></small>
+          <div class="scope" data-en="Everything except locks and the gate" data-ru="Всё, кроме замков и калитки" data-he="הכול חוץ ממנעולים והשער"></div>
+          <div class="allow"><div class="n" data-en="Deny" data-ru="Отказать" data-he="דחה"></div><div class="y" data-en="Allow" data-ru="Разрешить" data-he="אפשר"></div>
             <div class="ripple" style="left:75%;top:50%;--at:4.3s"></div></div>
         </div>
       </div>
       <div class="lockc">
         <div class="lk"><svg class="l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/></svg>
           <svg class="sh" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5.5-3.5 9-8 10.5C7.5 20 4 16.5 4 11V5z" fill="#3ddc84"/><path d="M8.5 11.5l2.5 2.5 4.5-5" fill="none" stroke="#0E1116" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <div><b data-en="Gate: locked" data-ru="Калитка: заперта"></b><span data-en="The guest's key cannot open it" data-ru="Ключ гостя её не откроет"></span></div>
+        <div><b data-en="Gate: locked" data-ru="Калитка: заперта" data-he="השער: נעול"></b><span data-en="The guest's key cannot open it" data-ru="Ключ гостя её не откроет" data-he="המפתח של האורח לא יכול לפתוח אותו"></span></div>
       </div>
     </div>
   </section>
@@ -945,10 +945,10 @@
     <div class="hero" data-bg="room.png"></div>
     <div>
       <img class="wm small" src="img/yash-wordmark-dark-transparent.svg" alt="Yash!">
-      <h2 class="glow" data-en="Try it in a real flat" data-ru="Попробуйте в настоящей квартире"></h2>
-      <p class="lead" style="margin:0 auto" data-en="The demo is a fictional flat with a simulator: switch the lights, write a rule, move things on the map." data-ru="Демо - вымышленная квартира с симулятором: включайте свет, пишите правила, двигайте вещи на карте."></p>
-      <div class="badges"><span class="badge" style="--at:.4s" data-en="No cloud needed" data-ru="Без облака"></span><span class="badge" style="--at:.55s" data-en="No accounts" data-ru="Без аккаунтов"></span><span class="badge" style="--at:.7s" data-en="Open source, MIT" data-ru="Открытый код, MIT"></span></div>
-      <div class="cta"><a href="/try?seen" data-en="Try the demo" data-ru="Открыть демо"></a><a class="ghost" href="https://github.com/freidkin-michael/yashome" data-en="Source on GitHub" data-ru="Код на GitHub"></a></div>
+      <h2 class="glow" data-en="Try it in a real flat" data-ru="Попробуйте в настоящей квартире" data-he="נסה את זה בדירה אמיתית"></h2>
+      <p class="lead" style="margin:0 auto" data-en="The demo is a fictional flat with a simulator: switch the lights, write a rule, move things on the map." data-ru="Демо - вымышленная квартира с симулятором: включайте свет, пишите правила, двигайте вещи на карте." data-he="הדמו הוא דירה בדיונית עם סימולטור: הדלק את האורות, כתוב כלל, הזז דברים במפה."></p>
+      <div class="badges"><span class="badge" style="--at:.4s" data-en="No cloud needed" data-ru="Без облака" data-he="בלי צורך בענן"></span><span class="badge" style="--at:.55s" data-en="No accounts" data-ru="Без аккаунтов" data-he="בלי חשבונות"></span><span class="badge" style="--at:.7s" data-en="Open source, MIT" data-ru="Открытый код, MIT" data-he="קוד פתוח, MIT"></span></div>
+      <div class="cta"><a href="/try?from=showcase" data-go data-en="Try the demo" data-ru="Открыть демо" data-he="נסה את הדמו"></a><a class="ghost" href="https://github.com/freidkin-michael/yashome" data-en="Source on GitHub" data-ru="Код на GitHub" data-he="הקוד ב-GitHub"></a></div>
     </div>
   </section>
 </div>
@@ -958,7 +958,7 @@
   <div class="dots" id="dots"></div>
   <button class="b" id="next" aria-label="Next">&rarr;</button>
   <button class="b" id="play"></button>
-  <button class="b" data-lang="en">EN</button><button class="b" data-lang="ru">RU</button>
+  <button class="b" data-lang="en">EN</button><button class="b" data-lang="ru">RU</button><button class="b" data-lang="he">HE</button>
 </div>
 
 <script>
@@ -980,15 +980,23 @@
     ['$ ', 'make check'], ['', 'docker, ports, plug-ins: this computer can run the house', 'ok'],
     ['$ ', 'make install'], ['', 'keys written, broker accounts made', 'ok'], ['', 'started: broker, dashboard, plug-ins', 'ok'],
     ['', 'open http://<this computer>:8765 and paste the token shown', 'num']];
-  const SAY = {play: {en: 'Pause', ru: 'Пауза'}, paused: {en: 'Play', ru: 'Пуск'}};
-  let cur = 0, lang = (localStorage.getItem('deck.lang') || (navigator.language || '').slice(0, 2)) === 'ru' ? 'ru' : 'en', auto = true, timer = 0, typing = 0;
+  const SAY = {play: {en: 'Pause', ru: 'Пауза', he: 'השהה'}, paused: {en: 'Play', ru: 'Пуск', he: 'נגן'}};
+  const qlang = new URLSearchParams(location.search).get('lang');      // the sign-in page sends its language back
+  const pick = l => ['ru', 'he'].includes(l) ? l : l === 'iw' ? 'he' : 'en';      // English, Russian, Hebrew (an old browser says iw)
+  let cur = 0, lang = pick(qlang || localStorage.getItem('deck.lang') || (navigator.language || '').slice(0, 2)), auto = true, timer = 0, typing = 0;
+  const pics = () => lang;                                   // img/en, img/ru, img/he
+  const TRY = () => '/try?from=showcase&lang=' + lang;                 // Skip, Try the demo, Esc and the end of the show
   const PER = 9000;                                        // each slide plays this long when the show runs by itself
   function words(){
     document.documentElement.lang = lang;
-    document.querySelectorAll('[data-en]').forEach(e => { e.textContent = e.dataset[lang]; });
-    document.querySelectorAll('[data-img]').forEach(e => { e.src = 'img/' + lang + '/' + e.dataset.img; });
-    document.querySelectorAll('[data-bg]').forEach(e => { e.style.backgroundImage = "url('img/" + lang + "/" + e.dataset.bg + "')"; });
+    document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
+    document.getElementById('prev').innerHTML = lang === 'he' ? '&rarr;' : '&larr;';      // back points the way the text came from
+    document.getElementById('next').innerHTML = lang === 'he' ? '&larr;' : '&rarr;';
+    document.querySelectorAll('[data-en]').forEach(e => { e.textContent = e.dataset[lang] || e.dataset.en; });
+    document.querySelectorAll('[data-img]').forEach(e => { e.src = 'img/' + pics() + '/' + e.dataset.img; });
+    document.querySelectorAll('[data-bg]').forEach(e => { e.style.backgroundImage = "url('img/" + pics() + "/" + e.dataset.bg + "')"; });
     document.querySelectorAll('[data-lang]').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
+    document.querySelectorAll('[data-go]').forEach(a => { a.href = TRY(); });
     document.getElementById('play').textContent = auto ? SAY.play[lang] : SAY.paused[lang];
   }
   function type(){                                         // the install slide's terminal, line by line
@@ -996,7 +1004,7 @@
     const t = document.getElementById('term'); t.innerHTML = '';
     let i = 0, j = 0, line = null;
     const step = () => {
-      if(i >= TERM.length){ t.insertAdjacentHTML('beforeend', '<span class="caret"></span>'); return; }
+      if(i >= TERM.length){ t.insertAdjacentHTML('beforeend', '<span class="caret"></span>', 'beforeend'); return; }
       const [pr, txt, cls] = TERM[i];
       if(!line){ line = document.createElement('div'); if(pr) line.innerHTML = '<span class="pr">' + pr + '</span>'; if(cls) line.className = cls; t.append(line); }
       if(pr){ line.append(txt[j] || ''); j++; if(j < txt.length){ typing = setTimeout(step, 22); return; } }
@@ -1014,7 +1022,7 @@
     t0 = performance.now();
     const dur = +slides[cur].dataset.dur || PER;
     clearTimeout(timer); prog.style.transition = 'none'; prog.style.width = '0';
-    if(auto){ requestAnimationFrame(() => { prog.style.transition = 'width ' + dur + 'ms linear'; prog.style.width = '100%'; }); timer = setTimeout(() => show(cur + 1), dur); }
+    if(auto){ requestAnimationFrame(() => { prog.style.transition = 'width ' + dur + 'ms linear'; prog.style.width = '100%'; }); timer = setTimeout(() => cur === slides.length - 1 ? location.replace(TRY()) : show(cur + 1), dur); }
   }
   // the scenes: each is a pure function of the seconds since its slide was shown, so a slide shown again plays again
   let t0 = performance.now();
@@ -1067,7 +1075,7 @@
     slides[cur].querySelectorAll('[data-to]').forEach(e => { const v = Math.round(+e.dataset.to * ease(pr(t, +e.dataset.at || 0, (+e.dataset.at || 0) + 1.5))); if(e.textContent !== String(v)) e.textContent = v; });
   }
   document.querySelectorAll('.sc .rips').forEach(g => { for(let i = 0; i < 16; i++){ const c = document.createElementNS(NS, 'circle'); c.setAttribute('class', 'rip'); c.dataset.k = 'rip'; c.setAttribute('opacity', 0); g.append(c); } });
-  const L = (en, ru) => lang === 'ru' ? ru : en;
+  const L = (en, ru, he) => lang === 'ru' ? ru : lang === 'he' ? (he || en) : en;
   function nameBox(g, t, a, txt, x, y){                    // a room's name, typed letter by letter into its box
     if(t < a){ g.setAttribute('opacity', 0); return; }
     const s = typed(t, a + .15, txt), typing = s.length < txt.length || t < a + .3 + txt.length / 11 + .5;
@@ -1142,8 +1150,8 @@
     q(sc, 'm1').setAttribute('opacity', t < 2.3 ? 1 : 0); q(sc, 'm2').setAttribute('opacity', t < 2.3 ? 0 : 1);
     const done = t >= 9.2;
     set(q(sc, 'spin'), {transform: 'rotate(' + (t * 360 % 360) + ' 245 182)', opacity: done ? 0 : 1}); q(sc, 'tick').setAttribute('opacity', done ? 1 : 0);
-    q(sc, 'sTxt').textContent = done ? L('4 devices found', 'Найдено 4 устройства') : L('Searching...', 'Ищу...');
-    q(sc, 'sLeft').textContent = L('Pairing is open: ', 'Сопряжение открыто: ') + (254 - Math.max(0, Math.floor(t - 2.3))) + L(' s left', ' с');
+    q(sc, 'sTxt').textContent = done ? L('4 devices found', 'Найдено 4 устройства', 'נמצאו 4 מכשירים') : L('Searching...', 'Ищу...', 'מחפש...');
+    q(sc, 'sLeft').textContent = L('Pairing is open: ', 'Сопряжение открыто: ', 'הצימוד פתוח: ') + (254 - Math.max(0, Math.floor(t - 2.3))) + L(' s left', ' с', ' שנ׳ נותרו');
     const times = [3.8, 5.1, 6.4, 7.7]; let n = 0;
     times.forEach((a, i) => { const k = pop(t, a); if(t >= a) n++; const r = q(sc, 'row' + i); r.setAttribute('opacity', k > 0 ? 1 : 0); scaleAt(r, Math.max(k, .01), 500, 293 + 72 * i); });
     const c = q(sc, 'cnt'); c.textContent = n; scaleAt(c, 1 + .35 * Math.max(0, ...times.map(a => t >= a && t < a + .35 ? 1 - (t - a) / .35 : 0)), 740, 180);
@@ -1165,7 +1173,7 @@
       d.querySelector('ellipse').setAttribute('opacity', lifted ? .45 : 0);
       q(sc, 'tn' + i).setAttribute('opacity', t < a ? 1 : t < b ? .35 : 0);
     });
-    q(sc, 'left').textContent = L('Left to place: ', 'Осталось расставить: ') + left;
+    q(sc, 'left').textContent = L('Left to place: ', 'Осталось расставить: ', 'נשאר למקם: ') + left;
     q(sc, 'allp').setAttribute('opacity', pr(t, 7.6, 7.9));
     const m = q(sc, 'menu'); m.setAttribute('opacity', t >= 8.45 && t < 9.2 ? 1 : 0); q(sc, 'mLink').setAttribute('opacity', t > 8.9 ? 1 : 0);
     const w = q(sc, 'wire'), end = t < 10.4 ? [x, y] : [518, 300];
@@ -1173,7 +1181,7 @@
     const sh = q(sc, 'sheet'), sp = pr(t, 11.05, 11.3); sh.setAttribute('opacity', sp); scaleAt(sh, .9 + .1 * ease(sp), 200, 535);
     const on = t >= 12.1, kp = pr(t, 12.1, 12.3);
     q(sc, 'tg').setAttribute('fill', on ? '#3ddc84' : '#2a313d'); q(sc, 'knob').setAttribute('cx', 290 + 36 * kp);
-    q(sc, 'tgt').textContent = on ? L('On', 'Вкл.') : L('Off', 'Выкл.');
+    q(sc, 'tgt').textContent = on ? L('On', 'Вкл.', 'פועל') : L('Off', 'Выкл.', 'כבוי');
     q(sc, 'lampon').setAttribute('opacity', pr(t, 12.2, 12.4)); q(sc, 'glow').setAttribute('opacity', pr(t, 12.2, 12.8));
   };
   SCENES.panel = (sc, t) => {
@@ -1184,11 +1192,11 @@
     path.push([12.2, 536, 93], [12.6, 536, 93], [13.4, 600, 560]);
     const [x, y] = pointer(sc, t, path, [1.7, 3.1, 4.2, 5.5, ...drags.map(d => d[0]), 12.3]);
     q(sc, 'cur').setAttribute('opacity', t < .3 ? 0 : 1 - pr(t, 13.4, 13.8));
-    q(sc, 'hdr').textContent = t < 6 ? L('Panels', 'Панели') : L('Panel builder - Hallway', 'Конструктор панелей - Коридор');
+    q(sc, 'hdr').textContent = t < 6 ? L('Panels', 'Панели', 'לוחות') : L('Panel builder - Hallway', 'Конструктор панелей - Коридор', 'בונה הלוחות - מסדרון');
     q(sc, 'cBtn').setAttribute('opacity', t < 6 ? 1 : 0);
     const cd = q(sc, 'cdlg'); cd.setAttribute('opacity', t < 6 ? pr(t, 1.9, 2.2) : 0);
     q(sc, 'fCode').setAttribute('stroke', t >= 3.1 && t < 4.2 ? '#FFC34D' : '#343d4c'); q(sc, 'fName').setAttribute('stroke', t >= 4.2 && t < 5.5 ? '#FFC34D' : '#343d4c');
-    q(sc, 'tCode').textContent = typed(t, 3.2, '7314', 9); q(sc, 'tName').textContent = typed(t, 4.3, L('Hallway', 'Коридор'), 10);
+    q(sc, 'tCode').textContent = typed(t, 3.2, '7314', 9); q(sc, 'tName').textContent = typed(t, 4.3, L('Hallway', 'Коридор', 'מסדרון'), 10);
     q(sc, 'bound').setAttribute('opacity', pr(t, 5.6, 5.8));
     q(sc, 'bld').setAttribute('opacity', pr(t, 6, 6.3));
     drags.forEach(([a, b], i) => {
@@ -1204,7 +1212,7 @@
     // the tablet: installing, its code, then the panel
     q(sc, 'tA').setAttribute('opacity', t < 2.8 ? 1 : 0); q(sc, 'tFill').setAttribute('width', 180 * pr(t, .3, 1.6));
     q(sc, 'tBar').setAttribute('opacity', t < 1.7 ? 1 : 0);
-    const w = q(sc, 'tWait'); w.setAttribute('opacity', t >= 1.7 ? 1 : 0); w.textContent = L('Waiting for an invitation', 'Жду приглашения') + '.'.repeat(1 + Math.floor(t * 2) % 3);
+    const w = q(sc, 'tWait'); w.setAttribute('opacity', t >= 1.7 ? 1 : 0); w.textContent = L('Waiting for an invitation', 'Жду приглашения', 'ממתין להזמנה') + '.'.repeat(1 + Math.floor(t * 2) % 3);
     q(sc, 'tB').setAttribute('opacity', t >= 2.8 && t < 6.3 ? 1 : 0); q(sc, 'tOk').setAttribute('opacity', pr(t, 5.6, 5.8));
     q(sc, 'tC').setAttribute('opacity', pr(t, 6.3, 6.6));
     // on the wall: a tap on the Light tile
@@ -1214,28 +1222,28 @@
     const rp = pr(t, 15.3, 16); set(q(sc, 'tRip'), {cx: 758, cy: 274, r: 8 + 40 * rp, opacity: rp > 0 && rp < 1 ? 1 - rp : 0});
     const on = t >= 15.35, w0 = q(sc, 'wg0');
     set(w0.querySelector('rect'), {fill: on ? '#4a3a12' : '#1a1f29', stroke: on ? '#FFC34D' : '#3a4352'});
-    w0.querySelectorAll('text')[1].textContent = on ? L('On', 'Вкл.') : L('Off', 'Выкл.');
+    w0.querySelectorAll('text')[1].textContent = on ? L('On', 'Вкл.', 'פועל') : L('Off', 'Выкл.', 'כבוי');
     q(sc, 'lampon').setAttribute('opacity', pr(t, 15.4, 15.6)); q(sc, 'glow').setAttribute('opacity', pr(t, 15.4, 16));
     q(sc, 'oldph').setAttribute('opacity', pr(t, 13.6, 14.2));
-    set(q(sc, 'pl0'), {fill: on ? '#4a3a12' : '#1a1f29', stroke: on ? '#FFC34D' : '#3a4352'}); q(sc, 'pl0t').textContent = on ? L('On', 'Вкл.') : L('Off', 'Выкл.');
+    set(q(sc, 'pl0'), {fill: on ? '#4a3a12' : '#1a1f29', stroke: on ? '#FFC34D' : '#3a4352'}); q(sc, 'pl0t').textContent = on ? L('On', 'Вкл.', 'פועל') : L('Off', 'Выкл.', 'כבוי');
   };
   SCENES.irtv = (sc, t) => {
     pointer(sc, t, [[.3, 400, 620], [.9, 99, 93], [1.1, 99, 93], [1.3, 190, 190], [2.2, 190, 190], [2.35, 500, 190], [3.05, 500, 190], [3.25, 114, 246], [3.45, 114, 246],
       [3.8, 261, 93], [4.05, 261, 93], [4.6, 154, 271], [6.8, 154, 271], [7, 144, 361], [7.7, 144, 361], [7.85, 290, 361], [8.1, 290, 361], [9.4, 448, 93], [9.7, 448, 93],
       [12.3, 401, 93], [12.6, 401, 93], [14.1, 578, 244], [14.4, 578, 244], [15.2, 650, 640]], [1, 1.3, 2.35, 3.3, 3.9, 4.7, 7.05, 7.9, 9.6, 12.5, 14.2]);
     const ir = t < 12;
-    q(sc, 'hdr').textContent = ir ? L('Settings - IR', 'Настройки - ИК') : L('Settings - TVs', 'Настройки - Телевизоры');
+    q(sc, 'hdr').textContent = ir ? L('Settings - IR', 'Настройки - ИК', 'הגדרות - IR') : L('Settings - TVs', 'Настройки - Телевизоры', 'הגדרות - טלוויזיות');
     q(sc, 'pIR').setAttribute('opacity', ir ? 1 : 0); q(sc, 'pTV').setAttribute('opacity', ir ? 0 : 1);
     q(sc, 'irf').setAttribute('opacity', t >= 1.1 && t < 3.4 ? 1 : 0);
     q(sc, 'fNode').setAttribute('stroke', t >= 1.3 && t < 2.35 ? '#FFC34D' : '#343d4c'); q(sc, 'fBn').setAttribute('stroke', t >= 2.35 && t < 3.3 ? '#FFC34D' : '#343d4c');
-    q(sc, 'tNode').textContent = typed(t, 1.4, 'ir-living', 12); q(sc, 'tBn').textContent = typed(t, 2.45, L('Living room', 'Гостиная'), 14);
+    q(sc, 'tNode').textContent = typed(t, 1.4, 'ir-living', 12); q(sc, 'tBn').textContent = typed(t, 2.45, L('Living room', 'Гостиная', 'סלון'), 14);
     q(sc, 'brow').setAttribute('opacity', t >= 3.4 ? 1 : 0); q(sc, 'led').setAttribute('fill', t >= 3.4 ? '#3ddc84' : '#3a3f48');
     q(sc, 'rem').setAttribute('opacity', pr(t, 3.95, 4.2));
-    q(sc, 'lst').textContent = t < 4.7 ? '' : t < 6.8 ? L('Point the remote at the blaster and press the key...', 'Направьте пульт на бластер и нажмите кнопку...') : L('✓ Learned: name it and pick its icon', '✓ Выучено: назовите и выберите значок');
+    q(sc, 'lst').textContent = t < 4.7 ? '' : t < 6.8 ? L('Point the remote at the blaster and press the key...', 'Направьте пульт на бластер и нажмите кнопку...', 'כוון את השלט למשדר ולחץ על המקש...') : L('✓ Learned: name it and pick its icon', '✓ Выучено: назовите и выберите значок', '✓ נלמד: תן לו שם ובחר את הסמל שלו');
     q(sc, 'lst').style.fill = t >= 6.8 ? '#3ddc84' : '';
     q(sc, 'lname').setAttribute('opacity', t >= 6.8 && t < 8.2 ? 1 : 0); q(sc, 'fL').setAttribute('stroke', t >= 7.05 && t < 7.9 ? '#FFC34D' : '#343d4c');
-    q(sc, 'tL').textContent = typed(t, 7.15, L('Power', 'Питание'), 12); q(sc, 'ic0').setAttribute('stroke', t >= 7.9 ? '#FFC34D' : '#343d4c');
-    const lb = q(sc, 'lbtn'), k = pop(t, 8.2); lb.setAttribute('opacity', k > 0 ? 1 : 0); scaleAt(lb, Math.max(k, .01), 580, 300); q(sc, 'lbl2').textContent = L('Power', 'Питание');
+    q(sc, 'tL').textContent = typed(t, 7.15, L('Power', 'Питание', 'הפעלה'), 12); q(sc, 'ic0').setAttribute('stroke', t >= 7.9 ? '#FFC34D' : '#343d4c');
+    const lb = q(sc, 'lbtn'), k = pop(t, 8.2); lb.setAttribute('opacity', k > 0 ? 1 : 0); scaleAt(lb, Math.max(k, .01), 580, 300); q(sc, 'lbl2').textContent = L('Power', 'Питание', 'הפעלה');
     const ap = q(sc, 'app'), k2 = pop(t, 9.9); ap.setAttribute('opacity', k2 > 0 ? 1 : 0); scaleAt(ap, Math.max(k2, .01), 350, 500);
     // the old remote comes up to the blaster, a key press sends IR into it
     const [hx, hy] = at(t, [[5, 1010, 230], [5.9, 960, 190]]); set(q(sc, 'hrem'), {transform: 'translate(' + hx + ' ' + hy + ') rotate(' + (-25 * pr(t, 5, 5.9)) + ')'});
@@ -1246,7 +1254,7 @@
     q(sc, 'srch').setAttribute('opacity', t >= 12.6 && t < 13.6 ? 1 : 0); set(q(sc, 'spin2'), {transform: 'rotate(' + (t * 360 % 360) + ' 44 160)'});
     const fd = q(sc, 'found'), k3 = pop(t, 13.6); fd.setAttribute('opacity', k3 > 0 ? 1 : 0); scaleAt(fd, Math.max(k3, .01), 350, 244);
     q(sc, 'fcard').style.stroke = t >= 16.2 ? '#3ddc84' : '';
-    const ps = q(sc, 'pst'); ps.textContent = t < 14.3 ? '' : t < 16.2 ? L('Press Allow on the TV within ', 'Нажмите «Разрешить» на телевизоре за ') + (30 - Math.floor(t - 14.3)) + L(' s', ' с') : L('✓ Paired - the TV is a device of the house', '✓ Сопряжено - телевизор теперь в доме');
+    const ps = q(sc, 'pst'); ps.textContent = t < 14.3 ? '' : t < 16.2 ? L('Press Allow on the TV within ', 'Нажмите «Разрешить» на телевизоре за ', 'לחץ "אפשר" בטלוויזיה תוך ') + (30 - Math.floor(t - 14.3)) + L(' s', ' с', ' שנ׳') : L('✓ Paired - the TV is a device of the house', '✓ Сопряжено - телевизор теперь в доме', '✓ צומד - הטלוויזיה היא מכשיר של הבית');
     ps.style.fill = t >= 16.2 ? '#3ddc84' : '';
     q(sc, 'tvlogo').setAttribute('opacity', t < 14.5 ? 1 : 0); q(sc, 'tvask').setAttribute('opacity', t >= 14.5 && t < 16 ? 1 : 0);
     q(sc, 'tvAllow').setAttribute('fill', t >= 15 ? '#177A75' : '#2a313d'); q(sc, 'tvAllow').setAttribute('stroke', t >= 15.5 && t < 15.8 ? '#FFC34D' : 'none'); q(sc, 'tvAllow').setAttribute('stroke-width', 4);
@@ -1255,14 +1263,14 @@
   SCENES.remotes = (sc, t) => {
     const acClicks = [1.1, 1.9, 2.4, 2.9, 3.8], tvClicks = [5, 5.9, 6.3, 7.2, 8.1, 8.7];
     pointer(sc, t, [[.3, 700, 640], [1, 668, 110], [1.2, 668, 110], [1.8, 606, 288], [3.1, 606, 288], [3.7, 753, 494], [3.9, 753, 494],
-      [4.9, 950, 110], [5.1, 950, 110], [5.8, 866, 190], [6.5, 866, 190], [7.1, 1034, 190], [7.3, 1034, 190], [8, 1010, 440], [8.2, 1010, 440], [8.6, 950, 440], [9.6, 950, 440], [10.6, 1060, 640]], [...acClicks, ...tvClicks]);
-    const n = a => a.filter(k => t >= k).length, acOn = t >= 1.1, temp = 24 - Math.max(0, n(acClicks) - 1 - (t >= 3.8 ? 1 : 0)), fan = t >= 3.8 ? '3' : L('auto', 'авто');
+      [4.9, 950, 110], [5.1, 950, 110], [5.8, 1034, 196], [6.5, 1034, 196], [7.1, 1034, 256], [7.3, 1034, 256], [8, 1010, 440], [8.2, 1010, 440], [8.6, 950, 440], [9.6, 950, 440], [10.6, 1060, 640]], [...acClicks, ...tvClicks]);
+    const n = a => a.filter(k => t >= k).length, acOn = t >= 1.1, temp = 24 - Math.max(0, n(acClicks) - 1 - (t >= 3.8 ? 1 : 0)), fan = t >= 3.8 ? '3' : L('auto', 'авто', 'אוטומטי');
     q(sc, 'acT').textContent = (acOn ? temp : '--') + '°';
-    q(sc, 'acB').textContent = acOn ? L('Cool ', 'Холод ') + temp + '° · ' + L('fan ', 'вент. ') + fan : L('Off', 'Выкл.');
+    q(sc, 'acB').textContent = acOn ? L('Cool ', 'Холод ', 'קירור ') + temp + '° · ' + L('fan ', 'вент. ', 'מאוורר ') + fan : L('Off', 'Выкл.', 'כבוי');
     q(sc, 'acP').setAttribute('fill', acOn ? '#177A75' : '#232a35'); q(sc, 'tvP').setAttribute('fill', t >= 5 ? '#177A75' : '#232a35');
     q(sc, 'f0').classList.toggle('on', t < 3.8); q(sc, 'f3').classList.toggle('on', t >= 3.8);
     const vol = 12 + (t >= 5.9) + (t >= 6.3), ch = 4 + (t >= 7.2), key = t >= 8.7 ? ' · OK' : t >= 8.1 ? ' · ▶' : '';
-    q(sc, 'tvB').textContent = t >= 5 ? L('On · Vol ', 'Вкл. · гр. ') + vol + L(' · CH ', ' · кан. ') + ch + key : L('Off', 'Выкл.');
+    q(sc, 'tvB').textContent = t >= 5 ? L('On · Vol ', 'Вкл. · гр. ', 'פועל · עוצמה ') + vol + L(' · CH ', ' · кан. ', ' · ערוץ ') + ch + key : L('Off', 'Выкл.', 'כבוי');
     q(sc, 'tvglow').setAttribute('opacity', t >= 5 ? .22 : 0);
     // an IR pulse runs from the blaster to what the key was for
     const last = [...acClicks.map(k => [k, 0]), ...tvClicks.map(k => [k, 1])].filter(([k]) => t >= k && t < k + .45).pop(), d = q(sc, 'dot');
@@ -1286,7 +1294,7 @@
     q(sc, 'prog2').setAttribute('width', 600 * Math.min(1, .05 + played / 30)); q(sc, 'sea').setAttribute('transform', 'translate(' + ((played * 40) % 160) + ' 0)');
     const pb = q(sc, 'pbig'); pb.textContent = paused ? 'II' : '▶'; pb.setAttribute('opacity', paused ? .9 : t >= 10 && t < 10.8 ? .9 * (1 - pr(t, 10.3, 10.8)) : 0);
     const vol = 12 + (t >= 7) + (t >= 7.4); q(sc, 'vol').setAttribute('opacity', t >= 7 && t < 8.6 ? 1 : 0);
-    q(sc, 'volt').textContent = L('Volume ', 'Громкость ') + vol; q(sc, 'volb').setAttribute('width', 160 * vol / 20);
+    q(sc, 'volt').textContent = L('Volume ', 'Громкость ', 'עוצמת שמע') + vol; q(sc, 'volb').setAttribute('width', 160 * vol / 20);
     q(sc, 'bVol').classList.toggle('on', t >= 7 && t < 7.8); q(sc, 'bPP').classList.toggle('on', (t >= 8.6 && t < 9) || (t >= 10 && t < 10.4));
   };
   function frame(){
@@ -1301,9 +1309,10 @@
   document.getElementById('play').onclick = () => { auto = !auto; words(); show(cur); };
   document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { lang = b.dataset.lang; localStorage.setItem('deck.lang', lang); words(); show(cur); });
   addEventListener('keydown', e => {
-    if(e.key === 'ArrowRight' || e.key === ' ') show(cur + 1);
-    else if(e.key === 'ArrowLeft') show(cur - 1);
-    else if(e.key === 'Escape') location.href = document.getElementById('skip').href;   // the same target as Skip and Try the demo
+    const fwd = lang === 'he' ? 'ArrowLeft' : 'ArrowRight', back = lang === 'he' ? 'ArrowRight' : 'ArrowLeft';   // Hebrew reads leftwards
+    if(e.key === fwd || e.key === ' ') show(cur + 1);
+    else if(e.key === back) show(cur - 1);
+    else if(e.key === 'Escape') location.href = TRY();   // the same target as Skip and Try the demo
     else if(e.key.toLowerCase() === 'p'){ auto = !auto; words(); show(cur); }
   });
   let x0 = null;

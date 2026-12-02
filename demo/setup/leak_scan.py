@@ -17,13 +17,19 @@ PLACEHOLDER_MACS = {":".join([b] * 6).encode() for b in ("00", "ff", "FF")} | {b
                                                                               b"AA:BB:CC:DD:EE:FF"}
 PLACEHOLDER_MACS = {m.lower() for m in PLACEHOLDER_MACS}
 SHOW = "--show-names" in sys.argv                # a name that leaked is printed (never a secret)
-GENERIC = {w.strip().lower().encode() for a in sys.argv[1:] if a.startswith("--generic=") for w in a[10:].split(",")}
-SKIP_NAMES = {n for a in sys.argv[1:] if a.startswith("--names-not-in=") for n in a[15:].split(",")}      # files the demo never shows
+# words of the product the real house uses too, not a leak: room kinds and their Russian slide names, the product's name,
+# device kinds, the demo's own UI and device words; --generic=a,b (export.sh: DEMO_GENERIC=a,b) adds more
+GENERIC_WORDS = ("bedroom", "yashome", "water heater", "AC light", "AC power", "Ванна", "Коридор", "Кухня", "Спальня",
+                 "Кто дома", "Лента", "Свет в ванной", "Свет на кухне",  # i18n
+                 "Presence", "Radar")                       # plug-in names a real house may give its devices too
+GENERIC = {w.strip().lower().encode() for w in GENERIC_WORDS} | {
+    w.strip().lower().encode() for a in sys.argv[1:] if a.startswith("--generic=") for w in a[10:].split(",")}
+SKIP_NAMES = {n for a in sys.argv[1:] if a.startswith("--names-not-in=") for n in a[15:].split(",")}      # the engine's dictionaries: its own words; the demo's is checked, a guest reads it
 args = [a for a in sys.argv[1:] if a != "--show-names" and not a.startswith(("--generic=", "--names-not-in="))]
 words = []
 for ln in sys.stdin.read().splitlines():
     kind, _, w = ln.partition("\t")
-    if len(w.strip()) >= 4 and w.strip().lower().encode() not in GENERIC:     # --generic=: plain words the product uses too
+    if len(w.strip()) >= 4 and w.strip().lower().encode() not in GENERIC:     # GENERIC: plain words the product uses too
         words.append((kind == "name", w.strip().encode()))
 hits = 0
 
@@ -38,7 +44,7 @@ def scan(label: str, data: bytes):
         if found:
             hits += 1
             print(f"LEAK {label}: {what} x{len(found)}")
-    skip = label.rsplit("/", 1)[-1] in SKIP_NAMES
+    skip = label.rsplit("/", 1)[-1] in SKIP_NAMES and "plugins-extra/demo/" not in label
     found = [(is_name, w) for is_name, w in words if w.lower() in low and not (skip and is_name)]
     if found:
         hits += 1

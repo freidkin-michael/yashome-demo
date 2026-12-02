@@ -1,4 +1,4 @@
-"""The demo flat on the engine's map screen (its ui.js at the pin, a real headless Chrome): at the size the map pane has in a
+"""The demo flat on the engine's map screen (its served ui.js at the pin, a real headless Chrome): at the size the map pane has in a
 1280 px wide window, every thing on the plan shows its name, none on another name or a room's. The page gets the seed's map, wires from its links, the
 blaster's IR line and the catalog's names, the way the house serves them."""
 import json
@@ -16,6 +16,7 @@ sys.path.insert(0, str(DEMO / "sim"))
 import catalog  # noqa: E402
 
 import app  # noqa: E402,F401  (loads the plug-ins: the demo is yashome_plugins.demo)
+from tools import webpage  # noqa: E402
 seedgen = __import__("importlib").import_module("yashome_plugins.demo.sim.seedgen")
 
 CHROME = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chromium-browser")
@@ -68,9 +69,16 @@ def _data():
     return {"map": m, "cands": cands, "wiring": wiring, "auto": auto, "svg": (house / "scheme.svg").read_text()}
 
 
+def _map_js():
+    """The map's script as /plugins/map/ui.js serves it: its ui/NN_*.js parts joined (or an engine's one ui.js before them)."""
+    m = ENGINE / "plugins" / "tools" / "map"
+    join = getattr(webpage, "plugin_ui_js", None)
+    return join(m) if join else (m / "ui.js").read_text()
+
+
 def _render(w, h):
     with tempfile.TemporaryDirectory() as d:
-        shutil.copy(ENGINE / "plugins" / "tools" / "map" / "ui.js", d)
+        Path(d, "ui.js").write_text(_map_js())
         shutil.copy(ENGINE / "display.js", d)
         Path(d, "page.html").write_text(PAGE % {"w": w, "data": json.dumps(_data())})
         page = subprocess.run([CHROME, "--headless=new", "--no-sandbox", "--disable-gpu", f"--window-size={w},{h}", "--virtual-time-budget=20000",

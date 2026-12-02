@@ -31,5 +31,10 @@ It writes `<run dir>/app`: the engine at the pin (without tests, docs, examples,
 the demo keeps off) plus this repository's `demo/` as `plugins-extra/demo`. When a demo is running, its containers
 are created again on the new code. One deploy at a time. The steps on the demo host: [demo/README.md](demo/README.md#running-it).
 
+The guest's screen speaks English, Russian or Hebrew (right to left), per browser: the language button in the header picks
+it at any time. Russian and Hebrew also come through the slide show's choice: the show starts from `navigator.language`
+(`ru`, `he` and `en` exist) and the sign-in stores what it chose. With nothing stored, or with
+"As the house" in Settings, the screen is English: the house's language comes before the browser's. Settings, Language changes it.
+
 The engine runs the demo in restricted mode (`YASHOME_RESTRICTED=1`): only the routes that `demo/routes.py` lists
 answer, everything else gets 403.

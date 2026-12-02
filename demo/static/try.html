@@ -4,9 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yashome demo - sign in</title>
-<script>  /* a first visit sees the slide show first; its Skip and Try the demo come back here with ?seen */
-  try { if (/[?&]seen\b/.test(location.search)) localStorage.setItem('demo_intro_seen', '1');
-        else if (!localStorage.getItem('demo_intro_seen')) location.replace('/showcase'); } catch (e) {}
+<script>  /* every entry sees the slide show first; its Skip, Try the demo and its end come back with ?from=showcase&lang= */
+  const Q = new URLSearchParams(location.search);
+  if (Q.get('from') !== 'showcase') location.replace('/showcase' + (Q.get('lang') ? '?lang=' + encodeURIComponent(Q.get('lang')) : ''));
+  let LANG = 'en';
+  try { const l = Q.get('lang') || localStorage.getItem('deck.lang'); LANG = ['ru', 'he'].includes(l) ? l : 'en'; } catch (e) {}
+  if (LANG === 'he') document.documentElement.dir = 'rtl';       // Hebrew reads right to left
 </script>
 <link rel="icon" href="/favicon.ico">
 <style>
@@ -27,14 +30,47 @@
 </head>
 <body>
 <form class="card" id="f" autocomplete="on">
-  <h1>Try Yashome</h1>
-  <p>A demo flat with simulated devices. One guest at a time, up to 15 min. When the flat is taken, you wait in line and enter by yourself.</p>
-  <label for="password">Password</label>
+  <h1 data-en="Try Yashome" data-ru="Попробуйте Yashome" data-he="נסו את Yashome"></h1>
+  <p data-en="A demo flat with simulated devices. One guest at a time, up to 15 min. When the flat is taken, you wait in line and enter by yourself."
+     data-ru="Демо-квартира с симулированными устройствами. Один гость за раз, до 15 минут. Если квартира занята, вы ждёте в очереди и входите сами."
+     data-he="דירת דמו עם מכשירים מדומים. אורח אחד בכל פעם, עד 15 דקות. כשהדירה תפוסה, ממתינים בתור ונכנסים לבד."></p>
+  <label for="password" data-en="Password" data-ru="Пароль" data-he="סיסמה"></label>
   <input id="password" name="password" type="password" autocomplete="current-password" required autofocus>
-  <button id="go" type="submit">Enter the demo</button>
+  <button id="go" type="submit" data-en="Enter the demo" data-ru="Войти в демо" data-he="היכנס לדמו"></button>
   <div class="err" id="err" role="alert"></div>
 </form>
 <script>
+// what /api/demo/login answers, as this page says it in Russian; any other text stays as sent (tests/test_demo_ru.py)
+const SAY = {
+  'wrong password': 'Неверный пароль',
+  'try later': 'Попробуйте позже',
+  'too many tries: wait 10 minutes': 'Слишком много попыток: подождите 10 минут',
+  'too many guests at once: try later': 'Слишком много гостей сразу: зайдите позже',
+  'the demo is full: try later': 'Демо заполнено: зайдите позже',
+  'the line is full: try later': 'Очередь заполнена: зайдите позже',
+  'one turn or place in line per guest: you have one already': 'У гостя может быть только один сеанс или одно место в очереди: у вас уже есть',
+  'you had a turn: others go first': 'У вас уже был сеанс: теперь очередь других',
+  'this house is not a demo': 'Этот дом не демо',
+  'request too large': 'Слишком большой запрос',
+};
+// ... and in Hebrew
+const SAY_HE = {
+  'wrong password': 'סיסמה שגויה',
+  'try later': 'נסה מאוחר יותר',
+  'too many tries: wait 10 minutes': 'יותר מדי ניסיונות: חכה 10 דקות',
+  'too many guests at once: try later': 'יותר מדי אורחים בבת אחת: נסה מאוחר יותר',
+  'the demo is full: try later': 'הדמו מלא: נסה מאוחר יותר',
+  'the line is full: try later': 'התור מלא: נסה מאוחר יותר',
+  'one turn or place in line per guest: you have one already': 'תור אחד או מקום אחד בתור לכל אורח: כבר יש לך אחד',
+  'you had a turn: others go first': 'כבר היה לך תור: אחרים קודם',
+  'this house is not a demo': 'הבית הזה הוא לא דמו',
+  'request too large': 'הבקשה גדולה מדי',
+};
+const said = t => { const d = LANG === 'ru' ? SAY : LANG === 'he' ? SAY_HE : {}; return Object.prototype.hasOwnProperty.call(d, t) ? d[t] : t; };
+document.documentElement.lang = LANG;
+if (LANG === 'ru') document.title = 'Демо Yashome: вход';
+if (LANG === 'he') document.title = 'הדמו של Yashome: כניסה';
+document.querySelectorAll('[data-en]').forEach(e => { e.textContent = e.dataset[LANG]; });
 document.getElementById('f').onsubmit = async ev => {
   ev.preventDefault();
   const go = document.getElementById('go'), err = document.getElementById('err');
@@ -43,12 +79,12 @@ document.getElementById('f').onsubmit = async ev => {
     const r = await fetch('/api/demo/login', {method: 'POST', headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({password: document.getElementById('password').value})});
     const d = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(d.detail || ('error ' + r.status));
+    if (!r.ok) throw new Error(typeof d.detail === 'string' ? d.detail : ({ru: 'ошибка ', he: 'שגיאה '}[LANG] || 'error ') + r.status);
     localStorage.setItem('hs_token', d.token);
-    localStorage.removeItem('lang');
-    location.replace('/');
+    localStorage.setItem('lang', LANG);              // the demo screen speaks the language chosen in the show
+    location.replace('/?lang=' + LANG);
   } catch (e) {
-    err.textContent = e.message;
+    err.textContent = said(e.message);
     go.disabled = false;
   }
 };

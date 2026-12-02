@@ -5,6 +5,14 @@ new route is refused (the core gate) and the test asks for a decision."""
 # anyone signed in to the demo (one in line too: its page shows only the wait): pages, files and what the live map and
 # the cards read
 VIEW = (
+    # what the pages of the engine after 08.11 read to draw themselves: the flat's own settings, nothing outside
+    "GET /api/scenes",
+    "GET /api/map/prefs",
+    "GET /api/history/settings",
+    "GET /api/panels/builder-settings",
+    "GET /api/panels/fill-settings",
+    "GET /api/panels/fit-settings",
+    "GET /api/zigbee/reach",
     "GET /",
     "GET /app.js",
     "GET /app.css",
@@ -70,6 +78,10 @@ VIEW = (
     "GET /panel-view",
     "GET /panel-view.html",
     "GET /api/panels/limits",
+    "GET /api/panels/clock-page",     # the builder's + Clock asks the page engine for its clock and date (no house data)
+    "GET /api/panels/remote-keys/{dev}",  # a remote widget's keys: the flat's TV or IR fan, from what /api/devices shows
+    "GET /api/devices/attention",     # Settings -> All devices -> Attention: the flat's simulated devices that need a look
+    "GET /api/watchdog/gone",         # the devices the watchdog misses (the flat's own, simulated)
 )
 
 # only the guest in control: everything an owner does with the house's own data (all of it goes back at the reset),
@@ -133,6 +145,53 @@ CONTROL = (
 
 # refused, each group with its reason: nothing a guest does may reach outside the simulator or the files of a real house
 REFUSED = frozenset((
+    # new in the engine since 08.11, not opened for a guest yet (each needs its own limits first): scenes and rule merging
+    # write the house, media / radar / computers / family reach real machines and phones
+    "DELETE /api/computers/{cid}/run",
+    "DELETE /api/radar/sessions/{sid}",
+    "DELETE /api/scenes/{sid}",
+    "GET /api/family/me/screen/options",
+    "GET /api/family/{uid}/screen/options",
+    "GET /api/media",
+    "GET /api/radar/devices",
+    "GET /api/radar/jobs/{jid}",
+    "GET /api/radar/sessions/{sid}",
+    "GET /api/radar/{dev_id}",
+    "GET /api/radar/{dev_id}/hold",
+    "GET /api/radar/{dev_id}/live",
+    "GET /plugins/media/host.tar.gz",
+    "PATCH /api/computers-settings",
+    "PATCH /api/panels/builder-settings",
+    "PATCH /api/panels/fill-settings",
+    "PATCH /api/panels/fit-settings",
+    "PATCH /api/radar/settings",
+    "PATCH /api/radar/{dev_id}/hold",
+    "POST /api/computers/enroll",
+    "POST /api/family/{uid}/logrequest",
+    "POST /api/media/open",
+    "POST /api/media/{sid}/cmd",
+    "POST /api/media/{sid}/episode",
+    "POST /api/media/{sid}/move",
+    "POST /api/panels/fit",
+    "POST /api/radar/sessions/{sid}/apply",
+    "POST /api/radar/sessions/{sid}/check",
+    "POST /api/radar/sessions/{sid}/propose",
+    "POST /api/radar/sessions/{sid}/sample",
+    "POST /api/radar/{dev_id}",
+    "POST /api/radar/{dev_id}/calibrate",
+    "POST /api/rooms/{rid}/lights_off",
+    "POST /api/rules/merge",
+    "POST /api/rules/split",
+    "POST /api/scenes",
+    "POST /api/scenes/{sid}/run",
+    "POST /api/zigbee/reach/pair",
+    "PUT /api/devices/{dev_id}/kind",
+    "PUT /api/family/{uid}/prefs",
+    "PUT /api/history/settings",
+    "PUT /api/map/prefs",
+    "PUT /api/panels/{name}/fit",
+    "PUT /api/scenes/{sid}",
+    "PUT /api/zigbee/reach",
     # the real weather plug-in (off in the demo, its own forecast instead): its place search reaches the internet
     "GET /api/weather/geocode",
     "GET /api/weather/settings",
@@ -177,7 +236,6 @@ REFUSED = frozenset((
     "GET /api/panels/register/{dev_id}",
     "GET /api/switchbot",
     "GET /api/tizen",
-    "GET /api/tizen/discover",
     "GET /api/touchmouse",
     "GET /api/zigbee/pair/status",
     "PATCH /api/ir/blasters/{node}",
@@ -323,7 +381,7 @@ REFUSED = frozenset((
     "POST /api/panels/{name}/rename",
     # a Zigbee name is the radio's own: the demo renames on the card
     "POST /api/zigbee/device/rename",
-    # the demo speaks English: its language stays
+    # the house's language stays English: a guest's screen has its own, per browser
     "PUT /api/house",
     # owner pages about the infrastructure
     "GET /api/camera/{cid}/stream",
@@ -367,11 +425,62 @@ REFUSED = frozenset((
     "GET /api/nfc/write/{sid}",
     "POST /api/nfc/write/start",
     "POST /api/nfc/write/{sid}/step",
-    "PUT /api/nfc/settings",
     # real devices on the LAN: the SwitchBot locks found by radio, a real TV's own apps and inputs
     "GET /api/switchbot/found",
     "GET /api/tizen/tvs/{dev_id}/apps",
     "GET /api/webos/tvs/{dev_id}/lists",
+    # the house's radios and phones: Thread and Matter networks, Android TV and TV search on the LAN, the phones'
+    # beacons, logs and pairing relays, a lock's bridge node; none is in the demo flat (its phones come later)
+    "DELETE /api/androidtv/tvs/{dev_id}",
+    "GET /api/androidtv",
+    "POST /api/androidtv/tvs",
+    "PUT /api/androidtv/tvs/{dev_id}",
+    "POST /api/androidtv/tvs/{dev_id}/pair",
+    "POST /api/androidtv/tvs/{dev_id}/pair/code",
+    "POST /api/tv/probe",
+    "POST /api/tv/search",
+    "POST /api/webos/tvs",
+    "DELETE /api/matter/nodes/{nid}",
+    "GET /api/matter",
+    "GET /api/matter/commission",
+    "POST /api/matter/commission",
+    "GET /api/thread",
+    "PATCH /api/thread",
+    "GET /api/thread/marks",
+    "GET /api/thread/pair",
+    "POST /api/thread/pair",
+    "POST /api/thread/label",
+    "POST /api/thread/node",
+    "GET /api/family/beacon",
+    "GET /api/family/me/beacons",
+    "POST /api/family/me/near",
+    "POST /api/family/me/log",
+    "GET /api/family/{uid}/logs",
+    "GET /api/family/{uid}/logs/{name}",
+    "GET /api/map/phones",
+    "GET /api/pair/window",
+    "POST /api/pair/window",
+    "POST /api/pair/find",
+    "POST /api/pair/relays/{node}/account",
+    "POST /api/nfc/write/{sid}/rewrite",
+    "DELETE /api/switchbot/locks/{lid}/bridge",
+    "PUT /api/switchbot/locks/{lid}/bridge",
+    "PUT /api/devices/{dev_id}/serves",
+    # engine-2026.11.29-1: refused until each gets limits (radar jobs and calibration, pairing twins, a player's TV key,
+    # panel fit and beacon, the watchdog's gone list, an administrator phone's problems)
+    "DELETE /api/radar/jobs/{jid}",
+    "POST /api/radar/{dev_id}/module-calibrate",
+    "POST /api/pair/twins",
+    "POST /api/player/{pid}/tv",
+    "PUT /api/panels/fit-all",
+    "PUT /api/panels/{name}/beacon",
+    "PUT /api/watchdog/gone",
+    "GET /api/family/me/problems",
+    # engine d7857eb: the Add / bind window (a yashGen node with no card, its bind, a device's tab) and a series' episodes
+    "GET /api/pair/unbound",
+    "POST /api/pair/{node}/bind",
+    "PUT /api/devices/{dev_id}/tab",
+    "GET /api/player/{pid}/episodes",
 ))
 
 ALLOW = {**{tuple(k.split(" ", 1)): "view" for k in VIEW}, **{tuple(k.split(" ", 1)): "control" for k in CONTROL}}
